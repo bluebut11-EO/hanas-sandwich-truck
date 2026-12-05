@@ -12,9 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FF7A6A">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Jua&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --ink:#3A2A24; --cream:#FFF8EC; --paper:#FFFDF7; --coral:#FF7A6A; --coral-d:#E0584A; --teal:#2FB8A0; --teal-d:#1F927E;
@@ -197,6 +195,48 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 .recipe .ing{font-size:13px; color:var(--ink); line-height:1.35}
 .recipe.lock{opacity:.4}
 .note{font-size:16px; color:var(--muted); line-height:1.45}
+
+/* goals card (today's 3 goals) */
+#goals{position:absolute; right:10px; top:62px; width:196px; z-index:4; padding:6px 10px 7px; border-radius:16px; box-shadow:0 4px 0 rgba(58,42,36,.75); pointer-events:none}
+#goals .gt{font-size:13px; color:var(--coral-d); margin-bottom:1px}
+.gl{display:flex; align-items:center; gap:6px; font-size:14.5px; line-height:1.45; white-space:nowrap}
+.gl b{margin-left:auto; font-family:'Lilita One'; font-weight:400; font-size:15px; color:var(--muted)}
+.gl .ck{width:15px; height:15px; border-radius:50%; border:2px solid var(--ink); background:#fff; flex:none}
+.gl.done{color:#2E8B57} .gl.done .ck{background:#5DCB6A; box-shadow:inset 0 0 0 2px #fff} .gl.done b{color:#2E8B57}
+.gl.pop{animation:pop .6s}
+#dayCard .goalsList{margin-top:10px; text-align:left; font-size:18px; line-height:1.6}
+#dayCard .ev{margin-top:6px; font-size:17px; color:var(--coral-d)}
+/* gentle "do this next" pulse for buttons (slow, no flashing) */
+.btn.hint{animation:hintPulse 1.4s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{box-shadow:0 5px 0 var(--ink), 0 0 0 0 rgba(255,210,63,.0)} 50%{box-shadow:0 5px 0 var(--ink), 0 0 0 6px rgba(255,210,63,.75)}}
+/* fame bar */
+.fame{margin:8px 0; background:#fff; border:2px solid #E2D4C0; border-radius:14px; padding:8px 10px}
+.fame .nm{font-size:17px} .fame .nx{font-size:13px; color:var(--muted)}
+.fame .bar{height:14px; border-radius:8px; background:#EEE2D6; border:2px solid var(--ink); overflow:hidden; margin-top:4px}
+.fame .bar i{display:block; height:100%; background:linear-gradient(90deg,#FFC23D,#FF7A6A)}
+/* newspaper */
+.news{background:#FBF6EA; border:3px solid var(--ink); border-radius:10px; padding:14px; box-shadow:0 8px 0 rgba(58,42,36,.85); transform:rotate(-1.5deg); animation:newsIn .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes newsIn{0%{transform:rotate(-12deg) scale(.4); opacity:0} 100%{transform:rotate(-1.5deg) scale(1); opacity:1}}
+.news .mast{font-family:'Lilita One'; font-size:34px; text-align:center; border-bottom:3px double var(--ink); padding-bottom:4px; letter-spacing:1px}
+.news .date{font-size:13px; color:var(--muted); text-align:center; margin:4px 0 8px}
+.news .hl{font-family:Andika, sans-serif; font-weight:700; font-size:26px; line-height:1.2; text-align:center}
+.news .ko{font-size:18px; text-align:center; color:var(--coral-d); margin:6px 0 10px}
+.news canvas{width:100%; height:200px; display:block; border:2px solid var(--ink); border-radius:6px; background:#EAF6FF}
+.news .gift{font-size:17px; margin-top:10px; text-align:center}
+/* regulars album */
+.albumGrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.aCard{background:#fff; border:2px solid #E2D4C0; border-radius:14px; padding:6px; text-align:center; font-size:14px; line-height:1.25}
+.aCard canvas{width:100%; aspect-ratio:1; border-radius:10px; display:block; margin-bottom:4px}
+.aCard .hs{color:#E0558A; letter-spacing:1px; font-size:13px}
+.aCard.unk{opacity:.55}
+.aCard.sel{border-color:var(--coral); box-shadow:0 0 0 2px var(--coral)}
+.aStory{background:#FFF6D8; border:2px dashed #E8C25A; border-radius:14px; padding:10px 12px; margin-top:10px; font-size:16px; line-height:1.5; min-height:64px}
+.sticker{display:inline-block; padding:2px 8px; border-radius:10px; background:#FFE8A8; border:2px solid var(--ink); font-size:13px; margin:2px}
+/* volume sliders */
+.vol{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #EEE2D6; font-size:19px}
+.vol span{width:92px; flex:none}
+.vol input{flex:1; accent-color:var(--teal); height:30px}
+.vol .tgl{flex:none}
 </style>
 </head>
 <body>
@@ -226,6 +266,7 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
     <button class="btn teal" id="btnServe"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5"/></svg>내놓기</button>
   </div>
 
+  <div id="goals" class="panel" hidden></div>
   <div id="mapQ" class="panel" hidden><div class="txt en" id="mapTxt"></div><div class="ko" id="mapKo"></div></div>
 
   <div id="toast" hidden></div>
@@ -238,7 +279,7 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
       <div class="tSave" id="tSave"></div>
       <button class="btn" id="tContinue">이어하기</button>
       <button class="btn sun" id="tNew">처음부터 시작</button>
-      <div class="row"><button class="btn white small" id="tReport">부모님 리포트</button><button class="btn white small" id="tSettings">설정</button></div>
+      <div class="row"><button class="btn white small" id="tAlbum">단골 수첩</button><button class="btn white small" id="tReport">부모님 리포트</button><button class="btn white small" id="tSettings">설정</button></div>
     </div>
   </div>
 
@@ -287,6 +328,8 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
     <div class="shopList" id="shopList"></div>
     <div class="probBar"><button class="btn teal" id="shopGo">다음 날 시작</button></div>
   </div></div>
+  <div id="news" class="overlay" hidden><div class="modal" style="max-width:470px" id="newsBody"></div></div>
+  <div id="album" class="overlay" hidden><div class="modal panel" id="albumBody"></div></div>
   <div id="report" class="overlay" hidden><div class="modal panel" id="reportBody"></div></div>
   <div id="settings" class="overlay" hidden><div class="modal panel" id="settingsBody"></div></div>
   <div id="gradeSel" class="overlay" hidden><div class="modal panel">
@@ -301,10 +344,10 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 </div>
 </div>
 
+<script src="js/music.js"></script>
 <script>
 (() => {
 "use strict";
-'use strict';
 /* =========================================================
    Hana's Sandwich Truck — util + audio (music sequencer & SFX)
    ========================================================= */
@@ -327,144 +370,48 @@ const store = {
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
 
-/* ---------------- Audio ---------------- */
-const NOTE_IDX = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
-function noteToMidi(tok){
-  const m = /^([A-G])(#|b)?(-?\d)$/.exec(tok); if (!m) return null;
-  let n = NOTE_IDX[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
-  return n + (parseInt(m[3], 10) + 1) * 12;
-}
-const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-function parseLine(str){
-  // one token per step; '-' holds previous note, '.' rest, '|' ignored
-  const toks = str.split(/\s+/).filter(t => t && t !== '|');
-  const ev = []; let cur = null;
-  toks.forEach((t, i) => {
-    if (t === '-'){ if (cur) cur.len++; return; }
-    cur = null;
-    if (t === '.') return;
-    const m = noteToMidi(t); if (m == null) return;
-    cur = { step: i, midi: m, len: 1 }; ev.push(cur);
-  });
-  return { ev, steps: toks.length };
-}
-function chordNotes(name){
-  const m = /^([A-G])(#|b)?(m|dim|sus)?$/.exec(name); if (!m) return [];
-  let r = NOTE_IDX[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 60;
-  if (r > 66) r -= 12;
-  const q = m[3];
-  const third = q === 'm' || q === 'dim' ? 3 : q === 'sus' ? 5 : 4;
-  const fifth = q === 'dim' ? 6 : 7;
-  return [r, r + third, r + fifth];
-}
-
-const TRACKS = {
-  title: { bpm: 118, lead: 'square', leadVol: .06, bassType: 'triangle', bassVol: .18, pad: .04, delay: .18, cutoff: 2600,
-    chords: 'C Am F G C Am Dm G',
-    mel:  'E5 . G5 E5 C5 . D5 E5 | A4 . C5 . E5 - . . | F5 . A5 F5 C5 . D5 F5 | G5 - - . D5 . B4 . | E5 . G5 E5 C5 . D5 E5 | A4 . C5 . E5 - G5 . | F5 E5 D5 C5 D5 . E5 . | C5 - - - . . . .',
-    bass: 'C3 . G2 . C3 . G2 . | A2 . E2 . A2 . E2 . | F2 . C3 . F2 . C3 . | G2 . D3 . G2 . B2 . | C3 . G2 . C3 . G2 . | A2 . E2 . A2 . E2 . | D3 . A2 . G2 . B2 . | C3 . G2 . C3 - - .',
-    drums: 'k.h.s.h.k.k.s.h.' },
-  market: { bpm: 96, lead: 'triangle', leadVol: .15, bassType: 'triangle', bassVol: .16, pad: .05, delay: .25, cutoff: 2400, pluck: true,
-    chords: 'G D Em C',
-    mel:  'D5 . B4 . G4 . B4 D5 | A4 - F#4 . A4 . D5 . | B4 . G4 . E4 . G4 B4 | C5 - - . B4 . A4 .',
-    bass: 'G2 - - - D3 - - - | D2 - - - A2 - - - | E2 - - - B2 - - - | C3 - - - G2 - - -',
-    drums: 'k...h...k.h.h...' },
-  service: { bpm: 112, lead: 'triangle', leadVol: .15, bassType: 'triangle', bassVol: .17, pad: .04, delay: .2, cutoff: 2800, pluck: true,
-    chords: 'F Dm Bb C',
-    mel:  'A5 . C6 A5 F5 . G5 A5 | D5 . F5 . A5 - . . | Bb5 . A5 G5 F5 . D5 . | E5 - G5 . C6 - . .',
-    bass: 'F2 . F3 . C3 . F3 . | D3 . D2 . A2 . D3 . | Bb2 . F3 . Bb2 . D3 . | C3 . G2 . C3 . E3 .',
-    drums: 'k.h.s.h.k.k.s.h.' },
-  rush: { bpm: 138, lead: 'square', leadVol: .06, bassType: 'triangle', bassVol: .19, pad: .03, delay: .12, cutoff: 2400,
-    chords: 'D Bm G A',
-    mel:  'F#5 A5 F#5 D5 E5 F#5 A5 . | B5 . A5 F#5 D5 . B4 . | G5 B5 G5 D5 E5 G5 B5 . | A5 - C#6 - E6 - - .',
-    bass: 'D3 D3 A2 A2 D3 D3 A2 A2 | B2 B2 F#2 F#2 B2 B2 F#2 F#2 | G2 G2 D3 D3 G2 G2 D3 D3 | A2 A2 E3 E3 A2 A2 C#3 C#3',
-    drums: 'kxsxkxsx' },
-  rainy: { bpm: 80, lead: 'sine', leadVol: .15, bassType: 'sine', bassVol: .18, pad: .06, delay: .45, cutoff: 2000, bell: true,
-    chords: 'Am F C G',
-    mel:  'E5 - - . C5 - D5 - | C5 - A4 - - - . . | A4 . C5 . E5 - D5 C5 | B4 - - - G4 - - -',
-    bass: 'A2 - - - E2 - - - | F2 - - - C3 - - - | C3 - - - G2 - - - | G2 - - - D3 - - -',
-    drums: 'k...s...k.k.s...' },
-  delivery: { bpm: 126, lead: 'square', leadVol: .06, bassType: 'triangle', bassVol: .18, pad: .03, delay: .15, cutoff: 2300,
-    chords: 'C G Am F',
-    mel:  'G5 . E5 . C5 . E5 G5 | B4 . D5 . G5 - . . | A5 . E5 . C5 . E5 A5 | F5 - A5 . C6 - . .',
-    bass: 'C3 C3 C3 C3 G2 G2 G2 G2 | G2 G2 G2 G2 D3 D3 D3 D3 | A2 A2 A2 A2 E3 E3 E3 E3 | F2 F2 F2 F2 C3 C3 C3 C3',
-    drums: 'k.hhs.hhk.hhs.hh' },
-  think: { bpm: 92, lead: 'sine', leadVol: .12, bassType: 'sine', bassVol: .15, pad: .06, delay: .4, cutoff: 3000, bell: true,
-    chords: 'C Am F G',
-    mel:  'C6 . . . G5 . . . | A5 . . . E5 . . . | F5 . . . C6 . . . | B5 . . . D6 . . .',
-    bass: 'C3 - - - - - - - | A2 - - - - - - - | F2 - - - - - - - | G2 - - - - - - -',
-    drums: '................' },
-  dayend: { bpm: 76, lead: 'triangle', leadVol: .15, bassType: 'sine', bassVol: .18, pad: .07, delay: .36, cutoff: 2600,
-    chords: 'Bb Gm Eb F',
-    mel:  'D5 - - - F5 - - - | D5 - - - Bb4 - - - | G4 - - - Bb4 - Eb5 - | C5 - - - - - - -',
-    bass: 'Bb2 - - - F2 - - - | G2 - - - D3 - - - | Eb2 - - - Bb2 - - - | F2 - - - C3 - - -',
-    drums: 'k.......h.......' },
-  shop: { bpm: 108, lead: 'sine', leadVol: .14, bassType: 'sine', bassVol: .15, pad: .04, delay: .38, cutoff: 3600, bell: true,
-    chords: 'G Em C D',
-    mel:  'B5 . D6 . G6 . D6 . | E6 . . B5 G5 . . . | C6 . E6 . G6 . E6 . | F#6 . . D6 A5 . . .',
-    bass: 'G2 - - - - - - - | E2 - - - - - - - | C3 - - - - - - - | D3 - - - - - - -',
-    drums: '.......h.......h' },
-  fanfare: { bpm: 140, lead: 'square', leadVol: .08, bassType: 'triangle', bassVol: .18, pad: .05, delay: .2, cutoff: 2800, loop: false,
-    chords: 'C F G C',
-    mel:  'C5 E5 G5 C6 - - G5 - | A5 - C6 - F6 - - - | G5 B5 D6 - G6 - - - | C6 - - - - - - .',
-    bass: 'C3 - - - C3 - - - | F2 - - - F2 - - - | G2 - - - G2 - - - | C3 - - - - - - .',
-    drums: 'k...k.s.k...k.s.ks.sk...........' },
-};
-for (const k in TRACKS){
-  const t = TRACKS[k];
-  t._mel = parseLine(t.mel); t._bass = parseLine(t.bass);
-  t._chords = t.chords.split(/\s+/).map(chordNotes);
-  t.steps = Math.max(t._mel.steps, t._bass.steps);
-}
-
+/* ---------------- Audio ----------------
+   Music: procedural engine in js/music.js (HanaMusic). This object owns the AudioContext,
+   the volume buses (music / sfx, saved), focus ducking, pause in background, and the SFX. */
 const AudioSys = {
-  ctx: null, master: null, music: null, sfxBus: null, noise: null, delay: null,
+  ctx: null, master: null, music: null, sfxBus: null, noise: null, comp: null,
+  // volumes 0..1 and mute flags (old saves only had on/off flags: 'hana-music' / 'hana-sfx')
   musicOn: store.get('hana-music', true), sfxOn: store.get('hana-sfx', true),
-  cur: null, timer: null, pending: null,
+  musicVol: store.get('hana-music-vol', .7), sfxVol: store.get('hana-sfx-vol', .8),
+  pending: null, focusN: 0,
   init(){
-    if (this.ctx){ if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{}); return; }
+    if (this.ctx){ if (this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume().then(() => HanaMusic.resync()).catch(()=>{}); return; }
     try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return; }
     const c = this.ctx;
-    this.master = c.createGain(); this.master.gain.value = .85; this.master.connect(c.destination);
-    this.music = c.createGain(); this.music.gain.value = this.musicOn ? .55 : 0; this.music.connect(this.master);
-    this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sfxOn ? .7 : 0; this.sfxBus.connect(this.master);
-    // echo for atmosphere
-    this.delay = c.createDelay(1.2); this.delay.delayTime.value = .33;
-    const fb = c.createGain(); fb.gain.value = .32; const dl = c.createGain(); dl.gain.value = 1;
-    this.delay.connect(fb); fb.connect(this.delay); this.delay.connect(dl); dl.connect(this.music);
+    this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 3; this.comp.attack.value = .01; this.comp.release.value = .2;
+    this.comp.connect(c.destination);
+    this.master = c.createGain(); this.master.gain.value = .9; this.master.connect(this.comp);
+    this.music = c.createGain(); this.music.gain.value = this.musicLevel(); this.music.connect(this.master);
+    this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sfxLevel(); this.sfxBus.connect(this.master);
     const len = c.sampleRate * 1; const buf = c.createBuffer(1, len, c.sampleRate); const d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     this.noise = buf;
-    this.timer = setInterval(() => this.tick(), 25);
+    HanaMusic.attach(c, this.music);
     if (this.pending){ const p = this.pending; this.pending = null; this.play(p.name, p.onEnd); }
   },
-  setMusic(on){ this.musicOn = on; store.set('hana-music', on); if (this.music) this.music.gain.setTargetAtTime(on ? .55 : 0, this.ctx.currentTime, .1); },
-  setSfx(on){ this.sfxOn = on; store.set('hana-sfx', on); if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(on ? .7 : 0, this.ctx.currentTime, .05); },
+  musicLevel(){ return this.musicOn ? .75 * this.musicVol : 0; },
+  sfxLevel(){ return this.sfxOn ? .85 * this.sfxVol : 0; },
+  apply(){ if (!this.ctx) return; const t = this.ctx.currentTime; this.music.gain.setTargetAtTime(this.musicLevel(), t, .08); this.sfxBus.gain.setTargetAtTime(this.sfxLevel(), t, .05); },
+  setMusic(on){ this.musicOn = on; store.set('hana-music', on); this.apply(); },
+  setSfx(on){ this.sfxOn = on; store.set('hana-sfx', on); this.apply(); },
+  setMusicVol(v){ this.musicVol = clamp(v, 0, 1); store.set('hana-music-vol', this.musicVol); if (this.musicVol > 0 && !this.musicOn) this.setMusic(true); this.apply(); },
+  setSfxVol(v){ this.sfxVol = clamp(v, 0, 1); store.set('hana-sfx-vol', this.sfxVol); if (this.sfxVol > 0 && !this.sfxOn) this.setSfx(true); this.apply(); },
   play(name, onEnd){
     if (!this.ctx){ this.pending = { name, onEnd }; return; }
-    if (this.cur && this.cur.name === name && !onEnd) return;
-    const c = this.ctx, now = c.currentTime;
-    if (this.cur){ const g = this.cur.gain; g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0, now, .18); const old = this.cur; setTimeout(() => { try { old.gain.disconnect(); } catch(e){} }, 1500); }
-    const def = TRACKS[name]; if (!def){ this.cur = null; return; }
-    const gain = c.createGain(); gain.gain.value = 0; gain.gain.setTargetAtTime(1, now, .25); gain.connect(this.music);
-    const filt = c.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = def.cutoff; filt.Q.value = .4; filt.connect(gain);
-    const send = c.createGain(); send.gain.value = def.delay; send.connect(this.delay); filt.connect(send);
-    this.cur = { name, def, gain, out: filt, step: 0, next: now + .08, onEnd, done: false };
+    HanaMusic.play(name, onEnd);
   },
-  stop(){ if (!this.cur || !this.ctx) return; const g = this.cur.gain; g.gain.setTargetAtTime(0, this.ctx.currentTime, .2); this.cur = null; },
-  tick(){
-    const c = this.ctx, t = this.cur; if (!c || !t || t.done) return;
-    const stepDur = 60 / t.def.bpm / 2;
-    while (t.next < c.currentTime + .14){
-      this.schedule(t, t.step, t.next, stepDur);
-      t.step++;
-      if (t.step >= t.def.steps){
-        if (t.def.loop === false){ t.done = true; const end = t.next + stepDur; const cb = t.onEnd; setTimeout(() => { if (this.cur === t){ this.cur = null; if (cb) cb(); } }, Math.max(0, (end - c.currentTime) * 1000)); break; }
-        t.step = 0;
-      }
-      t.next += stepDur;
-    }
-  },
+  stop(){ HanaMusic.stop(); },
+  // quiz / reading time: music gets quiet and soft, drums stop (counted so nested modals work)
+  focus(on){ this.focusN = Math.max(0, this.focusN + (on ? 1 : -1)); HanaMusic.setFocus(this.focusN > 0); },
+  intensity(x){ HanaMusic.setIntensity(x); },
+  // app in background (home button, screen off): stop all sound; resume when back
+  pause(){ if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(()=>{}); Voice.stop(); },
+  resume(){ if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().then(() => HanaMusic.resync()).catch(()=>{}); },
   voice(type, freq, when, dur, vol, out, opts = {}){
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, when);
@@ -476,41 +423,6 @@ const AudioSys = {
     g.gain.setValueAtTime(opts.pluck ? vol * .25 : vol, when + Math.max(a, dur - rel));
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur + rel);
     o.connect(g); g.connect(out); o.start(when); o.stop(when + dur + rel + .05);
-  },
-  drum(ch, when, out){
-    const c = this.ctx;
-    if (ch === 'k' || ch === 'x'){
-      const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
-      o.frequency.setValueAtTime(140, when); o.frequency.exponentialRampToValueAtTime(42, when + .12);
-      g.gain.setValueAtTime(.32, when); g.gain.exponentialRampToValueAtTime(.001, when + .2);
-      o.connect(g); g.connect(out); o.start(when); o.stop(when + .22);
-    }
-    if (ch === 's'){
-      const n = c.createBufferSource(); n.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = .7;
-      const g = c.createGain(); g.gain.setValueAtTime(.16, when); g.gain.exponentialRampToValueAtTime(.001, when + .14);
-      n.connect(f); f.connect(g); g.connect(out); n.start(when, Math.random() * .5); n.stop(when + .16);
-    }
-    if (ch === 'h' || ch === 'x' || ch === 'o'){
-      const n = c.createBufferSource(); n.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;
-      const g = c.createGain(); const d = ch === 'o' ? .18 : .04; g.gain.setValueAtTime(.06, when); g.gain.exponentialRampToValueAtTime(.001, when + d);
-      n.connect(f); f.connect(g); g.connect(out); n.start(when, Math.random() * .5); n.stop(when + d + .02);
-    }
-  },
-  schedule(t, step, when, stepDur){
-    const d = t.def, out = t.out;
-    for (const e of d._mel.ev) if (e.step === step % d._mel.steps){
-      const dur = e.len * stepDur * .95;
-      this.voice(d.lead, mtof(e.midi), when, dur, d.leadVol, out, { vib: !d.bell && !d.pluck && e.len > 2, pluck: d.pluck, attack: d.bell ? .005 : .02, release: d.bell ? .5 : .1 });
-      if (d.bell) this.voice('sine', mtof(e.midi + 12), when, dur * .6, d.leadVol * .25, out, { attack: .003, release: .4 });
-    }
-    for (const e of d._bass.ev) if (e.step === step % d._bass.steps){
-      this.voice(d.bassType, mtof(e.midi), when, e.len * stepDur * .9, d.bassVol, out, { attack: .01, release: .06 });
-    }
-    if (d.pad && step % 8 === 0){
-      const ch = d._chords[Math.floor(step / 8) % d._chords.length] || [];
-      for (const m of ch){ this.voice('sine', mtof(m), when, stepDur * 8, d.pad / 2, out, { attack: .35, release: .5 }); this.voice('triangle', mtof(m - 12), when, stepDur * 8, d.pad / 4, out, { attack: .4, release: .5 }); }
-    }
-    if (d.drums){ const ch = d.drums[step % d.drums.length]; if (ch && ch !== '.') this.drum(ch, when, out); }
   },
   /* ---------- sound effects ---------- */
   sfx(name, opt){
@@ -721,6 +633,102 @@ const UPGRADES = [
   { id: 'fasttoast', group: 'tool', ko: '빠른 토스터', price: 25 },
 ];
 const PAINT_DEFAULT = '#5FD3B5', AWNING_DEFAULT = '#F0605A';
+
+/* ---------- calendar: weekday, season, town events ---------- */
+const WEEKDAYS = [['월요일', 'Monday'], ['화요일', 'Tuesday'], ['수요일', 'Wednesday'], ['목요일', 'Thursday'], ['금요일', 'Friday'], ['토요일', 'Saturday'], ['일요일', 'Sunday']];
+const SEASONS = {
+  fall:   { ko: '가을', en: 'Fall', temp: 0, weather: ['sunny', 'cloudy', 'sunny', 'rainy', 'cloudy'] },
+  winter: { ko: '겨울', en: 'Winter', temp: -26, weather: ['snowy', 'snowy', 'cloudy', 'sunny'] },
+  spring: { ko: '봄', en: 'Spring', temp: -6, weather: ['sunny', 'rainy', 'cloudy', 'sunny'] },
+  summer: { ko: '여름', en: 'Summer', temp: 8, weather: ['hot', 'hot', 'sunny', 'rainy'] },
+};
+const SEASON_ORDER = ['fall', 'winter', 'spring', 'summer'];
+// day 1 is a Monday in the fall; every 7 days the season turns
+function calOf(n){ return { wd: (n - 1) % 7, season: SEASON_ORDER[Math.floor((n - 1) / 7) % 4], week: Math.floor((n - 1) / 7) + 1 }; }
+function tempFor(weather, season){ if (weather === 'snowy') return 28; if (weather === 'hot') return 92; return Math.round(WEATHER[weather].tempF + SEASONS[season].temp); }
+const SEASON_START = {
+  winter: [['hana', '밤사이 첫눈이 내렸어! 메이플 타운이 하얗게 변했네.'], ['hana', '추운 날엔 따뜻한 핫초코가 인기일 거야.']],
+  spring: [['hana', '공원에 벚꽃이 활짝 피었어! 봄이다!'], ['mocha', '야옹~ (꽃잎을 잡으려고 폴짝!)']],
+  summer: [['hana', '여름 방학 시작! 아이들이 더 많이 놀러 올 거야.'], ['hana', '시원한 레모네이드를 넉넉히 준비하자!']],
+  fall:   [['hana', '다시 단풍이 물들었어. 트럭을 처음 연 계절이 돌아왔네!'], ['hana', '그동안 우리 트럭, 정말 많이 컸다.']],
+};
+// weekday events on free days (day 6+)
+const EVENTS = {
+  2: { id: 'story', ko: '도서관 이야기 시간', line: ['hana', '수요일엔 도서관에서 이야기 시간이 있어. 영어 퀴즈를 내는 손님이 많을지도!'] },
+  4: { id: 'drill', ko: '소방 훈련 날', line: ['hana', '금요일은 소방 훈련 날! 샘 아저씨가 배고파서 일찍 오실 거야.'] },
+  5: { id: 'market', ko: '토요 장터 날', line: ['hana', '토요일엔 광장에 장터가 열려서 손님이 많아! 힘내자!'], extra: 1 },
+  6: { id: 'picnic', ko: '일요일 공원 소풍', line: ['hana', '일요일이라 가족들이 소풍을 왔어. 음료가 잘 팔리겠다!'], drinks: true },
+};
+
+/* ---------- regulars: each has a little story that opens as they become friends ---------- */
+const FRIEND_BEATS = [2, 6, 11];     // friendship hearts needed for story 1, 2, 3
+const DAILY_REGULAR = 'Sam';         // the firefighter comes every single day
+const STORIES = {
+  'Sam': { sticker: '소방관 배지', beats: [
+    [['C', '"Same time, same truck!" 샘 아저씨는 매일 점심을 하나의 트럭에서 먹어요.'], ['hana', '매일 와 주셔서 고마워요! 오늘도 든든하게 드세요!']],
+    [['C', '"Your cat was on the roof again!" 모카가 지붕에서 못 내려와서 사다리로 구해 주셨대요.'], ['mocha', '야옹… (미안해요)'], ['hana', '모카! 아저씨께 고맙다고 해야지!']],
+    [['C', '"Come to our Fire Station Open Day!" 소방서 공개의 날에 트럭을 초대하셨어요.'], ['hana', '소방차 옆에서 버거를 팔다니! 꼭 갈게요!']] ] },
+  'Jamal': { sticker: '받아쓰기 100점', beats: [
+    [['C', '"I have a big spelling test on Friday." 자말 형은 금요일 받아쓰기 시험 때문에 걱정이래요.'], ['hana', '같이 연습해요! 주문서 단어도 철자 공부가 돼요.']],
+    [['C', '"S-A-N-D-W-I-C-H! I practice every day." 매일 철자 연습을 한대요.'], ['hana', '와, 한 글자도 안 틀렸어요!']],
+    [['C', '"I got 100 on my test! Thank you, Hana!" 시험에서 100점을 받았대요!'], ['hana', '축하해요! 노력하면 해낼 수 있어요!']] ] },
+  'Lily': { sticker: '모카 그림', beats: [
+    [['C', '"Jamal is my big brother!" 릴리는 자말 형의 동생이래요.'], ['hana', '그랬구나! 둘 다 우리 단골이네.']],
+    [['C', '"I drew a picture of Mocha!" 릴리가 모카 그림을 그려 왔어요.'], ['mocha', '야옹!'], ['hana', '트럭 창문에 붙여 둘게!']],
+    [['C', '"I want a truck like yours when I grow up!" 커서 하나 같은 트럭 사장님이 되고 싶대요.'], ['hana', '그럼 지금부터 주문 읽기 연습하자!']] ] },
+  'Grandma Rose': { sticker: '할머니의 레시피 카드', beats: [
+    [['C', '"Your grandma and I were best friends." 하나 할머니의 오랜 친구셨대요.'], ['hana', '정말요? 할머니도 이 트럭에서 샌드위치를 파셨어요.']],
+    [['C', '"She always made sandwiches with a smile." 할머니는 늘 웃으며 샌드위치를 만드셨대요.'], ['hana', '저도 웃으면서 만들게요!']],
+    [['C', '"Here is her old recipe card. It is yours now." 할머니의 옛 레시피 카드를 주셨어요!'], ['hana', '할머니 글씨다… 소중히 간직할게요.']] ] },
+  'Ms. Lopez': { sticker: '선생님 상장', beats: [
+    [['C', '"My students love your truck!" 반 아이들이 트럭 이야기를 자주 한대요.'], ['hana', '친구들한테 안부 전해 주세요!']],
+    [['C', '"We read a story about food trucks today." 오늘 수업에서 푸드 트럭 이야기를 읽었대요.'], ['hana', '우리 트럭도 책에 나오면 좋겠다!']],
+    [['C', '"Can you visit our class on Career Day?" 직업 소개의 날에 교실에 와 달래요.'], ['hana', '떨리지만 해 볼게요!']] ] },
+  'Mr. Kim': { sticker: '메이플 신문', beats: [
+    [['C', '"I walk all day. I need a big lunch!" 하루 종일 걸어서 편지를 배달하신대요.'], ['hana', '그럼 빵도 속재료도 듬뿍!']],
+    [['C', '"You have a letter, Hana!" 손님이 보낸 감사 편지를 가져오셨어요.'], ['hana', '편지를 받으니 힘이 나요!']],
+    [['C', '"Look! Your truck is in the newspaper!" 신문에 하나의 트럭 사진이 실렸어요!'], ['hana', '우와, 모카도 사진에 나왔어!']] ] },
+  'Officer Brown': { sticker: '강아지 발자국', beats: [
+    [['C', '"Drive safely, Hana!" 트럭을 안전하게 세울 자리를 알려 주셨어요.'], ['hana', '덕분에 손님들이 길을 안 건너도 돼요.']],
+    [['C', '"A lost puppy followed the smell of your bacon!" 길 잃은 강아지가 베이컨 냄새를 따라왔대요.'], ['hana', '주인을 꼭 찾아 주세요!']],
+    [['C', '"The puppy is home now. Thank you!" 강아지가 집으로 돌아갔대요.'], ['hana', '다행이다! 모카도 안심했어요.']] ] },
+  'Coach Mike': { sticker: '축구공', beats: [
+    [['C', '"Our soccer team plays on Saturday!" 토요일에 축구 경기가 있대요.'], ['hana', '응원할게요! 힘내세요!']],
+    [['C', '"We lost, but we had fun." 경기는 졌지만 즐거웠대요.'], ['hana', '다음엔 꼭 이길 거예요!']],
+    [['C', '"We won! Lunch for the whole team!" 드디어 이겼대요!'], ['hana', '축하해요! 버거 탑을 쌓아 볼게요!']] ] },
+  'Leo': { sticker: '흔들리는 이', beats: [
+    [['C', '"I am always hungry!" 레오는 늘 배가 고프대요.'], ['hana', '쑥쑥 자라는 중이라 그래! 많이 먹어.']],
+    [['C', '"I lost a tooth today!" 오늘 이가 하나 빠졌대요!'], ['hana', '용감했어! 부드러운 빵으로 만들어 줄게.']],
+    [['C', '"I grew two inches this year!" 올해 키가 2인치나 컸대요.'], ['hana', '우리 트럭 샌드위치 덕분이지?']] ] },
+  'Dr. Patel': { sticker: '건강 하트', beats: [
+    [['C', '"Eat your veggies, Hana!" 채소를 많이 먹으라고 하셨어요.'], ['hana', '상추랑 토마토 듬뿍 넣을게요!']],
+    [['C', '"Wash your hands before you cook." 요리 전엔 손을 꼭 씻으래요.'], ['hana', '비누로 20초 동안 깨끗이 씻을게요!']],
+    [['C', '"Your sandwiches are healthy and happy!" 건강하고 행복한 맛이래요.'], ['hana', '최고의 칭찬이에요!']] ] },
+  'Mia': { sticker: '트럭 그림', beats: [
+    [['C', '"Can I paint a picture of your truck?" 트럭을 그림으로 그리고 싶대요.'], ['hana', '물론이죠! 모카도 같이 그려 주세요.']],
+    [['C', '"My painting is almost done." 그림이 거의 완성됐대요.'], ['hana', '빨리 보고 싶어요!']],
+    [['C', '"My painting is in the library now!" 미아의 트럭 그림이 도서관에 걸렸대요!'], ['hana', '우리 트럭이 미술 작품이 됐어!']] ] },
+  'Mrs. Chen': { sticker: '해바라기', beats: [
+    [['C', '"I run the flower shop next door." 옆 꽃집 사장님이에요.'], ['hana', '이웃이 돼서 반가워요!']],
+    [['C', '"Here are some flowers for your window!" 트럭 창가에 둘 꽃을 주셨어요.'], ['hana', '트럭이 더 화사해졌어요!']],
+    [['C', '"Neighbors help neighbors." 재료가 떨어지면 언제든 빌려 주시겠대요.'], ['hana', '저도 꽃집에 샌드위치 배달할게요!']] ] },
+};
+
+/* ---------- the truck grows: from a small truck to the town's famous truck ---------- */
+const FAME = [
+  { at: 0,   ko: '작은 샌드위치 트럭', gift: '' },
+  { at: 20,  ko: '골목의 인기 트럭', en: 'New Sandwich Truck on Maple Street!', news: '메이플 거리에 맛있는 샌드위치 트럭이 나타났어요!', gift: '트럭에 알록달록 깃발 장식이 생겼어요.' },
+  { at: 55,  ko: '동네 단골 맛집', en: 'Kids Line Up for Lunch!', news: '점심마다 아이들이 줄을 서요. 비결은 하나의 미소!', gift: '간판 위에 커다란 버거 모형이 올라갔어요.' },
+  { at: 110, ko: '메이플 타운 명물', en: "Hana's Truck Is a Town Favorite!", news: '하나의 트럭이 메이플 타운의 명물이 되었어요!', gift: '금메달 명패와 풍선이 생겼어요.' },
+  { at: 190, ko: '전설의 샌드위치 트럭', en: "Grandma's Truck Is a Legend Again!", news: '할머니의 트럭이 다시 전설이 되었어요. 모두 고마워요!', gift: '반짝이는 왕관이 간판에 올라갔어요.' },
+];
+function fameLv(f){ f = f == null ? (P ? P.fame || 0 : 0) : f; let i = 0; FAME.forEach((L, k) => { if (f >= L.at) i = k; }); return i; }
+
+/* ---------- today's 3 goals ---------- */
+const GOAL_TXT = {
+  perfect: n => `완벽한 주문 ♥♥♥`, solve: n => '문제 맞히기', serve: n => '손님에게 팔기', drinks: n => '음료 팔기',
+  delivery: n => '배달 성공하기', cut: n => '잘라 주는 주문', tips: n => '팁 모으기',
+};
 
 /* =========================================================
    Learning problems — questions in English, help in Korean
@@ -2219,11 +2227,22 @@ function hasBatchim(w){ const c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || 
 function josa(w, pair){ const [a, b] = pair.split('/'); return w + (hasBatchim(w) ? a : b); }
 
 function newProfile(grade){
-  return { v: 1, grade, day: 1, cash: 2500, stars: 0, stock: {}, owned: [], paint: null, awning: null,
-    skills: {}, mistakes: [], subj: {}, served: 0, perfect: 0, earned: 0, history: [], autoSpeak: false, created: Date.now() };
+  return migrate({ v: 2, grade, day: 1, cash: 2500, stars: 0, stock: {}, owned: [], paint: null, awning: null,
+    skills: {}, mistakes: [], subj: {}, served: 0, perfect: 0, earned: 0, history: [], autoSpeak: false, created: Date.now() });
+}
+// v1 saves (before regulars / fame / goals) keep everything and just get the new fields
+function migrate(p){
+  if (!p.friends) p.friends = {};
+  if (typeof p.fame !== 'number'){ // old players start with fame for the hearts they already earned
+    p.fame = Math.min(FAME[2].at, (p.history || []).reduce((s, h) => s + (h.hearts || 0), 0));
+  }
+  if (typeof p.goalsDone !== 'number') p.goalsDone = 0;
+  if (typeof p.hints !== 'boolean') p.hints = true;
+  p.v = 2;
+  return p;
 }
 function saveGame(){ if (P) store.set(SAVE_KEY, P); }
-function loadGame(){ const p = store.get(SAVE_KEY, null); return p && p.v === 1 ? p : null; }
+function loadGame(){ const p = store.get(SAVE_KEY, null); return p && (p.v === 1 || p.v === 2) ? migrate(p) : null; }
 const owns = id => P && P.owned.includes(id);
 
 const PACKS = {
@@ -2234,9 +2253,12 @@ const PACKS = {
 const FREE_ING = ['ketchup', 'mustard'];
 
 function dayDef(n){
-  if (n <= DAYS.length) return DAYS[n - 1];
-  const w = pick(['sunny', 'cloudy', 'hot', 'rainy', 'snowy', 'sunny']);
-  return { n, weather: w, customers: 6, delivery: true, bigOrder: n % 4 === 1, intro: pick(FREE_INTRO), free: true };
+  const cal = calOf(n);
+  if (n <= DAYS.length) return Object.assign({ cal }, DAYS[n - 1]);
+  const w = pick(SEASONS[cal.season].weather);
+  const ev = EVENTS[cal.wd] || null;
+  const intro = (n - 1) % 7 === 0 ? SEASON_START[cal.season] : ev ? [ev.line].concat(pick(FREE_INTRO).slice(0, 1)) : pick(FREE_INTRO);
+  return { n, cal, event: ev, weather: w, customers: 6 + (ev && ev.extra || 0), delivery: true, bigOrder: n % 4 === 1, intro, free: true };
 }
 function menuFor(n){ return Object.keys(MENU).filter(k => MENU[k].day <= Math.min(n, 4)); }
 function stockNeed(id){ return FREE_ING.includes(id) ? 0 : 1; }
@@ -2257,12 +2279,15 @@ function binsFor(menu){
 function setupDay(){
   const def = dayDef(P.day);
   const menu = menuFor(P.day);
-  DAY = { n: P.day, def, weather: def.weather, menu, bins: binsFor(menu), drinksOn: P.day >= 3, cutOn: P.day >= 4 || (P.grade !== 2 && P.day >= 2),
+  DAY = { n: P.day, def, cal: def.cal, season: def.cal.season, tempF: tempFor(def.weather, def.cal.season), event: def.event || null, weather: def.weather, menu, bins: binsFor(menu), drinksOn: P.day >= 3, cutOn: P.day >= 4 || (P.grade !== 2 && P.day >= 2),
     total: def.customers, queue: [], idx: 0, served: 0, left: 0, revenue: 0, tips: 0, spent: 0, hearts: 0, maxHearts: 0,
-    solved: {}, tried: {}, starsStart: P.stars, cashStart: P.cash, log: [], deliveryDone: false, bigDone: false };
-  // build the customer queue
-  const looks = shuffle(CUSTOMERS.map((c, i) => i));
-  const moments = shuffle(['change', 'science', 'english', pick(['math', 'read'])]).concat(shuffle(['science', 'english', 'math', 'read', 'change'])).slice(0, def.customers);
+    solved: {}, tried: {}, starsStart: P.stars, cashStart: P.cash, log: [], deliveryDone: false, bigDone: false,
+    fameStart: P.fame, stories: [], goals: [] };
+  // build the customer queue — the firefighter Sam is a daily regular (2nd in line, or 1st on drill day)
+  const samI = CUSTOMERS.findIndex(c => c.name === DAILY_REGULAR);
+  const looks = shuffle(CUSTOMERS.map((c, i) => i).filter(i => i !== samI));
+  looks.splice(def.event && def.event.id === 'drill' ? 0 : Math.min(1, def.customers - 1), 0, samI);
+  const moments = shuffle(['change', 'science', 'english', pick(['math', 'read'])]).concat(shuffle(['science', 'english', 'math', 'read', 'change', def.event && def.event.id === 'story' ? 'english' : 'math'])).slice(0, def.customers);
   for (let i = 0; i < def.customers; i++){
     const C = CUSTOMERS[looks[i % looks.length]];
     DAY.queue.push({ C, order: makeOrder(C), moment: moments[i] });
@@ -2270,6 +2295,25 @@ function setupDay(){
   if (def.delivery){ const at = Math.min(2, DAY.queue.length - 1); DAY.queue.splice(at, 0, { phone: true, C: CUSTOMERS[looks[(def.customers + 1) % looks.length]], order: null, moment: 'delivery' }); }
   if (def.bigOrder){ DAY.queue.splice(Math.min(DAY.queue.length, def.delivery ? 4 : 3), 0, { big: true, C: CUSTOMERS[0] }); }
   DAY.total = DAY.queue.length;
+  DAY.goals = makeGoals();
+}
+/* ---------- today's goals: 3 short, visible targets with an instant reward ---------- */
+function makeGoals(){
+  const walkins = DAY.queue.filter(q => !q.big && !q.phone);
+  const goals = [{ id: 'perfect', n: DAY.n === 1 ? 2 : 3 }, { id: 'solve', n: 3 }];
+  const third = [{ id: 'serve', n: Math.max(3, DAY.queue.filter(q => !q.big).length - 1) }, { id: 'tips', n: 200 }];
+  if (DAY.def.delivery) third.push({ id: 'delivery', n: 1 }, { id: 'delivery', n: 1 });
+  if (DAY.drinksOn) third.push({ id: 'drinks', n: 2 }, { id: 'drinks', n: 2 });
+  if (DAY.cutOn) third.push({ id: 'cut', n: 1 }, { id: 'cut', n: 1 });
+  const g3 = pick(third); goals.push(g3);
+  // make sure today's orders can actually reach the goal
+  const redo = e => { e.order.text = orderText(e.order, e.C); };
+  if (g3.id === 'cut' && !walkins.some(e => e.order.cut > 1)){ const e = walkins[walkins.length - 1]; e.order.cut = 2; redo(e); }
+  if (g3.id === 'drinks'){
+    let have = walkins.reduce((s, e) => s + e.order.drinks.reduce((a, d) => a + d.n, 0), 0);
+    for (const e of walkins){ if (have >= 3) break; if (!e.order.drinks.length){ e.order.drinks.push({ id: DAY.weather === 'hot' ? 'lemonade' : DAY.weather === 'snowy' ? 'cocoa' : pick(['lemonade', 'milk', 'juice']), n: 1 }); e.order.price += DRINKS[e.order.drinks[0].id].cents; redo(e); have++; } }
+  }
+  return goals.map(x => Object.assign({ have: 0, done: false }, x));
 }
 
 /* ---------- orders ---------- */
@@ -2290,7 +2334,7 @@ function makeOrder(C, opts = {}){
   if (lvl >= 2 && toppings.length > 1 && Math.random() < .25 && o.no.length < 2){ const t2 = pick(toppings.filter(t => !o.no.includes(t))); if (t2) o.no.push(t2); }
   if (lvl >= 2 && Math.random() < .3){ const ex = pick(['cheese', 'pickle', 'lettuce', 'tomato'].filter(e => M.base.includes(e) && !o.no.includes(e))); if (ex) o.extra.push(ex); }
   if (DAY.cutOn && !opts.noCut && Math.random() < .45) o.cut = pick(P.grade === 2 ? [2, 2, 4] : [2, 3, 4]);
-  if (DAY.drinksOn && !opts.noDrink && Math.random() < (DAY.weather === 'hot' ? .7 : .45)){
+  if (DAY.drinksOn && !opts.noDrink && Math.random() < (DAY.weather === 'hot' || (DAY.event && DAY.event.drinks) ? .7 : .45)){
     let id = DAY.weather === 'hot' ? pick(['lemonade', 'lemonade', 'juice', 'milk']) : DAY.weather === 'snowy' || DAY.weather === 'rainy' ? pick(['cocoa', 'cocoa', 'milk', 'juice']) : pick(['lemonade', 'milk', 'juice', 'cocoa']);
     o.drinks.push({ id, n: P.grade !== 2 && Math.random() < .3 ? 2 : 1 });
   }
@@ -2459,7 +2503,7 @@ function askProblem(prob, opt = {}){
   return new Promise(res => {
     const sk = SKILLS[prob.skill], subj = SUBJ[sk.subj];
     PROB = { prob, res, attempts: 0, done: false, given: [], t: 0 };
-    MODAL++;
+    MODAL++; AudioSys.focus(true);
     $('probSubj').textContent = `${subj.ko} ${subj.en}`; $('probSubj').style.background = subj.color;
     $('probSkill').textContent = `${sk.ko} · ${sk.std}`;
     $('probWho').textContent = opt.who || ''; $('probWho').hidden = !opt.who;
@@ -2502,7 +2546,7 @@ function finishProblem(first, solved){
   const S = PROB; S.done = true;
   const ans = S.prob.type === 'coins' ? money(S.prob.answerCents) : S.prob.answer;
   let head;
-  if (first){ head = pick(['정답이에요!', '최고예요!', '완벽해요!', '딩동댕!']); AudioSys.sfx('correct'); setTimeout(() => AudioSys.sfx('star'), 280); P.stars++; flyText('+1 ★', 270, 300, '#E6A100'); }
+  if (first){ head = pick(['정답이에요!', '최고예요!', '완벽해요!', '딩동댕!']); AudioSys.sfx('correct'); setTimeout(() => AudioSys.sfx('star'), 280); P.stars++; flyText('+1 ★', 270, 300, '#E6A100'); goalTick('solve'); }
   else if (solved){ head = '잘 고쳤어요!'; AudioSys.sfx('okay'); }
   else head = `정답은 <span class="en">${esc(ans)}</span> 이에요.`;
   $('probExp').innerHTML = `<b>${head}</b><br>${esc(S.prob.explain || '')}`;
@@ -2513,7 +2557,7 @@ function finishProblem(first, solved){
 }
 function closeProblem(){
   const S = PROB; if (!S) return;
-  PROB = null; show('prob', false); MODAL = Math.max(0, MODAL - 1); Voice.stop();
+  PROB = null; show('prob', false); MODAL = Math.max(0, MODAL - 1); Voice.stop(); AudioSys.focus(false);
   S.res(S.result || { ok: false });
 }
 function renderTray(){
@@ -3079,7 +3123,8 @@ function updateCustomers(dt){
     const k = cur.pat / cur.maxPat;
     cur.mood = k < .25 ? 'upset' : k < .5 ? 'wait' : 'idle';
     $('patience').firstElementChild.style.width = Math.max(0, k * 100) + '%';
-    if (cur.pat <= 0){
+    if (cur.pat <= 0 && DAY.n <= 2){ cur.pat = 0; cur.mood = 'wait'; if (!cur.kindToast){ cur.kindToast = true; toast(`${josa(cur.entry.C.ko, '이/가')} 기다려 줄게요. 천천히 해요!`, 2200); } }
+    else if (cur.pat <= 0){
       DAY.left++; AudioSys.sfx('sad'); toast(`${josa(cur.entry.C.ko, '이/가')} 기다리다 돌아갔어요…`, 2200); hana('oops', null, 2000);
       customerLeave(false);
     }
@@ -3090,6 +3135,42 @@ function updateCustomers(dt){
   }
 }
 
+/* ---------- goals, regulars, fame ---------- */
+function renderGoals(popIdx = -1){
+  const box = $('goals'); if (!DAY || !DAY.goals) { box.hidden = true; return; }
+  box.innerHTML = `<div class="gt">오늘의 목표</div>` + DAY.goals.map((G, i) =>
+    `<div class="gl ${G.done ? 'done' : ''} ${i === popIdx ? 'pop' : ''}"><i class="ck"></i>${GOAL_TXT[G.id](G.n)}<b>${G.id === 'tips' ? `${fmt$(Math.min(G.have, G.n))}/${fmt$(G.n)}` : `${Math.min(G.have, G.n)}/${G.n}`}</b></div>`).join('');
+}
+function goalTick(id, amt = 1){
+  if (!DAY || !DAY.goals || !amt) return;
+  DAY.goals.forEach((G, i) => {
+    if (G.id !== id || G.done) return;
+    G.have += amt;
+    if (G.have >= G.n){
+      G.done = true; P.stars++; P.fame = (P.fame || 0) + 2; P.goalsDone = (P.goalsDone || 0) + 1;
+      setTimeout(() => { AudioSys.sfx('unlock'); toast(`목표 달성! ${GOAL_TXT[G.id](G.n)} ★+1`, 2000); confetti(400, 110, 26); flyText('+1 ★', 430, 120, '#E6A100'); updateHUD(); }, 350);
+      if (DAY.goals.every(x => x.done)) setTimeout(() => { P.cash += 300; AudioSys.sfx('cheer'); toast('오늘의 목표 모두 달성! 보너스 $3', 2400); flyText('+$3', 430, 150); updateHUD(); saveGame(); }, 2500);
+    }
+    renderGoals(G.done ? i : -1);
+  });
+}
+function friendOf(C){ const k = C.name; P.friends[k] = P.friends[k] || { h: 0, beat: 0, visits: 0 }; return P.friends[k]; }
+// after a good meal the customer likes Hana a bit more; at 2 / 6 / 11 hearts a short story opens
+async function friendAfterMeal(C, score){
+  const F = friendOf(C); F.visits++;
+  F.h += score === 3 ? 2 : score === 2 ? 1 : 0;
+  P.fame = (P.fame || 0) + score;
+  const S = STORIES[C.name]; if (!S || F.beat >= S.beats.length || F.h < FRIEND_BEATS[F.beat]) return;
+  const beat = S.beats[F.beat]; F.beat++;
+  P.fame += 3; DAY.stories.push(C.name);
+  AudioSys.sfx('door'); toast(`${C.ko}의 이야기 ♥ ${F.beat}/3`, 1600);
+  await sleep(500);
+  await say(beat.map(([who, txt]) => [who === 'C' ? C : who, txt, 'happy']));
+  if (F.beat === S.beats.length){ AudioSys.sfx('unlock'); toast(`스티커를 받았어요: ${S.sticker}!`, 2200); confetti(300, 300, 20); }
+  saveGame();
+}
+function confetti(x, y, n = 18){ for (let i = 0; i < n; i++) FX.push({ kind: 'confetti', x, y, vx: rand(-140, 140), vy: rand(-220, -60), life: 1.6 + Math.random() * .6, col: RAINBOW[i % RAINBOW.length], rot: rand(0, 6) }); }
+
 /* ---------- serving & payment ---------- */
 async function serve(){
   if (!cur || cur.state !== 'wait'){ toast(cur ? '손님이 주문하는 중이에요' : '아직 손님이 없어요'); return; }
@@ -3097,7 +3178,10 @@ async function serve(){
   if (j.empty){ toast('접시가 비어 있어요!'); AudioSys.sfx('cancel'); return; }
   if (j.score === 0){ AudioSys.sfx('sad'); cur.mood = 'upset'; toast('이건 주문한 음식이 아니에요! ' + j.issues[0], 2600); if (!cur.entry.phone) cur.pat = Math.max(1, cur.pat - cur.maxPat * .1); return; }
   cur.state = 'paying'; cur.served = true;
+  const cutOk = cur.order.cut > 1 && (KIT.plate.cut || 1) === cur.order.cut;
+  const drinkN = cur.order.drinks.reduce((s, d) => s + d.n, 0), drinksOk = drinkN && !j.issues.some(x => x.startsWith('음료'));
   KIT.plate = { layers: [], cut: 1 }; KIT.tray = []; updateCutLabel();
+  goalTick('serve'); if (j.score === 3) goalTick('perfect'); if (cutOk) goalTick('cut'); if (drinksOk) goalTick('drinks', drinkN);
   DAY.hearts += j.score; DAY.maxHearts += 3; DAY.served++; P.served++; if (j.score === 3) P.perfect++;
   AudioSys.sfx(j.score === 3 ? 'happy' : j.score === 2 ? 'okay' : 'sad');
   cur.mood = j.score >= 2 ? 'happy' : 'upset';
@@ -3107,7 +3191,7 @@ async function serve(){
   toast(msg, j.score === 3 ? 1500 : 3000);
   await sleep(700);
   if (cur.entry.phone) await doDelivery(j);
-  else await doPayment(j);
+  else { await doPayment(j); await friendAfterMeal(cur.entry.C, j.score); }
   customerLeave(j.score >= 2);
 }
 function tipFor(j){ const fast = cur.entry.phone || cur.pat / cur.maxPat > .5; return j.score === 3 ? (fast ? 150 : 100) : j.score === 2 ? (fast ? 50 : 25) : 0; }
@@ -3135,7 +3219,7 @@ async function doPayment(j){
   pay(o.price, tip);
 }
 function pay(price, tip){
-  P.cash += price + tip; DAY.revenue += price; DAY.tips += tip; P.earned += price + tip;
+  P.cash += price + tip; DAY.revenue += price; DAY.tips += tip; P.earned += price + tip; goalTick('tips', tip);
   AudioSys.sfx('register'); setTimeout(() => AudioSys.sfx('coin'), 200);
   flyText(`+${fmt$(price + tip)}`, 400, 230); if (tip) setTimeout(() => flyText(`팁 ${fmt$(tip)}`, 400, 262, '#E0558A'), 300);
   burst('coin', 400, 300, 6);
@@ -3161,7 +3245,7 @@ async function doDelivery(j){
     tries++;
     const ok = L === MAP.target;
     if (tries === 1){ first = ok; recordResult('e_prep', ok, { q: `Find ${MAP.clue}.`, answer: `${MAP.target.color} house` }); }
-    if (ok){ MAP.highlight = L; AudioSys.sfx('correct'); if (first){ P.stars++; flyText('+1 ★', 270, 260, '#E6A100'); setTimeout(() => AudioSys.sfx('star'), 250); } updateHUD(); break; }
+    if (ok){ MAP.highlight = L; AudioSys.sfx('correct'); if (first){ P.stars++; flyText('+1 ★', 270, 260, '#E6A100'); setTimeout(() => AudioSys.sfx('star'), 250); goalTick('solve'); } updateHUD(); break; }
     MAP.wrong = L; AudioSys.sfx('wrong');
     $('mapKo').innerHTML = `힌트: <b class="en">${MAP.prep}</b> = ${PREP_KO[MAP.prep]} · 찾는 곳: ${MAP.ko}의 <span class="en">${MAP.target.color}</span> house`;
     if (tries >= 3){ MAP.highlight = MAP.target; await sleep(1200); break; }
@@ -3187,7 +3271,7 @@ async function doDelivery(j){
   await say(lines);
   const tip = tipFor(j) + 200;
   pay(o.price, tip);
-  toast('배달비 $2 포함!', 1600);
+  toast('배달비 $2 포함!', 1600); goalTick('delivery'); P.fame = (P.fame || 0) + j.score; friendOf(cur.entry.C).visits++;
   await sleep(900);
   SCENE = 'service'; show('actions', true); AudioSys.play(WEATHER[DAY.weather].music);
   DAY.deliveryDone = true;
