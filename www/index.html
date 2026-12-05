@@ -2523,8 +2523,9 @@ function say(lines){
     let i = 0; const box = $('dlg');
     const showLine = () => {
       const [who, text, mood] = lines[i];
-      const sp = SPEAKERS[who] || { ko: who.ko || who.name };
-      $('dlgName').textContent = sp.ko; $('dlgText').textContent = text;
+      let txt = tx(text);
+      if (who === 'mocha' && !isKo() && /[가-힣]/.test(txt)) txt = 'Meow!';
+      $('dlgName').textContent = SPEAKERS[who] ? tr(who) : nm(who); $('dlgText').textContent = txt;
       DLG = { who: SPEAKERS[who] ? who : who, mood: mood || 'happy' };
       drawFacePortrait($('dlgFace'), who, mood || 'happy');
       if (who === 'mocha') AudioSys.sfx('meow'); else AudioSys.sfx('blip', 700);
@@ -2986,11 +2987,16 @@ let BIG = null;          // field-trip bus state
 const TRUCK = { x: 196, gy: 392, w: 340 };
 const WINDOW_X = 300;    // where customers stand
 
+// safe area (notch / gesture bar): read env(safe-area-inset-*) from a probe element
+const SAFE = document.createElement('div');
+SAFE.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+document.body.appendChild(SAFE);
 function fit(){
-  const vw = window.innerWidth, vh = window.innerHeight;
+  const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sr = parseFloat(cs.paddingRight) || 0, sb = parseFloat(cs.paddingBottom) || 0, sl = parseFloat(cs.paddingLeft) || 0;
+  const vw = window.innerWidth - sl - sr, vh = window.innerHeight - st - sb;
   KS = Math.min(vw / W, vh / H);
   stage.style.transform = `scale(${KS})`;
-  stage.style.left = Math.round((vw - W * KS) / 2) + 'px'; stage.style.top = Math.round((vh - H * KS) / 2) + 'px';
+  stage.style.left = Math.round(sl + (vw - W * KS) / 2) + 'px'; stage.style.top = Math.round(st + (vh - H * KS) / 2) + 'px';
   const dpr = Math.min(2.5, window.devicePixelRatio || 1);
   cv.width = Math.round(W * KS * dpr); cv.height = Math.round(H * KS * dpr);
   g.setTransform(KS * dpr, 0, 0, KS * dpr, 0, 0);
@@ -2998,7 +3004,7 @@ function fit(){
 window.addEventListener('resize', fit);
 function hana(mood, action, ms = 1500){ HANAST = { mood, action, until: TT + ms / 1000 }; }
 function truckOpts(extra = {}){
-  return Object.assign({ paint: P && P.paint, awning: P && P.awning, lights: owns('lights'), plants: owns('plants'), neon: owns('neon'), catbed: owns('catbed'), t: TT }, extra);
+  return Object.assign({ fame: P ? fameLv() : 0, paint: P && P.paint, awning: P && P.awning, lights: owns('lights'), plants: owns('plants'), neon: owns('neon'), catbed: owns('catbed'), t: TT }, extra);
 }
 function skyKind(){ return DAY ? (DAY.weather === 'hot' ? 'hot' : DAY.weather) : 'sunny'; }
 
@@ -3021,7 +3027,7 @@ function resetKitchen(){
   KIT.toaster = { n: 0, t: 0, dur: owns('fasttoast') ? 3 : 5, done: false };
   updateCutLabel();
 }
-function updateCutLabel(){ $('cutLbl').textContent = KIT.plate.cut > 1 ? `${KIT.plate.cut}조각` : '자르기'; show('btnCut', !!(DAY && DAY.cutOn)); }
+function updateCutLabel(){ $('cutLbl').textContent = KIT.plate.cut > 1 ? LL(`${KIT.plate.cut} pieces`, `${KIT.plate.cut}조각`) : tr('cut'); show('btnCut', !!(DAY && DAY.cutOn)); }
 
 /* ---------- drawing the service screen ---------- */
 function drawTopScene(o = {}){
@@ -3524,19 +3530,21 @@ function updateBig(dt){
 async function startDay(){
   setupDay(); resetKitchen(); updateHUD();
   SCENE = 'intro'; show('hud', true); show('title', false);
-  AudioSys.play('title');
-  const w = WEATHER[DAY.weather];
-  $('dayCardD').textContent = `${DAY.n}일째${DAY.def.free ? ' · 자유 영업' : ''}`;
-  $('dayCardW').textContent = `메이플 타운 · ${w.ko} ${w.tempF}°F`;
+  AudioSys.play('morning'); HanaMusic.setSeason(DAY.season);
+  const w = WEATHER[DAY.weather], wd = WEEKDAYS[DAY.cal.wd], se = SEASONS[DAY.season];
+  $('dayCardD').textContent = LL(`Day ${DAY.n} · ${wd[1]}`, `${DAY.n}일째 · ${wd[0]}`);
+  $('dayCardW').innerHTML = `${tr('town')} · ${nm(se)} · ${LL(cap(w.en), w.ko)} ${DAY.tempF}°F`
+    + (DAY.event ? `<div class="ev">${esc(nm(DAY.event))}</div>` : '')
+    + `<div class="goalsList"><b>${tr('goals')}</b><br>${DAY.goals.map(G => '○ ' + GOAL_TXT[G.id](G.n) + ` (${G.id === 'tips' ? fmt$(G.n) : G.n})`).join('<br>')}</div>`;
   show('dayCard', true); AudioSys.sfx('bell');
-  await sleep(1600); show('dayCard', false);
+  await sleep(2600); show('dayCard', false);
   await say(DAY.def.intro.map(l => [l[0], l[1]]));
   SCENE = 'market'; AudioSys.play('market');
   await openMarket();
   startService();
 }
 function startService(){
-  SCENE = 'service'; show('actions', true); updateCutLabel();
+  SCENE = 'service'; show('actions', true); updateCutLabel(); renderGoals(); show('goals', true);
   AudioSys.play(WEATHER[DAY.weather].music);
   Loops.set('rain', DAY.weather === 'rainy');
   if (DAY.n === 1 && !P.tutored){
@@ -3545,7 +3553,7 @@ function startService(){
   } else spawnNext();
 }
 async function endService(){
-  show('actions', false); show('bubble', false); Loops.stopAll();
+  show('actions', false); show('bubble', false); show('goals', false); Loops.stopAll();
   SCENE = 'closing'; AudioSys.play('dayend');
   await say([['hana', pick(LL(['Closing time! Down goes the shutter.', 'Phew, we worked hard today!', 'Mocha, how was today?'], ['오늘 영업 끝! 셔터를 내리자.', '휴, 오늘도 열심히 일했다!', '모카야, 오늘 장사 어땠어?']))], ['mocha', '야옹~']]);
   await openDayEnd();
@@ -3556,10 +3564,11 @@ async function endService(){
 
 /* ---------- title ---------- */
 function goTitle(){
-  SCENE = 'title'; show('title', true); show('hud', false);
+  SCENE = 'title'; show('title', true); show('hud', false); show('goals', false);
   const sv = loadGame();
   show('tContinue', !!sv);
-  $('tSave').textContent = sv ? `${sv.day}일째 · 가진 돈 ${fmt$(sv.cash)} · 별 ${sv.stars}개` : '';
+  delete $('tNew').dataset.sure; $('tNew').textContent = tr('newGame');
+  $('tSave').textContent = sv ? LL(`Day ${sv.day} · ${fmt$(sv.cash)} · ★ ${sv.stars}`, `${sv.day}일째 · 가진 돈 ${fmt$(sv.cash)} · 별 ${sv.stars}개`) : '';
   AudioSys.play('title');
 }
 function drawTitle(){
@@ -3584,6 +3593,12 @@ function tick(dt){
   if (PROB && PROB.prob.visual) drawVisualCanvas();
   if (DLG && Math.floor(TT * 10) % 2 === 0) drawFacePortrait($('dlgFace'), DLG.who, DLG.mood);
   if (SHOP_OPEN) drawShopPreview();
+  if (NEWS) drawNewsCanvas();
+  musicIntensity();
+  if ((TT * 4 | 0) !== LBOX.k){ LBOX.k = TT * 4 | 0; const sk = SKY[SCENE === 'title' || SCENE === 'market' ? 'sunny' : SCENE === 'closing' ? 'dusk' : skyKind()] || SKY.sunny;
+    const bot = SCENE === 'title' ? '#7FB86A' : SCENE === 'market' ? '#E8DCC0' : SCENE === 'map' ? '#C98A4A' : SCENE === 'arrive' ? '#7FB86A' : '#6A6E78';
+    const top = SCENE === 'map' ? '#C98A4A' : sk[0], v = top + '|' + bot;
+    if (v !== LBOX.v){ LBOX.v = v; $('wrap').style.background = `linear-gradient(${top} 0 50%, ${bot} 50% 100%)`; } }
   if (SCENE === 'title' || SCENE === 'boot'){ drawTitle(); return; }
   if (SCENE === 'market'){ drawMarket(g, W, 0, H - 120, TT); g.fillStyle = '#E8DCC0'; g.fillRect(0, H - 120, W, 120); drawHanaFull(g, 90, H - 40, 170, 'happy', TT, 'basket'); return; }
   if (SCENE === 'map'){ drawMapScene(dt); drawFX(dt); return; }
@@ -3611,6 +3626,51 @@ function drawShopPreview(){
   drawTruck(gg, 100, 206, 276, truckOpts({ hanaMood: 'happy', hanaAction: 'wave' }));
 }
 
+const LBOX = { k: -1, v: '' };
+// busy lunch rush → more layers + slightly faster; calm otherwise
+function musicIntensity(){
+  let x = .5;
+  if (SCENE === 'service' && DAY && cur){
+    const left = DAY.queue.length - DAY.idx, k = cur.maxPat ? cur.pat / cur.maxPat : 1;
+    x = left <= 2 ? .9 : DAY.idx >= 2 ? .7 : .55;
+    if (cur.state === 'wait' && k < .35 && !cur.entry.phone) x = Math.max(x, .85);
+  } else if (SCENE === 'title' || SCENE === 'closing') x = .4;
+  AudioSys.intensity(x);
+}
+
+/* ---------- Android back button & app lifecycle ----------
+   Back → pause menu (settings). Back again while the menu is open → close the app (title: exit).
+   Uses @capacitor/app when running as an app; browsers use history/popstate. */
+function closeTopOverlay(){
+  if (!$('book').hidden){ closeBook(); return true; }
+  if (!$('report').hidden){ $('repClose').click(); return true; }
+  if (!$('album').hidden){ $('albClose').click(); return true; }
+  return false;
+}
+function onBack(){
+  if (SETTINGS_OPEN){ // second back press on the pause menu → leave the app
+    const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (A && A.exitApp){ saveGame(); A.exitApp(); return; }
+    closeSettings(); return;
+  }
+  if (closeTopOverlay()) return;
+  if (SCENE === 'title'){
+    const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (A && A.exitApp){ A.exitApp(); return; }
+  }
+  openSettings(SCENE !== 'title');
+}
+(function setupBack(){
+  const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (A && A.addListener){ A.addListener('backButton', () => onBack()); return; }
+  try { history.pushState({ hana: 1 }, ''); window.addEventListener('popstate', () => { onBack(); history.pushState({ hana: 1 }, ''); }); } catch(e){}
+})();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ AudioSys.pause(); saveGame(); if (SCENE === 'service' && !MODAL && P) openSettings(true); }
+  else AudioSys.resume();
+});
+window.addEventListener('pagehide', () => saveGame());
+
 /* ---------- input ---------- */
 function toStage(e){ const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / KS, y: (e.clientY - r.top) / KS }; }
 cv.addEventListener('pointerdown', e => {
@@ -3635,12 +3695,13 @@ $('trayGive').onclick = () => giveChange();
 $('hudSet').onclick = () => openSettings(true);
 $('tNew').onclick = async () => {
   AudioSys.init(); AudioSys.sfx('confirm');
-  if (loadGame() && !$('tNew').dataset.sure){ $('tNew').dataset.sure = 1; $('tNew').textContent = '정말 처음부터? 한 번 더 눌러요'; return; }
+  if (loadGame() && !$('tNew').dataset.sure){ $('tNew').dataset.sure = 1; $('tNew').textContent = tr('sureNew'); return; }
   const gr = await chooseGrade(); if (!gr) return;
   P = newProfile(gr); saveGame(); startDay();
 };
 $('tContinue').onclick = () => { AudioSys.init(); AudioSys.sfx('confirm'); P = loadGame(); if (!P) return; startDay(); };
 $('tReport').onclick = () => { AudioSys.init(); openReport(); };
+$('tAlbum').onclick = () => { AudioSys.init(); openAlbum(); };
 $('tSettings').onclick = () => { AudioSys.init(); openSettings(false); };
 
 /* ---------- test hooks ---------- */
@@ -3673,6 +3734,7 @@ window.__hana = {
 };
 
 /* ---------- boot ---------- */
+applyLang();
 fit();
 buildMoneyImages();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => buildMoneyImages());
