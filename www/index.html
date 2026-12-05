@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
@@ -245,25 +245,25 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
   <canvas id="cv" width="540" height="960"></canvas>
 
   <div id="hud" hidden>
-    <div class="chip" id="hudDay"><span class="k">하루</span><b>1</b></div>
+    <div class="chip" id="hudDay"><span class="k" data-i18n="day">Day</span><b>1</b></div>
     <div class="chip" id="hudMoney"><i class="coinDot"></i><b>$0</b></div>
     <div class="chip" id="hudStars"><i class="starDot"></i><b>0</b></div>
     <div class="chip" id="hudClock">11:00</div>
-    <button class="chip" id="hudSet" aria-label="설정"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="chip" id="hudSet" aria-label="Settings" data-i18n-aria="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 
   <div id="bubble" class="panel" hidden>
-    <div class="who"><b id="bubWho">손님</b><span id="bubWhoEn" class="en"></span>
-      <button class="spkBtn spk" id="bubSpk" aria-label="읽어 주기"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+    <div class="who"><b id="bubWho">Customer</b><span id="bubWhoEn" class="en"></span>
+      <button class="spkBtn spk" id="bubSpk" aria-label="Read aloud" data-i18n-aria="readAloud"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
     <div class="txt en" id="bubTxt"></div>
     <div id="patience"><i></i></div>
   </div>
 
   <div id="actions" hidden>
-    <button class="btn white" id="btnTrash"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>버리기</button>
-    <button class="btn sun" id="btnCut"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 4M16 16L5 4"/></svg><span id="cutLbl">자르기</span></button>
-    <button class="btn sky" id="btnBook"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>메뉴판</button>
-    <button class="btn teal" id="btnServe"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5"/></svg>내놓기</button>
+    <button class="btn white" id="btnTrash"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="trash">Trash</span></button>
+    <button class="btn sun" id="btnCut"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 4M16 16L5 4"/></svg><span id="cutLbl">Cut</span></button>
+    <button class="btn sky" id="btnBook"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span data-i18n="book">Menu</span></button>
+    <button class="btn teal" id="btnServe"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5"/></svg><span data-i18n="serve">Serve</span></button>
   </div>
 
   <div id="goals" class="panel" hidden></div>
@@ -274,71 +274,71 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 
   <!-- title -->
   <div id="title" hidden>
-    <div class="tLogo"><div class="a">Hana's</div><div class="b">Sandwich Truck</div><div class="c">하나의 샌드위치 트럭</div></div>
+    <div class="tLogo"><div class="a">Hana's</div><div class="b">Sandwich Truck</div><div class="c" data-i18n="subtitle">Read orders · Cook · Learn!</div></div>
     <div class="tBtns">
       <div class="tSave" id="tSave"></div>
-      <button class="btn" id="tContinue">이어하기</button>
-      <button class="btn sun" id="tNew">처음부터 시작</button>
-      <div class="row"><button class="btn white small" id="tAlbum">단골 수첩</button><button class="btn white small" id="tReport">부모님 리포트</button><button class="btn white small" id="tSettings">설정</button></div>
+      <button class="btn" id="tContinue" data-i18n="cont">Continue</button>
+      <button class="btn sun" id="tNew" data-i18n="newGame">New game</button>
+      <div class="row"><button class="btn white small" id="tAlbum" data-i18n="album">Regulars</button><button class="btn white small" id="tReport" data-i18n="report">Parents</button><button class="btn white small" id="tSettings" data-i18n="settings">Settings</button></div>
     </div>
   </div>
 
   <!-- dialogue -->
   <div id="dayCard" class="panel" hidden><div class="d" id="dayCardD"></div><div class="w" id="dayCardW"></div></div>
-  <div id="dlg" class="panel" hidden><canvas id="dlgFace" width="192" height="192"></canvas><div style="flex:1"><div id="dlgName"></div><div id="dlgText"></div></div><div id="dlgNext">눌러서 계속 ▸</div></div>
+  <div id="dlg" class="panel" hidden><canvas id="dlgFace" width="192" height="192"></canvas><div style="flex:1"><div id="dlgName"></div><div id="dlgText"></div></div><div id="dlgNext" data-i18n="tapNext">Tap to continue ▸</div></div>
 
   <!-- problem -->
   <div id="prob" class="overlay" hidden>
     <div class="modal panel">
-      <div class="probTop"><span class="subj" id="probSubj">수학</span><span class="skillName" id="probSkill"></span></div>
+      <div class="probTop"><span class="subj" id="probSubj">Math</span><span class="skillName" id="probSkill"></span></div>
       <div class="probWho" id="probWho"></div>
-      <div id="probQ"><span class="en" id="probText"></span><button class="spkBtn" id="probSpk" aria-label="문제 읽어 주기"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+      <div id="probQ"><span class="en" id="probText"></span><button class="spkBtn" id="probSpk" aria-label="Read the problem" data-i18n-aria="readProblem"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
       <canvas id="probVis" width="952" height="340"></canvas>
       <div id="probChoices"></div>
       <div id="tray" hidden>
-        <div class="trayGiven"><div id="trayPile"></div><div>준 돈 <span class="sum" id="traySum">$0.00</span></div></div>
+        <div class="trayGiven"><div id="trayPile"></div><div><span data-i18n="given">Given</span> <span class="sum" id="traySum">$0.00</span></div></div>
         <div class="trayBtns" id="trayBtns"></div>
-        <div class="probBar"><button class="btn white small" id="trayClear">다시 세기</button><button class="btn teal small" id="trayGive">거스름돈 주기</button></div>
+        <div class="probBar"><button class="btn white small" id="trayClear" data-i18n="recount">Start over</button><button class="btn teal small" id="trayGive" data-i18n="giveChange">Give change</button></div>
       </div>
       <div id="probHint" hidden></div>
       <div id="probExp" hidden></div>
-      <div class="probBar"><button class="btn white small" id="probHintBtn">힌트 보기</button><button class="btn teal" id="probNext" hidden>계속</button></div>
+      <div class="probBar"><button class="btn white small" id="probHintBtn" data-i18n="hintBtn">Hint</button><button class="btn teal" id="probNext" hidden data-i18n="next">Next</button></div>
     </div>
   </div>
 
   <!-- generic overlays -->
   <div id="market" class="overlay clear" hidden><div class="modal panel">
-    <h2>시장에서 장보기</h2><div class="sub" id="mkSub"></div>
+    <h2 data-i18n="market">Market shopping</h2><div class="sub" id="mkSub"></div>
     <div class="mkGrid" id="mkGrid"></div>
-    <div class="mkFoot"><div class="tot">합계 <b id="mkTot">$0</b> <span class="mkMeta" id="mkCash"></span></div>
-      <button class="btn white small" id="mkAuto">필요한 만큼 담기</button><button class="btn teal small" id="mkPay">계산하기</button></div>
+    <div class="mkFoot"><div class="tot"><span data-i18n="total">Total</span> <b id="mkTot">$0</b> <span class="mkMeta" id="mkCash"></span></div>
+      <button class="btn white small" id="mkAuto" data-i18n="autoCart">Fill my cart</button><button class="btn teal small" id="mkPay">Pay</button></div>
   </div></div>
 
   <div id="book" class="overlay" hidden><div class="modal panel">
-    <h2>하나의 메뉴판</h2><div class="sub">재료는 아래에서부터 위로 쌓아요. 영어 이름도 함께 익혀요!</div>
+    <h2 data-i18n="bookTitle">Hana's Menu</h2><div class="sub" data-i18n="bookSub">Stack food from the bottom up.</div>
     <div id="bookPages"></div>
-    <div class="note" style="margin-top:10px">· <span class="en">no ___</span> = ___ 빼 주세요 &nbsp; · <span class="en">extra ___</span> = ___ 하나 더<br>· <span class="en">cut it in half</span> = 2조각, <span class="en">thirds</span> = 3조각, <span class="en">fourths</span> = 4조각<br>· 패티·치킨·달걀은 그릴에서 익혀요. BLT·달걀 샌드위치는 토스터로 구운 빵!</div>
-    <div class="probBar"><button class="btn teal" id="bookClose">닫기</button></div>
+    <div class="note" style="margin-top:10px" data-i18n-html="bookNote"></div>
+    <div class="probBar"><button class="btn teal" id="bookClose" data-i18n="close">Close</button></div>
   </div></div>
 
   <div id="dayend" class="overlay" hidden><div class="modal panel" id="dayendBody"></div></div>
   <div id="shop" class="overlay" hidden><div class="modal panel">
-    <h2>트럭 꾸미기 상점</h2><div class="sub" id="shopSub"></div>
+    <h2 data-i18n="shopTitle">Truck Shop</h2><div class="sub" id="shopSub"></div>
     <canvas id="shopPrev" width="952" height="440"></canvas>
     <div class="shopList" id="shopList"></div>
-    <div class="probBar"><button class="btn teal" id="shopGo">다음 날 시작</button></div>
+    <div class="probBar"><button class="btn teal" id="shopGo" data-i18n="nextDay">Start next day</button></div>
   </div></div>
   <div id="news" class="overlay" hidden><div class="modal" style="max-width:470px" id="newsBody"></div></div>
   <div id="album" class="overlay" hidden><div class="modal panel" id="albumBody"></div></div>
   <div id="report" class="overlay" hidden><div class="modal panel" id="reportBody"></div></div>
   <div id="settings" class="overlay" hidden><div class="modal panel" id="settingsBody"></div></div>
   <div id="gradeSel" class="overlay" hidden><div class="modal panel">
-    <h2>몇 학년 문제로 할까요?</h2><div class="sub">미국 초등학교 기준이에요. 나중에 설정에서 바꿀 수 있어요.</div>
+    <h2 data-i18n="gradeTitle">Which grade?</h2><div class="sub" data-i18n="gradeSub"></div>
     <div style="display:flex; flex-direction:column; gap:10px">
-      <button class="btn sun" data-grade="2">2학년 <span class="en" style="font-size:16px">Grade 2</span></button>
-      <button class="btn sky" data-grade="3">3학년 <span class="en" style="font-size:16px">Grade 3</span></button>
-      <button class="btn grape" data-grade="mix">섞어서 <span class="en" style="font-size:16px">Mix</span></button>
-      <button class="btn white small" id="gradeCancel">취소</button>
+      <button class="btn sun" data-grade="2"><span data-i18n="g2">Grade 2</span></button>
+      <button class="btn sky" data-grade="3"><span data-i18n="g3">Grade 3</span></button>
+      <button class="btn grape" data-grade="mix"><span data-i18n="gmix">Mix</span></button>
+      <button class="btn white small" id="gradeCancel" data-i18n="cancel">Cancel</button>
     </div>
   </div></div>
 </div>
@@ -369,6 +369,54 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
+
+/* ---------------- Language ----------------
+   Default English; Korean can be chosen in Settings (saved). Learning content
+   (orders, questions, answer choices) always stays in English. */
+const LANG = { cur: store.get('hana-lang', 'en') === 'ko' ? 'ko' : 'en' };
+const isKo = () => LANG.cur === 'ko';
+const LL = (en, ko) => LANG.cur === 'ko' ? ko : en;          // inline two-language text
+const B = (en, ko) => ({ en, ko });                          // two-language text kept in data
+const tx = x => x && typeof x === 'object' && 'en' in x ? (LANG.cur === 'ko' ? x.ko : x.en) : x;
+const nm = o => !o ? '' : LANG.cur === 'ko' ? o.ko : (o.label || o.name || o.en);   // display name of data items
+const STR = {
+  en: {
+    appName: "Hana's Sandwich Truck", subtitle: 'Read orders · Cook · Learn!', day: 'Day', settings: 'Settings', customer: 'Customer', readAloud: 'Read aloud',
+    trash: 'Trash', cut: 'Cut', book: 'Menu', serve: 'Serve', cont: 'Continue', newGame: 'New game', album: 'Regulars', report: 'Parents',
+    tapNext: 'Tap to continue ▸', math: 'Math', readProblem: 'Read the problem', given: 'Given', recount: 'Start over', giveChange: 'Give change',
+    hintBtn: 'Hint', next: 'Next', market: 'Market shopping', total: 'Total', autoCart: 'Fill my cart', pay: 'Pay',
+    bookTitle: "Hana's Menu", bookSub: 'Stack food from the bottom up.',
+    bookNote: '· <span class="en">no ___</span> = leave it out &nbsp; · <span class="en">extra ___</span> = one more<br>· <span class="en">cut it in half</span> = 2 pieces, <span class="en">thirds</span> = 3, <span class="en">fourths</span> = 4<br>· Patties, chicken and eggs cook on the grill. BLT and egg sandwiches use toast!',
+    close: 'Close', shopTitle: 'Truck Shop', nextDay: 'Start next day', gradeTitle: 'Which grade?', gradeSub: 'US elementary school levels. You can change this later in Settings.',
+    g2: 'Grade 2', g3: 'Grade 3', gmix: 'Mix', cancel: 'Cancel', goals: "Today's goals", plateEmpty: 'The plate is empty.',
+    hana: 'Hana', mocha: 'Mocha', sureNew: 'Start over? Tap again', freeDay: 'Free day', town: 'Maple Town',
+    lang: 'Language', music: 'Music', sfx: 'Sound effects', voice: 'Read English aloud (speaker)', autoRead: 'Read problems aloud automatically',
+    hints: 'Show "what next" hints', grade: 'Problem grade', saveTitle: 'Save & go to title', paused: 'Paused',
+  },
+  ko: {
+    appName: '하나의 샌드위치 트럭', subtitle: '하나의 샌드위치 트럭', day: '하루', settings: '설정', customer: '손님', readAloud: '읽어 주기',
+    trash: '버리기', cut: '자르기', book: '메뉴판', serve: '내놓기', cont: '이어하기', newGame: '처음부터 시작', album: '단골 수첩', report: '부모님 리포트',
+    tapNext: '눌러서 계속 ▸', math: '수학', readProblem: '문제 읽어 주기', given: '준 돈', recount: '다시 세기', giveChange: '거스름돈 주기',
+    hintBtn: '힌트 보기', next: '계속', market: '시장에서 장보기', total: '합계', autoCart: '필요한 만큼 담기', pay: '계산하기',
+    bookTitle: '하나의 메뉴판', bookSub: '재료는 아래에서부터 위로 쌓아요. 영어 이름도 함께 익혀요!',
+    bookNote: '· <span class="en">no ___</span> = ___ 빼 주세요 &nbsp; · <span class="en">extra ___</span> = ___ 하나 더<br>· <span class="en">cut it in half</span> = 2조각, <span class="en">thirds</span> = 3조각, <span class="en">fourths</span> = 4조각<br>· 패티·치킨·달걀은 그릴에서 익혀요. BLT·달걀 샌드위치는 토스터로 구운 빵!',
+    close: '닫기', shopTitle: '트럭 꾸미기 상점', nextDay: '다음 날 시작', gradeTitle: '몇 학년 문제로 할까요?', gradeSub: '미국 초등학교 기준이에요. 나중에 설정에서 바꿀 수 있어요.',
+    g2: '2학년', g3: '3학년', gmix: '섞어서', cancel: '취소', goals: '오늘의 목표', plateEmpty: '접시가 비어 있어요.',
+    hana: '하나', mocha: '모카', sureNew: '정말 처음부터? 한 번 더 눌러요', freeDay: '자유 영업', town: '메이플 타운',
+    lang: '언어 Language', music: '배경 음악', sfx: '효과음', voice: '영어 읽어 주기 (스피커 버튼)', autoRead: '문제가 나오면 자동으로 읽기',
+    hints: '"다음 할 일" 힌트 보기', grade: '문제 학년', saveTitle: '저장하고 타이틀로', paused: '잠깐 멈춤',
+  },
+};
+const tr = (k, ...a) => { const v = (STR[LANG.cur] || STR.en)[k] ?? STR.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
+// static page text: elements with data-i18n="key" (text) or data-i18n-html="key"
+function applyLang(){
+  document.documentElement.lang = LANG.cur;
+  document.title = tr('appName');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = tr(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = tr(e.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', tr(e.dataset.i18nAria)); });
+}
+function setLang(l){ LANG.cur = l === 'ko' ? 'ko' : 'en'; store.set('hana-lang', LANG.cur); applyLang(); }
 
 /* ---------------- Audio ----------------
    Music: procedural engine in js/music.js (HanaMusic). This object owns the AudioContext,
@@ -593,44 +641,44 @@ const WEATHER = {
 // story days; after day 5 every day is a free day
 const DAYS = [
   { n: 1, weather: 'sunny', customers: 4, delivery: false, intro: [
-      ['hana', '드디어 내 샌드위치 트럭 첫날이야! 할머니가 물려주신 트럭을 반짝반짝 고쳤어.'],
+      ['hana', B('It\'s the first day of my sandwich truck! I fixed up Grandma\'s old truck until it sparkled.', '드디어 내 샌드위치 트럭 첫날이야! 할머니가 물려주신 트럭을 반짝반짝 고쳤어.')],
       ['mocha', '야옹!'],
-      ['hana', '모카도 신났구나. 주문은 영어로 들어오니까 잘 읽어야 해. 모르는 문장은 스피커 버튼을 누르면 읽어 줘!'],
-      ['hana', '오늘 메뉴는 햄버거와 치즈버거. 먼저 시장에서 장을 보자!'] ] },
+      ['hana', B('Mocha is excited too! Read each order carefully. Tap the speaker button to hear it.', '모카도 신났구나. 주문은 영어로 들어오니까 잘 읽어야 해. 모르는 문장은 스피커 버튼을 누르면 읽어 줘!')],
+      ['hana', B('Today we sell hamburgers and cheeseburgers. First, let\'s shop at the market!', '오늘 메뉴는 햄버거와 치즈버거. 먼저 시장에서 장을 보자!')] ] },
   { n: 2, weather: 'cloudy', customers: 5, delivery: false, intro: [
-      ['hana', '어제 손님들이 맛있대! 오늘은 샌드위치도 팔아 볼 거야.'],
-      ['hana', '새 토스터가 생겼어. BLT는 식빵을 토스터에 구워서 만들어야 해.'] ] },
+      ['hana', B('Everyone loved our food yesterday! Today we sell sandwiches too.', '어제 손님들이 맛있대! 오늘은 샌드위치도 팔아 볼 거야.')],
+      ['hana', B('We have a new toaster! A BLT needs toasted bread.', '새 토스터가 생겼어. BLT는 식빵을 토스터에 구워서 만들어야 해.')] ] },
   { n: 3, weather: 'hot', customers: 5, delivery: true, intro: [
-      ['hana', '오늘은 정말 덥다! 시원한 레모네이드가 잘 팔리겠어.'],
-      ['hana', '치킨버거와 달걀 샌드위치가 새로 나와. 그리고 오늘부터 배달도 시작이야!'],
+      ['hana', B('It\'s so hot today! Cold lemonade will sell fast.', '오늘은 정말 덥다! 시원한 레모네이드가 잘 팔리겠어.')],
+      ['hana', B('Chicken burgers and egg sandwiches are new. And today we start deliveries!', '치킨버거와 달걀 샌드위치가 새로 나와. 그리고 오늘부터 배달도 시작이야!')],
       ['mocha', '야아옹~'] ] },
   { n: 4, weather: 'rainy', customers: 6, delivery: true, intro: [
-      ['hana', '비가 주룩주룩. 그래도 우리 트럭은 지붕이 있어서 괜찮아!'],
-      ['hana', '야채 샌드위치랑 빅버거 등장! 잘라 달라는 주문을 잘 읽어 봐.'] ] },
+      ['hana', B('Rain, rain! But our truck has a roof, so we\'re cozy.', '비가 주룩주룩. 그래도 우리 트럭은 지붕이 있어서 괜찮아!')],
+      ['hana', B('Veggie sandwiches and big burgers are here! Watch for orders that say "cut it".', '야채 샌드위치랑 빅버거 등장! 잘라 달라는 주문을 잘 읽어 봐.')] ] },
   { n: 5, weather: 'sunny', customers: 5, delivery: true, bigOrder: true, intro: [
-      ['hana', '오늘은 메이플 초등학교 현장학습 날이래!'],
-      ['hana', '선생님이 아주 큰 주문을 하신대. 곱셈이랑 나눗셈 실력이 필요할 거야.'] ] },
+      ['hana', B('Today is Maple School\'s field trip day!', '오늘은 메이플 초등학교 현장학습 날이래!')],
+      ['hana', B('The teacher has a really big order. We\'ll need our math skills!', '선생님이 아주 큰 주문을 하신대. 곱셈이랑 나눗셈 실력이 필요할 거야.')] ] },
 ];
 const FREE_INTRO = [
-  [['hana', '오늘도 메이플 타운에 맛있는 냄새를 퍼뜨려 볼까?']],
-  [['hana', '단골손님들이 기다리고 있어! 영업 시작!'], ['mocha', '야옹!']],
-  [['hana', '오늘은 어떤 주문이 들어올까? 두근두근!']],
+  [['hana', B('Let\'s fill Maple Town with yummy smells again!', '오늘도 메이플 타운에 맛있는 냄새를 퍼뜨려 볼까?')]],
+  [['hana', B('Our regulars are waiting. Let\'s open!', '단골손님들이 기다리고 있어! 영업 시작!')], ['mocha', '야옹!']],
+  [['hana', B('What orders will come today? I can\'t wait!', '오늘은 어떤 주문이 들어올까? 두근두근!')]],
 ];
 
 const UPGRADES = [
-  { id: 'paint_yellow', group: 'paint', ko: '트럭 색: 해바라기', price: 15, value: '#FFC94A' },
-  { id: 'paint_red', group: 'paint', ko: '트럭 색: 체리', price: 15, value: '#F0605A' },
-  { id: 'paint_blue', group: 'paint', ko: '트럭 색: 하늘', price: 15, value: '#5CB8F0' },
-  { id: 'paint_lav', group: 'paint', ko: '트럭 색: 라벤더', price: 15, value: '#B49AF0' },
-  { id: 'awn_blue', group: 'awning', ko: '차양: 파랑 줄무늬', price: 12, value: '#3D7FE0' },
-  { id: 'awn_green', group: 'awning', ko: '차양: 초록 줄무늬', price: 12, value: '#3DAA6A' },
-  { id: 'awn_rainbow', group: 'awning', ko: '차양: 무지개', price: 20, value: 'rainbow' },
-  { id: 'lights', group: 'deco', ko: '알전구 줄', price: 20 },
-  { id: 'plants', group: 'deco', ko: '화분 두 개', price: 10 },
-  { id: 'catbed', group: 'deco', ko: '모카의 방석', price: 8 },
-  { id: 'neon', group: 'deco', ko: '반짝이 간판', price: 25 },
-  { id: 'grill3', group: 'tool', ko: '큰 그릴 (자리 3개)', price: 30 },
-  { id: 'fasttoast', group: 'tool', ko: '빠른 토스터', price: 25 },
+  { id: 'paint_yellow', group: 'paint', ko: '트럭 색: 해바라기', label: 'Truck color: Sunflower', price: 15, value: '#FFC94A' },
+  { id: 'paint_red', group: 'paint', ko: '트럭 색: 체리', label: 'Truck color: Cherry', price: 15, value: '#F0605A' },
+  { id: 'paint_blue', group: 'paint', ko: '트럭 색: 하늘', label: 'Truck color: Sky', price: 15, value: '#5CB8F0' },
+  { id: 'paint_lav', group: 'paint', ko: '트럭 색: 라벤더', label: 'Truck color: Lavender', price: 15, value: '#B49AF0' },
+  { id: 'awn_blue', group: 'awning', ko: '차양: 파랑 줄무늬', label: 'Awning: blue stripes', price: 12, value: '#3D7FE0' },
+  { id: 'awn_green', group: 'awning', ko: '차양: 초록 줄무늬', label: 'Awning: green stripes', price: 12, value: '#3DAA6A' },
+  { id: 'awn_rainbow', group: 'awning', ko: '차양: 무지개', label: 'Awning: rainbow', price: 20, value: 'rainbow' },
+  { id: 'lights', group: 'deco', ko: '알전구 줄', label: 'String lights', price: 20 },
+  { id: 'plants', group: 'deco', ko: '화분 두 개', label: 'Two flower pots', price: 10 },
+  { id: 'catbed', group: 'deco', ko: '모카의 방석', label: 'Mocha\'s cushion', price: 8 },
+  { id: 'neon', group: 'deco', ko: '반짝이 간판', label: 'Glowing sign', price: 25 },
+  { id: 'grill3', group: 'tool', ko: '큰 그릴 (자리 3개)', label: 'Big grill (3 spots)', price: 30 },
+  { id: 'fasttoast', group: 'tool', ko: '빠른 토스터', label: 'Fast toaster', price: 25 },
 ];
 const PAINT_DEFAULT = '#5FD3B5', AWNING_DEFAULT = '#F0605A';
 
@@ -647,87 +695,87 @@ const SEASON_ORDER = ['fall', 'winter', 'spring', 'summer'];
 function calOf(n){ return { wd: (n - 1) % 7, season: SEASON_ORDER[Math.floor((n - 1) / 7) % 4], week: Math.floor((n - 1) / 7) + 1 }; }
 function tempFor(weather, season){ if (weather === 'snowy') return 28; if (weather === 'hot') return 92; return Math.round(WEATHER[weather].tempF + SEASONS[season].temp); }
 const SEASON_START = {
-  winter: [['hana', '밤사이 첫눈이 내렸어! 메이플 타운이 하얗게 변했네.'], ['hana', '추운 날엔 따뜻한 핫초코가 인기일 거야.']],
-  spring: [['hana', '공원에 벚꽃이 활짝 피었어! 봄이다!'], ['mocha', '야옹~ (꽃잎을 잡으려고 폴짝!)']],
-  summer: [['hana', '여름 방학 시작! 아이들이 더 많이 놀러 올 거야.'], ['hana', '시원한 레모네이드를 넉넉히 준비하자!']],
-  fall:   [['hana', '다시 단풍이 물들었어. 트럭을 처음 연 계절이 돌아왔네!'], ['hana', '그동안 우리 트럭, 정말 많이 컸다.']],
+  winter: [['hana', B('The first snow fell last night! Maple Town is all white.', '밤사이 첫눈이 내렸어! 메이플 타운이 하얗게 변했네.')], ['hana', B('Hot cocoa will be popular on cold days.', '추운 날엔 따뜻한 핫초코가 인기일 거야.')]],
+  spring: [['hana', B('The cherry trees are blooming in the park. It\'s spring!', '공원에 벚꽃이 활짝 피었어! 봄이다!')], ['mocha', B('Meow~ (Mocha jumps at a flower petal!)', '야옹~ (꽃잎을 잡으려고 폴짝!)')]],
+  summer: [['hana', B('Summer vacation! Lots of kids will come by.', '여름 방학 시작! 아이들이 더 많이 놀러 올 거야.')], ['hana', B('Let\'s get plenty of cold lemonade ready!', '시원한 레모네이드를 넉넉히 준비하자!')]],
+  fall:   [['hana', B('The leaves are red again. It\'s the season our truck first opened!', '다시 단풍이 물들었어. 트럭을 처음 연 계절이 돌아왔네!')], ['hana', B('Our little truck has grown so much.', '그동안 우리 트럭, 정말 많이 컸다.')]],
 };
 // weekday events on free days (day 6+)
 const EVENTS = {
-  2: { id: 'story', ko: '도서관 이야기 시간', line: ['hana', '수요일엔 도서관에서 이야기 시간이 있어. 영어 퀴즈를 내는 손님이 많을지도!'] },
-  4: { id: 'drill', ko: '소방 훈련 날', line: ['hana', '금요일은 소방 훈련 날! 샘 아저씨가 배고파서 일찍 오실 거야.'] },
-  5: { id: 'market', ko: '토요 장터 날', line: ['hana', '토요일엔 광장에 장터가 열려서 손님이 많아! 힘내자!'], extra: 1 },
-  6: { id: 'picnic', ko: '일요일 공원 소풍', line: ['hana', '일요일이라 가족들이 소풍을 왔어. 음료가 잘 팔리겠다!'], drinks: true },
+  2: { id: 'story', ko: '도서관 이야기 시간', label: 'Library Story Time', line: ['hana', B('Wednesday is Story Time at the library. Customers may ask word quizzes!', '수요일엔 도서관에서 이야기 시간이 있어. 영어 퀴즈를 내는 손님이 많을지도!')] },
+  4: { id: 'drill', ko: '소방 훈련 날', label: 'Fire Drill Day', line: ['hana', B('Friday is fire drill day! Sam will come early and hungry.', '금요일은 소방 훈련 날! 샘 아저씨가 배고파서 일찍 오실 거야.')] },
+  5: { id: 'market', ko: '토요 장터 날', label: 'Saturday Market', line: ['hana', B('Saturday market day! Lots of people will come. Let\'s go!', '토요일엔 광장에 장터가 열려서 손님이 많아! 힘내자!')], extra: 1 },
+  6: { id: 'picnic', ko: '일요일 공원 소풍', label: 'Sunday Picnic', line: ['hana', B('Sunday picnic day! Families will want drinks.', '일요일이라 가족들이 소풍을 왔어. 음료가 잘 팔리겠다!')], drinks: true },
 };
 
 /* ---------- regulars: each has a little story that opens as they become friends ---------- */
 const FRIEND_BEATS = [2, 6, 11];     // friendship hearts needed for story 1, 2, 3
 const DAILY_REGULAR = 'Sam';         // the firefighter comes every single day
 const STORIES = {
-  'Sam': { sticker: '소방관 배지', beats: [
-    [['C', '"Same time, same truck!" 샘 아저씨는 매일 점심을 하나의 트럭에서 먹어요.'], ['hana', '매일 와 주셔서 고마워요! 오늘도 든든하게 드세요!']],
-    [['C', '"Your cat was on the roof again!" 모카가 지붕에서 못 내려와서 사다리로 구해 주셨대요.'], ['mocha', '야옹… (미안해요)'], ['hana', '모카! 아저씨께 고맙다고 해야지!']],
-    [['C', '"Come to our Fire Station Open Day!" 소방서 공개의 날에 트럭을 초대하셨어요.'], ['hana', '소방차 옆에서 버거를 팔다니! 꼭 갈게요!']] ] },
-  'Jamal': { sticker: '받아쓰기 100점', beats: [
-    [['C', '"I have a big spelling test on Friday." 자말 형은 금요일 받아쓰기 시험 때문에 걱정이래요.'], ['hana', '같이 연습해요! 주문서 단어도 철자 공부가 돼요.']],
-    [['C', '"S-A-N-D-W-I-C-H! I practice every day." 매일 철자 연습을 한대요.'], ['hana', '와, 한 글자도 안 틀렸어요!']],
-    [['C', '"I got 100 on my test! Thank you, Hana!" 시험에서 100점을 받았대요!'], ['hana', '축하해요! 노력하면 해낼 수 있어요!']] ] },
-  'Lily': { sticker: '모카 그림', beats: [
-    [['C', '"Jamal is my big brother!" 릴리는 자말 형의 동생이래요.'], ['hana', '그랬구나! 둘 다 우리 단골이네.']],
-    [['C', '"I drew a picture of Mocha!" 릴리가 모카 그림을 그려 왔어요.'], ['mocha', '야옹!'], ['hana', '트럭 창문에 붙여 둘게!']],
-    [['C', '"I want a truck like yours when I grow up!" 커서 하나 같은 트럭 사장님이 되고 싶대요.'], ['hana', '그럼 지금부터 주문 읽기 연습하자!']] ] },
-  'Grandma Rose': { sticker: '할머니의 레시피 카드', beats: [
-    [['C', '"Your grandma and I were best friends." 하나 할머니의 오랜 친구셨대요.'], ['hana', '정말요? 할머니도 이 트럭에서 샌드위치를 파셨어요.']],
-    [['C', '"She always made sandwiches with a smile." 할머니는 늘 웃으며 샌드위치를 만드셨대요.'], ['hana', '저도 웃으면서 만들게요!']],
-    [['C', '"Here is her old recipe card. It is yours now." 할머니의 옛 레시피 카드를 주셨어요!'], ['hana', '할머니 글씨다… 소중히 간직할게요.']] ] },
-  'Ms. Lopez': { sticker: '선생님 상장', beats: [
-    [['C', '"My students love your truck!" 반 아이들이 트럭 이야기를 자주 한대요.'], ['hana', '친구들한테 안부 전해 주세요!']],
-    [['C', '"We read a story about food trucks today." 오늘 수업에서 푸드 트럭 이야기를 읽었대요.'], ['hana', '우리 트럭도 책에 나오면 좋겠다!']],
-    [['C', '"Can you visit our class on Career Day?" 직업 소개의 날에 교실에 와 달래요.'], ['hana', '떨리지만 해 볼게요!']] ] },
-  'Mr. Kim': { sticker: '메이플 신문', beats: [
-    [['C', '"I walk all day. I need a big lunch!" 하루 종일 걸어서 편지를 배달하신대요.'], ['hana', '그럼 빵도 속재료도 듬뿍!']],
-    [['C', '"You have a letter, Hana!" 손님이 보낸 감사 편지를 가져오셨어요.'], ['hana', '편지를 받으니 힘이 나요!']],
-    [['C', '"Look! Your truck is in the newspaper!" 신문에 하나의 트럭 사진이 실렸어요!'], ['hana', '우와, 모카도 사진에 나왔어!']] ] },
-  'Officer Brown': { sticker: '강아지 발자국', beats: [
-    [['C', '"Drive safely, Hana!" 트럭을 안전하게 세울 자리를 알려 주셨어요.'], ['hana', '덕분에 손님들이 길을 안 건너도 돼요.']],
-    [['C', '"A lost puppy followed the smell of your bacon!" 길 잃은 강아지가 베이컨 냄새를 따라왔대요.'], ['hana', '주인을 꼭 찾아 주세요!']],
-    [['C', '"The puppy is home now. Thank you!" 강아지가 집으로 돌아갔대요.'], ['hana', '다행이다! 모카도 안심했어요.']] ] },
-  'Coach Mike': { sticker: '축구공', beats: [
-    [['C', '"Our soccer team plays on Saturday!" 토요일에 축구 경기가 있대요.'], ['hana', '응원할게요! 힘내세요!']],
-    [['C', '"We lost, but we had fun." 경기는 졌지만 즐거웠대요.'], ['hana', '다음엔 꼭 이길 거예요!']],
-    [['C', '"We won! Lunch for the whole team!" 드디어 이겼대요!'], ['hana', '축하해요! 버거 탑을 쌓아 볼게요!']] ] },
-  'Leo': { sticker: '흔들리는 이', beats: [
-    [['C', '"I am always hungry!" 레오는 늘 배가 고프대요.'], ['hana', '쑥쑥 자라는 중이라 그래! 많이 먹어.']],
-    [['C', '"I lost a tooth today!" 오늘 이가 하나 빠졌대요!'], ['hana', '용감했어! 부드러운 빵으로 만들어 줄게.']],
-    [['C', '"I grew two inches this year!" 올해 키가 2인치나 컸대요.'], ['hana', '우리 트럭 샌드위치 덕분이지?']] ] },
-  'Dr. Patel': { sticker: '건강 하트', beats: [
-    [['C', '"Eat your veggies, Hana!" 채소를 많이 먹으라고 하셨어요.'], ['hana', '상추랑 토마토 듬뿍 넣을게요!']],
-    [['C', '"Wash your hands before you cook." 요리 전엔 손을 꼭 씻으래요.'], ['hana', '비누로 20초 동안 깨끗이 씻을게요!']],
-    [['C', '"Your sandwiches are healthy and happy!" 건강하고 행복한 맛이래요.'], ['hana', '최고의 칭찬이에요!']] ] },
-  'Mia': { sticker: '트럭 그림', beats: [
-    [['C', '"Can I paint a picture of your truck?" 트럭을 그림으로 그리고 싶대요.'], ['hana', '물론이죠! 모카도 같이 그려 주세요.']],
-    [['C', '"My painting is almost done." 그림이 거의 완성됐대요.'], ['hana', '빨리 보고 싶어요!']],
-    [['C', '"My painting is in the library now!" 미아의 트럭 그림이 도서관에 걸렸대요!'], ['hana', '우리 트럭이 미술 작품이 됐어!']] ] },
-  'Mrs. Chen': { sticker: '해바라기', beats: [
-    [['C', '"I run the flower shop next door." 옆 꽃집 사장님이에요.'], ['hana', '이웃이 돼서 반가워요!']],
-    [['C', '"Here are some flowers for your window!" 트럭 창가에 둘 꽃을 주셨어요.'], ['hana', '트럭이 더 화사해졌어요!']],
-    [['C', '"Neighbors help neighbors." 재료가 떨어지면 언제든 빌려 주시겠대요.'], ['hana', '저도 꽃집에 샌드위치 배달할게요!']] ] },
+  'Sam': { sticker: B('Firefighter badge', '소방관 배지'), beats: [
+    [['C', B('"Same time, same truck!" Sam eats lunch at Hana\'s truck every day.', '"Same time, same truck!" 샘 아저씨는 매일 점심을 하나의 트럭에서 먹어요.')], ['hana', B('Thanks for coming every day! Enjoy your lunch!', '매일 와 주셔서 고마워요! 오늘도 든든하게 드세요!')]],
+    [['C', B('"Your cat was on the roof again!" Sam used his ladder to bring Mocha down.', '"Your cat was on the roof again!" 모카가 지붕에서 못 내려와서 사다리로 구해 주셨대요.')], ['mocha', B('Meow… (sorry!)', '야옹… (미안해요)')], ['hana', B('Mocha! Say thank you to Sam!', '모카! 아저씨께 고맙다고 해야지!')]],
+    [['C', B('"Come to our Fire Station Open Day!" Sam invited the truck.', '"Come to our Fire Station Open Day!" 소방서 공개의 날에 트럭을 초대하셨어요.')], ['hana', B('Selling burgers next to a fire truck? I\'ll be there!', '소방차 옆에서 버거를 팔다니! 꼭 갈게요!')]] ] },
+  'Jamal': { sticker: B('Spelling test 100', '받아쓰기 100점'), beats: [
+    [['C', B('"I have a big spelling test on Friday." Jamal is worried.', '"I have a big spelling test on Friday." 자말 형은 금요일 받아쓰기 시험 때문에 걱정이래요.')], ['hana', B('Let\'s practice! Order words are good spelling words too.', '같이 연습해요! 주문서 단어도 철자 공부가 돼요.')]],
+    [['C', B('"S-A-N-D-W-I-C-H! I practice every day."', '"S-A-N-D-W-I-C-H! I practice every day." 매일 철자 연습을 한대요.')], ['hana', B('Wow, every letter is right!', '와, 한 글자도 안 틀렸어요!')]],
+    [['C', B('"I got 100 on my test! Thank you, Hana!"', '"I got 100 on my test! Thank you, Hana!" 시험에서 100점을 받았대요!')], ['hana', B('Congratulations! Practice pays off!', '축하해요! 노력하면 해낼 수 있어요!')]] ] },
+  'Lily': { sticker: B('Drawing of Mocha', '모카 그림'), beats: [
+    [['C', B('"Jamal is my big brother!" Lily is Jamal\'s little sister.', '"Jamal is my big brother!" 릴리는 자말 형의 동생이래요.')], ['hana', B('Oh! You are both my regulars!', '그랬구나! 둘 다 우리 단골이네.')]],
+    [['C', B('"I drew a picture of Mocha!"', '"I drew a picture of Mocha!" 릴리가 모카 그림을 그려 왔어요.')], ['mocha', '야옹!'], ['hana', B('I\'ll put it on the truck window!', '트럭 창문에 붙여 둘게!')]],
+    [['C', B('"I want a truck like yours when I grow up!"', '"I want a truck like yours when I grow up!" 커서 하나 같은 트럭 사장님이 되고 싶대요.')], ['hana', B('Then let\'s practice reading orders now!', '그럼 지금부터 주문 읽기 연습하자!')]] ] },
+  'Grandma Rose': { sticker: B('Grandma\'s recipe card', '할머니의 레시피 카드'), beats: [
+    [['C', B('"Your grandma and I were best friends."', '"Your grandma and I were best friends." 하나 할머니의 오랜 친구셨대요.')], ['hana', B('Really? Grandma sold sandwiches from this truck, too.', '정말요? 할머니도 이 트럭에서 샌드위치를 파셨어요.')]],
+    [['C', B('"She always made sandwiches with a smile."', '"She always made sandwiches with a smile." 할머니는 늘 웃으며 샌드위치를 만드셨대요.')], ['hana', B('I\'ll make them with a smile, too!', '저도 웃으면서 만들게요!')]],
+    [['C', B('"Here is her old recipe card. It is yours now."', '"Here is her old recipe card. It is yours now." 할머니의 옛 레시피 카드를 주셨어요!')], ['hana', B('It\'s Grandma\'s handwriting… I\'ll keep it safe.', '할머니 글씨다… 소중히 간직할게요.')]] ] },
+  'Ms. Lopez': { sticker: B('Teacher award', '선생님 상장'), beats: [
+    [['C', B('"My students love your truck!"', '"My students love your truck!" 반 아이들이 트럭 이야기를 자주 한대요.')], ['hana', B('Please say hi to them for me!', '친구들한테 안부 전해 주세요!')]],
+    [['C', B('"We read a story about food trucks today."', '"We read a story about food trucks today." 오늘 수업에서 푸드 트럭 이야기를 읽었대요.')], ['hana', B('Maybe our truck will be in a book someday!', '우리 트럭도 책에 나오면 좋겠다!')]],
+    [['C', B('"Can you visit our class on Career Day?"', '"Can you visit our class on Career Day?" 직업 소개의 날에 교실에 와 달래요.')], ['hana', B('I\'m nervous, but I\'ll do it!', '떨리지만 해 볼게요!')]] ] },
+  'Mr. Kim': { sticker: B('Maple Times', '메이플 신문'), beats: [
+    [['C', B('"I walk all day. I need a big lunch!" Mr. Kim delivers letters all over town.', '"I walk all day. I need a big lunch!" 하루 종일 걸어서 편지를 배달하신대요.')], ['hana', B('Then I\'ll make it extra big!', '그럼 빵도 속재료도 듬뿍!')]],
+    [['C', B('"You have a letter, Hana!" It\'s a thank-you note from a customer.', '"You have a letter, Hana!" 손님이 보낸 감사 편지를 가져오셨어요.')], ['hana', B('A letter makes my day!', '편지를 받으니 힘이 나요!')]],
+    [['C', B('"Look! Your truck is in the newspaper!"', '"Look! Your truck is in the newspaper!" 신문에 하나의 트럭 사진이 실렸어요!')], ['hana', B('Wow, Mocha is in the picture too!', '우와, 모카도 사진에 나왔어!')]] ] },
+  'Officer Brown': { sticker: B('Puppy paw', '강아지 발자국'), beats: [
+    [['C', B('"Drive safely, Hana!" Officer Brown showed Hana a safe place to park.', '"Drive safely, Hana!" 트럭을 안전하게 세울 자리를 알려 주셨어요.')], ['hana', B('Now customers don\'t have to cross the street.', '덕분에 손님들이 길을 안 건너도 돼요.')]],
+    [['C', B('"A lost puppy followed the smell of your bacon!"', '"A lost puppy followed the smell of your bacon!" 길 잃은 강아지가 베이컨 냄새를 따라왔대요.')], ['hana', B('Please help it find its family!', '주인을 꼭 찾아 주세요!')]],
+    [['C', B('"The puppy is home now. Thank you!"', '"The puppy is home now. Thank you!" 강아지가 집으로 돌아갔대요.')], ['hana', B('Hooray! Mocha is happy too.', '다행이다! 모카도 안심했어요.')]] ] },
+  'Coach Mike': { sticker: B('Soccer ball', '축구공'), beats: [
+    [['C', B('"Our soccer team plays on Saturday!"', '"Our soccer team plays on Saturday!" 토요일에 축구 경기가 있대요.')], ['hana', B('Good luck! I\'ll cheer for you!', '응원할게요! 힘내세요!')]],
+    [['C', B('"We lost, but we had fun."', '"We lost, but we had fun." 경기는 졌지만 즐거웠대요.')], ['hana', B('You\'ll win next time!', '다음엔 꼭 이길 거예요!')]],
+    [['C', B('"We won! Lunch for the whole team!"', '"We won! Lunch for the whole team!" 드디어 이겼대요!')], ['hana', B('Hooray! I\'ll build a tower of burgers!', '축하해요! 버거 탑을 쌓아 볼게요!')]] ] },
+  'Leo': { sticker: B('Lost tooth', '흔들리는 이'), beats: [
+    [['C', B('"I am always hungry!"', '"I am always hungry!" 레오는 늘 배가 고프대요.')], ['hana', B('That\'s because you\'re growing! Eat up.', '쑥쑥 자라는 중이라 그래! 많이 먹어.')]],
+    [['C', B('"I lost a tooth today!"', '"I lost a tooth today!" 오늘 이가 하나 빠졌대요!')], ['hana', B('So brave! I\'ll use soft bread for you.', '용감했어! 부드러운 빵으로 만들어 줄게.')]],
+    [['C', B('"I grew two inches this year!"', '"I grew two inches this year!" 올해 키가 2인치나 컸대요.')], ['hana', B('Thanks to our sandwiches, right?', '우리 트럭 샌드위치 덕분이지?')]] ] },
+  'Dr. Patel': { sticker: B('Healthy heart', '건강 하트'), beats: [
+    [['C', B('"Eat your veggies, Hana!"', '"Eat your veggies, Hana!" 채소를 많이 먹으라고 하셨어요.')], ['hana', B('Lots of lettuce and tomatoes, coming up!', '상추랑 토마토 듬뿍 넣을게요!')]],
+    [['C', B('"Wash your hands before you cook."', '"Wash your hands before you cook." 요리 전엔 손을 꼭 씻으래요.')], ['hana', B('I wash with soap for 20 seconds!', '비누로 20초 동안 깨끗이 씻을게요!')]],
+    [['C', B('"Your sandwiches are healthy and happy!"', '"Your sandwiches are healthy and happy!" 건강하고 행복한 맛이래요.')], ['hana', B('That\'s the best thing to hear!', '최고의 칭찬이에요!')]] ] },
+  'Mia': { sticker: B('Truck painting', '트럭 그림'), beats: [
+    [['C', B('"Can I paint a picture of your truck?"', '"Can I paint a picture of your truck?" 트럭을 그림으로 그리고 싶대요.')], ['hana', B('Sure! Please paint Mocha, too.', '물론이죠! 모카도 같이 그려 주세요.')]],
+    [['C', B('"My painting is almost done."', '"My painting is almost done." 그림이 거의 완성됐대요.')], ['hana', B('I can\'t wait to see it!', '빨리 보고 싶어요!')]],
+    [['C', B('"My painting is in the library now!"', '"My painting is in the library now!" 미아의 트럭 그림이 도서관에 걸렸대요!')], ['hana', B('Our truck is a work of art!', '우리 트럭이 미술 작품이 됐어!')]] ] },
+  'Mrs. Chen': { sticker: B('Sunflower', '해바라기'), beats: [
+    [['C', B('"I run the flower shop next door."', '"I run the flower shop next door." 옆 꽃집 사장님이에요.')], ['hana', B('Nice to be your neighbor!', '이웃이 돼서 반가워요!')]],
+    [['C', B('"Here are some flowers for your window!"', '"Here are some flowers for your window!" 트럭 창가에 둘 꽃을 주셨어요.')], ['hana', B('The truck looks so bright now!', '트럭이 더 화사해졌어요!')]],
+    [['C', B('"Neighbors help neighbors." Mrs. Chen will lend food if Hana runs out.', '"Neighbors help neighbors." 재료가 떨어지면 언제든 빌려 주시겠대요.')], ['hana', B('And I\'ll deliver sandwiches to your shop!', '저도 꽃집에 샌드위치 배달할게요!')]] ] },
 };
 
 /* ---------- the truck grows: from a small truck to the town's famous truck ---------- */
 const FAME = [
-  { at: 0,   ko: '작은 샌드위치 트럭', gift: '' },
-  { at: 20,  ko: '골목의 인기 트럭', en: 'New Sandwich Truck on Maple Street!', news: '메이플 거리에 맛있는 샌드위치 트럭이 나타났어요!', gift: '트럭에 알록달록 깃발 장식이 생겼어요.' },
-  { at: 55,  ko: '동네 단골 맛집', en: 'Kids Line Up for Lunch!', news: '점심마다 아이들이 줄을 서요. 비결은 하나의 미소!', gift: '간판 위에 커다란 버거 모형이 올라갔어요.' },
-  { at: 110, ko: '메이플 타운 명물', en: "Hana's Truck Is a Town Favorite!", news: '하나의 트럭이 메이플 타운의 명물이 되었어요!', gift: '금메달 명패와 풍선이 생겼어요.' },
-  { at: 190, ko: '전설의 샌드위치 트럭', en: "Grandma's Truck Is a Legend Again!", news: '할머니의 트럭이 다시 전설이 되었어요. 모두 고마워요!', gift: '반짝이는 왕관이 간판에 올라갔어요.' },
+  { at: 0,   ko: '작은 샌드위치 트럭', label: 'Little Sandwich Truck', gift: '' },
+  { at: 20,  ko: '골목의 인기 트럭', label: 'Popular Street Truck', en: 'New Sandwich Truck on Maple Street!', news: B('A yummy sandwich truck is on Maple Street!', '메이플 거리에 맛있는 샌드위치 트럭이 나타났어요!'), gift: B('Your truck got colorful flags.', '트럭에 알록달록 깃발 장식이 생겼어요.') },
+  { at: 55,  ko: '동네 단골 맛집', label: 'Neighborhood Favorite', en: 'Kids Line Up for Lunch!', news: B("Kids line up every day. The secret? Hana's smile!", '점심마다 아이들이 줄을 서요. 비결은 하나의 미소!'), gift: B('A giant burger now sits on your sign.', '간판 위에 커다란 버거 모형이 올라갔어요.') },
+  { at: 110, ko: '메이플 타운 명물', label: 'Maple Town Landmark', en: "Hana's Truck Is a Town Favorite!", news: B("Hana's truck is now famous in Maple Town!", '하나의 트럭이 메이플 타운의 명물이 되었어요!'), gift: B('You got a gold medal and balloons.', '금메달 명패와 풍선이 생겼어요.') },
+  { at: 190, ko: '전설의 샌드위치 트럭', label: 'Legendary Sandwich Truck', en: "Grandma's Truck Is a Legend Again!", news: B("Grandma's truck is a legend again. Thank you, everyone!", '할머니의 트럭이 다시 전설이 되었어요. 모두 고마워요!'), gift: B('A shiny crown sits on your sign.', '반짝이는 왕관이 간판에 올라갔어요.') },
 ];
 function fameLv(f){ f = f == null ? (P ? P.fame || 0 : 0) : f; let i = 0; FAME.forEach((L, k) => { if (f >= L.at) i = k; }); return i; }
 
 /* ---------- today's 3 goals ---------- */
 const GOAL_TXT = {
-  perfect: n => `완벽한 주문 ♥♥♥`, solve: n => '문제 맞히기', serve: n => '손님에게 팔기', drinks: n => '음료 팔기',
-  delivery: n => '배달 성공하기', cut: n => '잘라 주는 주문', tips: n => '팁 모으기',
+  perfect: n => LL('Perfect orders ♥♥♥', '완벽한 주문 ♥♥♥'), solve: n => LL('Right answers', '문제 맞히기'), serve: n => LL('Serve customers', '손님에게 팔기'), drinks: n => LL('Sell drinks', '음료 팔기'),
+  delivery: n => LL('Make a delivery', '배달 성공하기'), cut: n => LL('Cut an order', '잘라 주는 주문'), tips: n => LL('Collect tips', '팁 모으기'),
 };
 
 /* =========================================================
@@ -735,34 +783,34 @@ const GOAL_TXT = {
    US grade 2–3: Common Core math, NGSS science, CCSS ELA
    ========================================================= */
 const SKILLS = {
-  m_change:  { subj: 'math', std: '2.MD.8', ko: '거스름돈 주기' },
-  m_total:   { subj: 'math', std: '2.MD.8 · 3.OA.8', ko: '합계 구하기' },
-  m_coins:   { subj: 'math', std: '2.MD.8', ko: '동전·지폐 세기' },
-  m_addsub:  { subj: 'math', std: '2.OA.1 · 3.NBT.2', ko: '덧셈·뺄셈 문장제' },
-  m_time:    { subj: 'math', std: '2.MD.7', ko: '시계 읽기 (5분 단위)' },
-  m_elapsed: { subj: 'math', std: '3.MD.1', ko: '걸린 시간 계산' },
-  m_array:   { subj: 'math', std: '2.OA.4', ko: '배열과 같은 수 더하기' },
-  m_mult:    { subj: 'math', std: '3.OA.3', ko: '곱셈 문장제' },
-  m_div:     { subj: 'math', std: '3.OA.3', ko: '나눗셈 문장제' },
-  m_frac:    { subj: 'math', std: '2.G.3 · 3.NF.1', ko: '똑같이 나누기·분수' },
-  m_evenodd: { subj: 'math', std: '2.OA.3', ko: '짝수·홀수' },
-  m_round:   { subj: 'math', std: '3.NBT.1', ko: '반올림' },
-  s_change:  { subj: 'science', std: '2-PS1-4', ko: '되돌릴 수 있는 변화' },
-  s_states:  { subj: 'science', std: '2-PS1-1', ko: '고체·액체·기체' },
-  s_material:{ subj: 'science', std: '2-PS1-2', ko: '쓰임에 알맞은 재료' },
-  s_plants:  { subj: 'science', std: '2-LS2-1', ko: '식물이 자라는 데 필요한 것' },
-  s_life:    { subj: 'science', std: '3-LS1-1', ko: '생물의 한살이' },
-  s_weather: { subj: 'science', std: '3-ESS2-1', ko: '날씨 자료 읽기' },
-  s_food:    { subj: 'science', std: 'Health', ko: '음식 무리 (영양)' },
-  e_vocab:   { subj: 'english', std: 'L.2.5', ko: '그림과 단어 잇기' },
-  e_spell:   { subj: 'english', std: 'L.2.2', ko: '철자' },
-  e_plural:  { subj: 'english', std: 'L.2.1b · L.3.1b', ko: '복수형' },
-  e_read:    { subj: 'english', std: 'RL.2.1', ko: '주문 읽고 답하기' },
-  e_past:    { subj: 'english', std: 'L.2.1d', ko: '불규칙 과거형' },
-  e_adj:     { subj: 'english', std: 'L.2.1e', ko: '꾸며 주는 말 (형용사)' },
-  e_compare: { subj: 'english', std: 'L.3.1g', ko: '비교하는 말 (-er, -est)' },
-  e_compound:{ subj: 'english', std: 'L.2.4d', ko: '합성어' },
-  e_prep:    { subj: 'english', std: 'L.1.1i · RI.2.7', ko: '위치를 나타내는 말' },
+  m_change:  { subj: 'math', std: '2.MD.8', ko: '거스름돈 주기', label: 'Making change' },
+  m_total:   { subj: 'math', std: '2.MD.8 · 3.OA.8', ko: '합계 구하기', label: 'Finding the total' },
+  m_coins:   { subj: 'math', std: '2.MD.8', ko: '동전·지폐 세기', label: 'Counting coins & bills' },
+  m_addsub:  { subj: 'math', std: '2.OA.1 · 3.NBT.2', ko: '덧셈·뺄셈 문장제', label: 'Add & subtract word problems' },
+  m_time:    { subj: 'math', std: '2.MD.7', ko: '시계 읽기 (5분 단위)', label: 'Telling time (5 minutes)' },
+  m_elapsed: { subj: 'math', std: '3.MD.1', ko: '걸린 시간 계산', label: 'Elapsed time' },
+  m_array:   { subj: 'math', std: '2.OA.4', ko: '배열과 같은 수 더하기', label: 'Arrays & equal groups' },
+  m_mult:    { subj: 'math', std: '3.OA.3', ko: '곱셈 문장제', label: 'Multiplication word problems' },
+  m_div:     { subj: 'math', std: '3.OA.3', ko: '나눗셈 문장제', label: 'Division word problems' },
+  m_frac:    { subj: 'math', std: '2.G.3 · 3.NF.1', ko: '똑같이 나누기·분수', label: 'Equal parts & fractions' },
+  m_evenodd: { subj: 'math', std: '2.OA.3', ko: '짝수·홀수', label: 'Even & odd' },
+  m_round:   { subj: 'math', std: '3.NBT.1', ko: '반올림', label: 'Rounding' },
+  s_change:  { subj: 'science', std: '2-PS1-4', ko: '되돌릴 수 있는 변화', label: 'Changes you can undo' },
+  s_states:  { subj: 'science', std: '2-PS1-1', ko: '고체·액체·기체', label: 'Solid, liquid, gas' },
+  s_material:{ subj: 'science', std: '2-PS1-2', ko: '쓰임에 알맞은 재료', label: 'Choosing materials' },
+  s_plants:  { subj: 'science', std: '2-LS2-1', ko: '식물이 자라는 데 필요한 것', label: 'What plants need' },
+  s_life:    { subj: 'science', std: '3-LS1-1', ko: '생물의 한살이', label: 'Life cycles' },
+  s_weather: { subj: 'science', std: '3-ESS2-1', ko: '날씨 자료 읽기', label: 'Reading weather data' },
+  s_food:    { subj: 'science', std: 'Health', ko: '음식 무리 (영양)', label: 'Food groups' },
+  e_vocab:   { subj: 'english', std: 'L.2.5', ko: '그림과 단어 잇기', label: 'Picture words' },
+  e_spell:   { subj: 'english', std: 'L.2.2', ko: '철자', label: 'Spelling' },
+  e_plural:  { subj: 'english', std: 'L.2.1b · L.3.1b', ko: '복수형', label: 'Plurals' },
+  e_read:    { subj: 'english', std: 'RL.2.1', ko: '주문 읽고 답하기', label: 'Reading an order' },
+  e_past:    { subj: 'english', std: 'L.2.1d', ko: '불규칙 과거형', label: 'Irregular past tense' },
+  e_adj:     { subj: 'english', std: 'L.2.1e', ko: '꾸며 주는 말 (형용사)', label: 'Adjectives' },
+  e_compare: { subj: 'english', std: 'L.3.1g', ko: '비교하는 말 (-er, -est)', label: 'Comparing (-er, -est)' },
+  e_compound:{ subj: 'english', std: 'L.2.4d', ko: '합성어', label: 'Compound words' },
+  e_prep:    { subj: 'english', std: 'L.1.1i · RI.2.7', ko: '위치를 나타내는 말', label: 'Position words' },
 };
 const SUBJ = { math: { ko: '수학', en: 'Math', color: '#3D7FE0' }, science: { ko: '과학', en: 'Science', color: '#2FA36B' }, english: { ko: '영어', en: 'English', color: '#E0558A' } };
 const POOLS = {
@@ -801,7 +849,7 @@ const GEN = {
     const ch = paid - price;
     return { skill: 'm_change', type: 'coins', answerCents: ch,
       q: `The total is ${moneyShort(price)}. ${who} pays with a ${moneyShort(paid)} bill. How much change should Hana give back?`,
-      hint: `받은 돈 ${moneyShort(paid)}에서 값 ${moneyShort(price)}을 빼요. 큰 돈부터 차례로 세어 보세요.`,
+      hint: LL(`Take ${moneyShort(price)} away from ${moneyShort(paid)}. Count the big money first.`, `받은 돈 ${moneyShort(paid)}에서 값 ${moneyShort(price)}을 빼요. 큰 돈부터 차례로 세어 보세요.`),
       explain: `${moneyShort(paid)} - ${moneyShort(price)} = ${money(ch)}`, visual: { kind: 'bill', cents: paid } };
   },
   m_total(g, lv, ctx = {}){
@@ -816,7 +864,7 @@ const GEN = {
     }
     const wrong = [total + 25, total - 25, total + 100, total - 100, item.price * 100 + drinks.reduce((s, d) => s + DRINKS[d.id].cents, 0)].filter(v => v > 0 && v !== total);
     return { skill: 'm_total', q: parts.join(' ') + ' What is the total?', choices: uniqChoices(money(total), wrong.map(money)), answer: money(total),
-      hint: '달러끼리, 센트끼리 더해 보세요. 100센트는 1달러예요.', explain: `${calc.join(' + ')} = ${money(total)}`, visual: { kind: 'menuItems', item: ctx.itemId || Object.keys(MENU).find(k => MENU[k] === item), drinks } };
+      hint: LL('Add dollars with dollars and cents with cents. 100 cents = 1 dollar.', '달러끼리, 센트끼리 더해 보세요. 100센트는 1달러예요.'), explain: `${calc.join(' + ')} = ${money(total)}`, visual: { kind: 'menuItems', item: ctx.itemId || Object.keys(MENU).find(k => MENU[k] === item), drinks } };
   },
   m_coins(g, lv){
     const items = [];
@@ -827,7 +875,7 @@ const GEN = {
     if (!items.length) items.push(25, 10);
     const total = items.reduce((a, b) => a + b, 0);
     return { skill: 'm_coins', q: 'Hana found this money in her tip jar. How much money is it?', choices: numChoices(total, money, [1, 5, 10, -5, -10, 25]), answer: money(total),
-      hint: '큰 돈부터 세어요. 쿼터는 25센트, 다임은 10센트, 니켈은 5센트, 페니는 1센트예요.', explain: `모두 더하면 ${money(total)}이에요.`, visual: { kind: 'coins', items } };
+      hint: LL('Count the biggest first. Quarter 25¢, dime 10¢, nickel 5¢, penny 1¢.', '큰 돈부터 세어요. 쿼터는 25센트, 다임은 10센트, 니켈은 5센트, 페니는 1센트예요.'), explain: LL(`All together: ${money(total)}.`, `모두 더하면 ${money(total)}이에요.`), visual: { kind: 'coins', items } };
   },
   m_addsub(g, lv){
     const max = g >= 3 ? (lv >= 2 ? 999 : 100) : (lv <= 1 ? 20 : 100);
@@ -838,7 +886,7 @@ const GEN = {
     else if (t === 2){ a = ri(Math.floor(max * .2), Math.floor(max * .5)); b = ri(2, Math.floor(max * .3)); ans = a + b; op = '+'; const n1 = pick(NAMES); q = `${n1} has ${a} stickers. Hana has ${b} more stickers than ${n1}. How many stickers does Hana have?`; }
     else { a = ri(Math.floor(max * .4), max); ans = ri(2, Math.floor(a * .6)); b = a - ans; op = '-'; q = `There were ${a} pickles in the jar. Now there are ${b}. How many pickles did Hana use?`; }
     return { skill: 'm_addsub', q, choices: numChoices(ans, String, [1, -1, 10, -10, 2]), answer: String(ans),
-      hint: op === '+' ? '모두 합치는 문제예요. 일의 자리부터 더해 보세요.' : '처음 수에서 빼는 문제예요. 일의 자리부터 빼 보세요.',
+      hint: op === '+' ? LL('Put them together. Add the ones first.', '모두 합치는 문제예요. 일의 자리부터 더해 보세요.') : LL('Take away from the first number. Subtract the ones first.', '처음 수에서 빼는 문제예요. 일의 자리부터 빼 보세요.'),
       explain: t === 3 ? `${a} - ${b} = ${ans}` : `${a} ${op} ${b} = ${ans}` };
   },
   m_time(g, lv){
@@ -846,7 +894,7 @@ const GEN = {
     const ans = timeStr(h, m);
     const pool = [timeStr(h === 12 ? 1 : h + 1, m), timeStr(h, (m + 5) % 60), timeStr(h, (m + 55) % 60), timeStr(Math.max(1, Math.round(m / 5) || 12), h * 5 % 60)];
     return { skill: 'm_time', q: 'Look at the clock on the truck. What time is it?', choices: uniqChoices(ans, pool), answer: ans,
-      hint: '짧은 바늘은 시, 긴 바늘은 분이에요. 긴 바늘이 가리키는 숫자에 5를 곱하면 분이 돼요.', explain: `짧은 바늘 ${h}, 긴 바늘 ${m}분 → ${ans}`, visual: { kind: 'clock', h, m } };
+      hint: LL('The short hand shows the hour. The long hand shows minutes: its number × 5.', '짧은 바늘은 시, 긴 바늘은 분이에요. 긴 바늘이 가리키는 숫자에 5를 곱하면 분이 돼요.'), explain: LL(`Hour ${h}, ${m} minutes → ${ans}`, `짧은 바늘 ${h}, 긴 바늘 ${m}분 → ${ans}`), visual: { kind: 'clock', h, m } };
   },
   m_elapsed(g, lv, ctx = {}){
     const h = ri(11, 12) > 11 ? 12 : 11, m = ri(0, 9) * 5, dur = lv <= 1 ? pick([10, 15, 20, 30]) : ri(3, 9) * 5;
@@ -854,22 +902,22 @@ const GEN = {
     const ans = timeStr(eh, em);
     const pool = [timeStr(eh, (em + 5) % 60), timeStr(eh === 12 ? 1 : eh + 1, em), timeStr(h, (m + dur) % 60), timeStr(eh, (em + 55) % 60)];
     return { skill: 'm_elapsed', q: ctx.q || `Hana leaves at ${timeStr(h, m)}. The drive takes ${dur} minutes. What time will she get there?`, choices: uniqChoices(ans, pool), answer: ans,
-      hint: '시계 위에서 긴 바늘을 5분씩 세어 앞으로 옮겨 보세요. 60분이 지나면 1시간이 늘어요.', explain: `${timeStr(h, m)} + ${dur}분 = ${ans}`, visual: { kind: 'clock', h, m }, data: { h, m, dur } };
+      hint: LL('Count forward by 5 minutes on the clock. 60 minutes make 1 hour.', '시계 위에서 긴 바늘을 5분씩 세어 앞으로 옮겨 보세요. 60분이 지나면 1시간이 늘어요.'), explain: LL(`${timeStr(h, m)} + ${dur} min = ${ans}`, `${timeStr(h, m)} + ${dur}분 = ${ans}`), visual: { kind: 'clock', h, m }, data: { h, m, dur } };
   },
   m_array(g, lv){
     const r = ri(2, lv >= 2 ? 5 : 3), c = ri(2, 5), ans = r * c;
     return { skill: 'm_array', q: `Hana puts sandwiches on a tray in ${r} rows. Each row has ${c} sandwiches. How many sandwiches are on the tray?`, choices: numChoices(ans, String, [1, -1, c, -c, 2]), answer: String(ans),
-      hint: `한 줄에 ${c}개씩 ${r}줄이에요. ${Array(r).fill(c).join(' + ')} 처럼 같은 수를 더해 보세요.`, explain: `${Array(r).fill(c).join(' + ')} = ${ans}`, visual: { kind: 'array', r, c } };
+      hint: LL(`${r} rows of ${c}. Add: ${Array(r).fill(c).join(' + ')}`, `한 줄에 ${c}개씩 ${r}줄이에요. ${Array(r).fill(c).join(' + ')} 처럼 같은 수를 더해 보세요.`), explain: `${Array(r).fill(c).join(' + ')} = ${ans}`, visual: { kind: 'array', r, c } };
   },
   m_mult(g, lv){
     const a = ri(2, lv >= 2 ? 9 : 5), b = ri(2, lv >= 3 ? 10 : 6), ans = a * b;
     const t = pick([`Hana packs ${a} lunch boxes. Each box has ${b} cookies. How many cookies are there in all?`, `There are ${a} tables at the picnic. Hana puts ${b} sandwiches on each table. How many sandwiches does she need?`, `${pick(NAMES)} buys ${a} bags of buns. Each bag has ${b} buns. How many buns is that?`]);
-    return { skill: 'm_mult', q: t, choices: numChoices(ans, String, [a, -a, b, -b, 1]), answer: String(ans), hint: `${a}묶음이 ${b}개씩 있어요. ${a} × ${b} 를 계산해 보세요.`, explain: `${a} × ${b} = ${ans}`, visual: { kind: 'array', r: a, c: b, small: true } };
+    return { skill: 'm_mult', q: t, choices: numChoices(ans, String, [a, -a, b, -b, 1]), answer: String(ans), hint: LL(`${a} groups of ${b}. Work out ${a} × ${b}.`, `${a}묶음이 ${b}개씩 있어요. ${a} × ${b} 를 계산해 보세요.`), explain: `${a} × ${b} = ${ans}`, visual: { kind: 'array', r: a, c: b, small: true } };
   },
   m_div(g, lv){
     const b = ri(2, lv >= 2 ? 9 : 5), ans = ri(2, lv >= 3 ? 9 : 5), a = b * ans;
     const t = pick([`There are ${a} pickles. Hana puts the same number of pickles on ${b} burgers. How many pickles go on each burger?`, `Hana has ${a} cookies. She shares them equally with ${b} friends. How many cookies does each friend get?`, `${a} students go on a field trip. They sit in ${b} equal groups. How many students are in each group?`]);
-    return { skill: 'm_div', q: t, choices: numChoices(ans, String, [1, -1, 2, b]), answer: String(ans), hint: `${a}개를 ${b}묶음으로 똑같이 나눠요. ${b} × ? = ${a} 를 생각해 보세요.`, explain: `${a} ÷ ${b} = ${ans}`, visual: { kind: 'groups', total: a, groups: b } };
+    return { skill: 'm_div', q: t, choices: numChoices(ans, String, [1, -1, 2, b]), answer: String(ans), hint: LL(`Share ${a} into ${b} equal groups. Think: ${b} × ? = ${a}`, `${a}개를 ${b}묶음으로 똑같이 나눠요. ${b} × ? = ${a} 를 생각해 보세요.`), explain: `${a} ÷ ${b} = ${ans}`, visual: { kind: 'groups', total: a, groups: b } };
   },
   m_frac(g, lv, ctx = {}){
     const n = ctx.parts || (g >= 3 ? pick([2, 3, 4, 6, 8]) : pick([2, 3, 4]));
@@ -877,48 +925,48 @@ const GEN = {
     const unit = { 2: 'one half', 3: 'one third', 4: 'one fourth', 6: 'one sixth', 8: 'one eighth' };
     if (g <= 2 || lv <= 1){
       return { skill: 'm_frac', q: `Hana cut the sandwich into ${n} equal parts. What do we call these parts?`, choices: uniqChoices(words[n], Object.values(words).slice(0, 4)), answer: words[n],
-        hint: '2개로 나누면 halves, 3개면 thirds, 4개면 fourths 라고 해요.', explain: `${n}조각 → ${words[n]}`, visual: { kind: 'frac', n, k: 0 } };
+        hint: LL('2 equal parts = halves, 3 = thirds, 4 = fourths.', '2개로 나누면 halves, 3개면 thirds, 4개면 fourths 라고 해요.'), explain: LL(`${n} parts → ${words[n]}`, `${n}조각 → ${words[n]}`), visual: { kind: 'frac', n, k: 0 } };
     }
     if (lv === 2){
       return { skill: 'm_frac', q: `The sandwich is cut into ${n} equal pieces. What fraction of the sandwich is one piece?`, choices: uniqChoices(`1/${n}`, ['1/2', '1/3', '1/4', '1/6', '1/8', `${n}/1`]), answer: `1/${n}`,
-        hint: '전체를 똑같이 나눈 수가 아래(분모)에 가요. 그중 1조각이면 위(분자)는 1이에요.', explain: `한 조각 = ${unit[n]} = 1/${n}`, visual: { kind: 'frac', n, k: 1 } };
+        hint: LL('The bottom number is how many equal parts. One part means the top number is 1.', '전체를 똑같이 나눈 수가 아래(분모)에 가요. 그중 1조각이면 위(분자)는 1이에요.'), explain: LL(`one part = ${unit[n]} = 1/${n}`, `한 조각 = ${unit[n]} = 1/${n}`), visual: { kind: 'frac', n, k: 1 } };
     }
     const k = ri(1, n - 1);
     return { skill: 'm_frac', q: `Leo ate ${k} of the ${n} equal pieces. What fraction of the sandwich did he eat?`, choices: uniqChoices(`${k}/${n}`, [`${n}/${k}`, `${k}/${n + 1}`, `1/${n}`, `${n - k}/${n}`]), answer: `${k}/${n}`,
-      hint: `전체 ${n}조각 중에 ${k}조각을 먹었어요. 먹은 조각 수를 위에 써요.`, explain: `${k}/${n}`, visual: { kind: 'frac', n, k } };
+      hint: LL(`${k} of the ${n} parts were eaten. The eaten parts go on top.`, `전체 ${n}조각 중에 ${k}조각을 먹었어요. 먹은 조각 수를 위에 써요.`), explain: `${k}/${n}`, visual: { kind: 'frac', n, k } };
   },
   m_evenodd(g, lv){
     const n = ri(4, lv >= 2 ? 20 : 12);
     const ans = n % 2 === 0 ? 'even' : 'odd';
     return { skill: 'm_evenodd', q: `Hana has ${n} cookies. She puts them in pairs. Is ${n} an even number or an odd number?`, choices: ['even', 'odd'], answer: ans,
-      hint: '둘씩 짝을 지었을 때 하나도 안 남으면 even(짝수), 하나가 남으면 odd(홀수)예요.', explain: `${n} → ${ans === 'even' ? '짝이 딱 맞아요 (even)' : '하나가 남아요 (odd)'}`, visual: { kind: 'pairs', n } };
+      hint: LL('Make pairs. None left over = even. One left over = odd.', '둘씩 짝을 지었을 때 하나도 안 남으면 even(짝수), 하나가 남으면 odd(홀수)예요.'), explain: `${n} → ${ans === 'even' ? LL('every one has a partner (even)', '짝이 딱 맞아요 (even)') : LL('one is left over (odd)', '하나가 남아요 (odd)')}`, visual: { kind: 'pairs', n } };
   },
   m_round(g, lv){
     if (lv <= 2){ let n = ri(11, 98); if (n % 10 === 0) n++; const ans = Math.round(n / 10) * 10; const alt = ans === Math.floor(n / 10) * 10 ? ans + 10 : ans - 10;
-      return { skill: 'm_round', q: `Hana earned $${n} today. Round $${n} to the nearest ten.`, choices: uniqChoices(`$${ans}`, [`$${alt}`, `$${n}`], 3), answer: `$${ans}`, hint: '일의 자리가 5 이상이면 올리고, 4 이하이면 버려요.', explain: `${n} → ${ans}`, visual: { kind: 'numberline', n, step: 10 } }; }
+      return { skill: 'm_round', q: `Hana earned $${n} today. Round $${n} to the nearest ten.`, choices: uniqChoices(`$${ans}`, [`$${alt}`, `$${n}`], 3), answer: `$${ans}`, hint: LL('Look at the ones: 5 or more, round up. 4 or less, round down.', '일의 자리가 5 이상이면 올리고, 4 이하이면 버려요.'), explain: `${n} → ${ans}`, visual: { kind: 'numberline', n, step: 10 } }; }
     let n = ri(110, 980); if (n % 100 === 0) n += 7; const ans = Math.round(n / 100) * 100; const alt = ans === Math.floor(n / 100) * 100 ? ans + 100 : ans - 100;
-    return { skill: 'm_round', q: `Hana sold ${n} sandwiches this month. Round ${n} to the nearest hundred.`, choices: uniqChoices(String(ans), [String(alt), String(Math.round(n / 10) * 10), String(n)], 3), answer: String(ans), hint: '십의 자리가 5 이상이면 올리고, 4 이하이면 버려요.', explain: `${n} → ${ans}`, visual: { kind: 'numberline', n, step: 100 } };
+    return { skill: 'm_round', q: `Hana sold ${n} sandwiches this month. Round ${n} to the nearest hundred.`, choices: uniqChoices(String(ans), [String(alt), String(Math.round(n / 10) * 10), String(n)], 3), answer: String(ans), hint: LL('Look at the tens: 5 or more, round up. 4 or less, round down.', '십의 자리가 5 이상이면 올리고, 4 이하이면 버려요.'), explain: `${n} → ${ans}`, visual: { kind: 'numberline', n, step: 100 } };
   },
 
   /* ---------------- SCIENCE ---------------- */
   s_change(g, lv, ctx = {}){
     const items = [
-      { t: 'An ice cube melts into water.', id: 'ice', r: true, ko: '얼음이 녹은 물은 다시 얼리면 얼음이 돼요.' },
-      { t: 'A chocolate bar melts in the sun.', id: 'chocolate', r: true, ko: '녹은 초콜릿은 식히면 다시 굳어요.' },
-      { t: 'Butter melts in a hot pan.', id: 'butter', r: true, ko: '녹은 버터는 차갑게 하면 다시 굳어요.' },
-      { t: 'Water freezes into ice in the freezer.', id: 'ice', r: true, ko: '얼음은 녹이면 다시 물이 돼요.' },
-      { t: 'Bread turns into toast in the toaster.', id: 'toast', r: false, ko: '구운 빵은 다시 말랑한 빵으로 돌아가지 않아요.' },
-      { t: 'An egg is cooked on the grill.', id: 'egg', r: false, ko: '익은 달걀은 다시 날달걀이 될 수 없어요.' },
-      { t: 'Corn kernels pop into popcorn.', id: 'popcorn', r: false, ko: '튀겨진 팝콘은 다시 옥수수 알이 될 수 없어요.' },
-      { t: 'A pancake is cooked on the stove.', id: 'pancake', r: false, ko: '구운 반죽은 다시 묽은 반죽이 될 수 없어요.' },
+      { t: 'An ice cube melts into water.', id: 'ice', r: true, en: 'Melted ice can freeze into ice again.', ko: '얼음이 녹은 물은 다시 얼리면 얼음이 돼요.' },
+      { t: 'A chocolate bar melts in the sun.', id: 'chocolate', r: true, en: 'Melted chocolate gets hard again when it cools.', ko: '녹은 초콜릿은 식히면 다시 굳어요.' },
+      { t: 'Butter melts in a hot pan.', id: 'butter', r: true, en: 'Melted butter gets hard again when it cools.', ko: '녹은 버터는 차갑게 하면 다시 굳어요.' },
+      { t: 'Water freezes into ice in the freezer.', id: 'ice', r: true, en: 'Ice melts back into water.', ko: '얼음은 녹이면 다시 물이 돼요.' },
+      { t: 'Bread turns into toast in the toaster.', id: 'toast', r: false, en: 'Toast cannot turn back into soft bread.', ko: '구운 빵은 다시 말랑한 빵으로 돌아가지 않아요.' },
+      { t: 'An egg is cooked on the grill.', id: 'egg', r: false, en: 'A cooked egg cannot become a raw egg again.', ko: '익은 달걀은 다시 날달걀이 될 수 없어요.' },
+      { t: 'Corn kernels pop into popcorn.', id: 'popcorn', r: false, en: 'Popcorn cannot turn back into corn kernels.', ko: '튀겨진 팝콘은 다시 옥수수 알이 될 수 없어요.' },
+      { t: 'A pancake is cooked on the stove.', id: 'pancake', r: false, en: 'A cooked pancake cannot turn back into batter.', ko: '구운 반죽은 다시 묽은 반죽이 될 수 없어요.' },
     ];
     const it = ctx.id ? (items.find(i => i.id === ctx.id) || pick(items)) : pick(items);
     if (lv >= 2 && Math.random() < .4){
       return { skill: 's_change', q: `${it.t} What caused this change?`, choices: shuffle(it.id === 'ice' && /freezes/.test(it.t) ? ['cooling', 'heating', 'wind'] : ['heating', 'cooling', 'wind']), answer: it.id === 'ice' && /freezes/.test(it.t) ? 'cooling' : 'heating',
-        hint: '뜨겁게 하는 것은 heating, 차갑게 하는 것은 cooling이에요.', explain: it.ko, visual: { kind: 'change', id: it.id } };
+        hint: LL('Making it hot is heating. Making it cold is cooling.', '뜨겁게 하는 것은 heating, 차갑게 하는 것은 cooling이에요.'), explain: LL(it.en, it.ko), visual: { kind: 'change', id: it.id } };
     }
     return { skill: 's_change', q: `${it.t} Can it change back?`, choices: ['Yes, it can change back.', 'No, it cannot change back.'], answer: it.r ? 'Yes, it can change back.' : 'No, it cannot change back.',
-      hint: '녹거나 어는 것은 되돌릴 수 있지만, 굽거나 익힌 것은 되돌릴 수 없어요.', explain: it.ko, visual: { kind: 'change', id: it.id } };
+      hint: LL('Melting and freezing can be undone. Cooking and baking cannot.', '녹거나 어는 것은 되돌릴 수 있지만, 굽거나 익힌 것은 되돌릴 수 없어요.'), explain: LL(it.en, it.ko), visual: { kind: 'change', id: it.id } };
   },
   s_states(g, lv){
     const items = [
@@ -928,18 +976,18 @@ const GEN = {
     ];
     const it = pick(items);
     return { skill: 's_states', q: `Is ${it.t} a solid, a liquid, or a gas?`, choices: ['solid', 'liquid', 'gas'], answer: it.a,
-      hint: '모양이 그대로면 고체(solid), 담는 그릇에 따라 모양이 바뀌면 액체(liquid), 공기처럼 퍼지면 기체(gas)예요.', explain: `${it.t} → ${it.a}`, visual: { kind: 'state', id: it.id } };
+      hint: LL('Keeps its shape = solid. Takes the shape of its cup = liquid. Spreads out like air = gas.', '모양이 그대로면 고체(solid), 담는 그릇에 따라 모양이 바뀌면 액체(liquid), 공기처럼 퍼지면 기체(gas)예요.'), explain: `${it.t} → ${it.a}`, visual: { kind: 'state', id: it.id } };
   },
   s_material(g, lv){
     const qs = [
-      { q: 'Hana spilled juice. Which material is best for soaking it up?', a: 'a paper towel', w: ['a metal spoon', 'a glass plate'], ko: '종이 타월은 물을 잘 빨아들여요 (absorbent).', id: 'towel' },
-      { q: 'Hana wants a window on her truck so people can see inside. Which material should she use?', a: 'glass', w: ['wood', 'cardboard'], ko: '유리는 투명해서 안이 보여요 (transparent).', id: 'window' },
-      { q: 'Which material is best for an umbrella that keeps Hana dry?', a: 'plastic', w: ['paper', 'cotton'], ko: '플라스틱은 물이 통과하지 않아요 (waterproof).', id: 'umbrella' },
-      { q: 'Which object is flexible and can bend without breaking?', a: 'a rubber band', w: ['a rock', 'a glass cup'], ko: '고무줄은 휘어져도 부러지지 않아요 (flexible).', id: 'rubber' },
-      { q: 'Which material is hard and strong enough for a grill spatula?', a: 'metal', w: ['paper', 'cotton'], ko: '금속은 단단하고 뜨거운 그릴에서도 버텨요 (hard).', id: 'spatula' },
+      { q: 'Hana spilled juice. Which material is best for soaking it up?', a: 'a paper towel', w: ['a metal spoon', 'a glass plate'], en: 'A paper towel soaks up water. It is absorbent.', ko: '종이 타월은 물을 잘 빨아들여요 (absorbent).', id: 'towel' },
+      { q: 'Hana wants a window on her truck so people can see inside. Which material should she use?', a: 'glass', w: ['wood', 'cardboard'], en: 'You can see through glass. It is transparent.', ko: '유리는 투명해서 안이 보여요 (transparent).', id: 'window' },
+      { q: 'Which material is best for an umbrella that keeps Hana dry?', a: 'plastic', w: ['paper', 'cotton'], en: 'Water cannot get through plastic. It is waterproof.', ko: '플라스틱은 물이 통과하지 않아요 (waterproof).', id: 'umbrella' },
+      { q: 'Which object is flexible and can bend without breaking?', a: 'a rubber band', w: ['a rock', 'a glass cup'], en: 'A rubber band bends without breaking. It is flexible.', ko: '고무줄은 휘어져도 부러지지 않아요 (flexible).', id: 'rubber' },
+      { q: 'Which material is hard and strong enough for a grill spatula?', a: 'metal', w: ['paper', 'cotton'], en: 'Metal is hard and strong, even on a hot grill.', ko: '금속은 단단하고 뜨거운 그릴에서도 버텨요 (hard).', id: 'spatula' },
     ];
     const it = pick(qs);
-    return { skill: 's_material', q: it.q, choices: shuffle([it.a, ...it.w]), answer: it.a, hint: '그 물건이 해야 하는 일을 생각해 봐요. 물을 빨아들이나요? 보이나요? 휘어지나요?', explain: it.ko, visual: { kind: 'material', id: it.id } };
+    return { skill: 's_material', q: it.q, choices: shuffle([it.a, ...it.w]), answer: it.a, hint: LL('Think about the job. Does it soak up water? Can you see through it? Does it bend?', '그 물건이 해야 하는 일을 생각해 봐요. 물을 빨아들이나요? 보이나요? 휘어지나요?'), explain: LL(it.en, it.ko), visual: { kind: 'material', id: it.id } };
   },
   s_plants(g, lv){
     const qs = [
@@ -948,7 +996,7 @@ const GEN = {
       { q: 'Which plant got enough sunlight and water?', a: 'the tall green plant', w: ['the small yellow plant', 'the dry brown plant'] },
     ];
     const it = pick(qs);
-    return { skill: 's_plants', q: it.q, choices: shuffle([it.a, ...it.w]), answer: it.a, hint: '식물은 물과 햇빛이 있어야 잘 자라요.', explain: '식물에게는 물과 햇빛이 필요해요 (water and sunlight).', visual: { kind: 'plants' } };
+    return { skill: 's_plants', q: it.q, choices: shuffle([it.a, ...it.w]), answer: it.a, hint: LL('Plants grow well with water and sunlight.', '식물은 물과 햇빛이 있어야 잘 자라요.'), explain: LL('Plants need water and sunlight.', '식물에게는 물과 햇빛이 필요해요 (water and sunlight).'), visual: { kind: 'plants' } };
   },
   s_life(g, lv){
     const cycles = [
@@ -958,7 +1006,7 @@ const GEN = {
     ];
     const c = pick(cycles), miss = ri(1, 3);
     return { skill: 's_life', q: `This is the life cycle of a ${c.name}. What comes in the empty box?`, choices: shuffle(c.seq.slice()).slice(0, 4), answer: c.seq[miss],
-      hint: '생물은 정해진 순서대로 자라요. 앞과 뒤를 보고 사이에 올 단계를 찾아요.', explain: c.ko, visual: { kind: 'cycle', name: c.name, seq: c.seq, miss } };
+      hint: LL('Living things grow in order. Look before and after to find the missing stage.', '생물은 정해진 순서대로 자라요. 앞과 뒤를 보고 사이에 올 단계를 찾아요.'), explain: LL(c.seq.join(' → '), c.ko), visual: { kind: 'cycle', name: c.name, seq: c.seq, miss } };
   },
   s_weather(g, lv){
     const days = ['Mon', 'Tue', 'Wed', 'Thu'];
@@ -967,15 +1015,15 @@ const GEN = {
     const t = ri(0, 2);
     const q = t === 0 ? 'Look at the weather chart. Which day was the hottest?' : t === 1 ? 'Look at the chart. On which day should Hana sell the most hot cocoa?' : 'Look at the chart. On which day should Hana sell the most cold lemonade?';
     const ans = days[t === 1 ? cold : hot];
-    return { skill: 's_weather', q, choices: days.slice(), answer: ans, hint: '막대가 길수록 기온이 높아요. 추운 날엔 따뜻한 음료, 더운 날엔 시원한 음료가 잘 팔려요.',
-      explain: `${days[hot]}가 가장 덥고 (${temps[hot]}°F), ${days[cold]}가 가장 추워요 (${temps[cold]}°F).`, visual: { kind: 'temps', days, temps } };
+    return { skill: 's_weather', q, choices: days.slice(), answer: ans, hint: LL('A taller bar means a warmer day. Hot days sell cold drinks; cold days sell warm drinks.', '막대가 길수록 기온이 높아요. 추운 날엔 따뜻한 음료, 더운 날엔 시원한 음료가 잘 팔려요.'),
+      explain: LL(`${days[hot]} is the warmest (${temps[hot]}°F) and ${days[cold]} is the coldest (${temps[cold]}°F).`, `${days[hot]}가 가장 덥고 (${temps[hot]}°F), ${days[cold]}가 가장 추워요 (${temps[cold]}°F).`), visual: { kind: 'temps', days, temps } };
   },
   s_food(g, lv){
     const items = [['lettuce', 'vegetables'], ['tomato', 'vegetables'], ['cheese', 'dairy'], ['milk', 'dairy'], ['bun', 'grains'], ['bread', 'grains'], ['chicken', 'protein'], ['egg', 'protein'], ['patty', 'protein'], ['juice', 'fruits']];
     const [id, a] = pick(items);
     const word = id === 'juice' ? 'orange juice' : id === 'patty' ? 'a beef patty' : id === 'bun' ? 'a bun' : id;
     return { skill: 's_food', q: `Which food group does ${word} belong to?`, choices: uniqChoices(a, ['vegetables', 'fruits', 'grains', 'protein', 'dairy']), answer: a,
-      hint: '채소(vegetables), 과일(fruits), 곡물(grains), 단백질(protein), 유제품(dairy) 중에서 골라요.', explain: `${word} → ${a}`, visual: { kind: 'item', id: id === 'juice' ? 'juice' : id } };
+      hint: LL('Choose: vegetables, fruits, grains, protein, or dairy.', '채소(vegetables), 과일(fruits), 곡물(grains), 단백질(protein), 유제품(dairy) 중에서 골라요.'), explain: `${word} → ${a}`, visual: { kind: 'item', id: id === 'juice' ? 'juice' : id } };
   },
 
   /* ---------------- ENGLISH ---------------- */
@@ -984,20 +1032,20 @@ const GEN = {
     const id = pick(words);
     const label = id === 'pickle' ? 'pickles' : id;
     return { skill: 'e_vocab', q: 'Which word matches the picture?', choices: uniqChoices(label, words.map(w => w === 'pickle' ? 'pickles' : w)), answer: label,
-      hint: '그림을 잘 보고 단어를 소리 내어 읽어 보세요.', explain: `${label} = ${(ING[id] || DRINKS[id] || {}).ko || ''}`, visual: { kind: 'item', id } };
+      hint: LL('Look at the picture and read each word out loud.', '그림을 잘 보고 단어를 소리 내어 읽어 보세요.'), explain: isKo() ? `${label} = ${(ING[id] || DRINKS[id] || {}).ko || ''}` : `This is ${label}.`, visual: { kind: 'item', id } };
   },
   e_spell(g, lv){
     const words = ['lettuce', 'tomato', 'cheese', 'bread', 'pickle', 'onion', 'burger', 'sandwich', 'lemonade', 'chicken', 'bacon', 'toast'];
     const w = pick(words);
     if (lv >= 3 || (g >= 3 && lv >= 2)){
       const bad = [w.replace(/e(?!.*e)/, 'ee'), w.length > 4 ? w.slice(0, 2) + w[3] + w[2] + w.slice(4) : w + 'e', w.replace(/[aeiou]/, m => ({ a: 'e', e: 'a', i: 'e', o: 'u', u: 'o' })[m])].filter(x => x !== w);
-      return { skill: 'e_spell', q: 'Which word is spelled correctly?', choices: uniqChoices(w, bad), answer: w, hint: '소리 내어 천천히 읽으면서 글자를 하나씩 비교해 보세요.', explain: `바른 철자: ${w}`, visual: { kind: 'item', id: w === 'burger' ? 'burger' : w === 'sandwich' ? 'sandwich' : w } };
+      return { skill: 'e_spell', q: 'Which word is spelled correctly?', choices: uniqChoices(w, bad), answer: w, hint: LL('Read slowly and check each letter.', '소리 내어 천천히 읽으면서 글자를 하나씩 비교해 보세요.'), explain: LL(`Correct spelling: ${w}`, `바른 철자: ${w}`), visual: { kind: 'item', id: w === 'burger' ? 'burger' : w === 'sandwich' ? 'sandwich' : w } };
     }
     const idx = ri(1, w.length - 2);
     const letter = w[idx];
     const blank = w.slice(0, idx) + '_' + w.slice(idx + 1);
     return { skill: 'e_spell', q: `Fill in the missing letter: ${blank.split('').join(' ')}`, speak: 'Fill in the missing letter. ' + w, choices: uniqChoices(letter, 'aeioubcdlmnrst'.split('')), answer: letter,
-      hint: '스피커 버튼으로 단어를 듣고 빠진 소리를 찾아보세요.', explain: `${w}`, visual: { kind: 'item', id: w === 'burger' ? 'burger' : w === 'sandwich' ? 'sandwich' : w } };
+      hint: LL('Tap the speaker, listen, and find the missing sound.', '스피커 버튼으로 단어를 듣고 빠진 소리를 찾아보세요.'), explain: `${w}`, visual: { kind: 'item', id: w === 'burger' ? 'burger' : w === 'sandwich' ? 'sandwich' : w } };
   },
   e_plural(g, lv){
     const list = [['tomato', 'tomatoes', 'tomatos'], ['sandwich', 'sandwiches', 'sandwichs'], ['box', 'boxes', 'boxs'], ['loaf', 'loaves', 'loafs'], ['cherry', 'cherries', 'cherrys'], ['peach', 'peaches', 'peachs'], ['lunch', 'lunches', 'lunchs'], ['leaf', 'leaves', 'leafs'], ['glass', 'glasses', 'glasss'], ['potato', 'potatoes', 'potatos']];
@@ -1005,29 +1053,29 @@ const GEN = {
     const [one, many, bad] = pick(list);
     const extra = many.endsWith('s') ? many.slice(0, -1) + 'z' : many + 's';
     return { skill: 'e_plural', q: `One ${one}, two ___.`, choices: shuffle([many, bad, extra]), answer: many,
-      hint: '-ch, -sh, -x, -s 로 끝나면 -es, 자음+y는 -ies, -f는 -ves 가 돼요. 모양이 바뀌는 단어도 있어요.', explain: `${one} → ${many}`, visual: { kind: 'plural', word: one } };
+      hint: LL('Words ending in -ch, -sh, -x, -s add -es. Consonant + y → -ies. -f → -ves. Some words change.', '-ch, -sh, -x, -s 로 끝나면 -es, 자음+y는 -ies, -f는 -ves 가 돼요. 모양이 바뀌는 단어도 있어요.'), explain: `${one} → ${many}`, visual: { kind: 'plural', word: one } };
   },
   e_past(g, lv){
     const v = [['make', 'made', 'maked'], ['eat', 'ate', 'eated'], ['buy', 'bought', 'buyed'], ['give', 'gave', 'gived'], ['sell', 'sold', 'selled'], ['drink', 'drank', 'drinked'], ['bring', 'brought', 'bringed'], ['come', 'came', 'comed'], ['run', 'ran', 'runned'], ['sit', 'sat', 'sitted']];
     const [base, past, bad] = pick(v);
     const sent = { make: 'Yesterday, Hana ___ ten burgers.', eat: 'Last night, Leo ___ a big sandwich.', buy: 'Yesterday, Hana ___ fresh tomatoes at the market.', give: 'Yesterday, Hana ___ a cookie to Lily.', sell: 'Last week, Hana ___ fifty sandwiches.', drink: 'After soccer, Coach Mike ___ a cold lemonade.', bring: 'Yesterday, Mr. Kim ___ a letter to the truck.', come: 'Last Friday, the students ___ to the truck.', run: 'Yesterday, Mocha ___ around the truck.', sit: 'Yesterday, Grandma Rose ___ on the bench.' }[base];
-    return { skill: 'e_past', q: `${sent} (${base})`, choices: shuffle([past, bad, base + 's']), answer: past, hint: '"Yesterday, Last ~"은 과거를 말해요. -ed를 붙이지 않고 모양이 바뀌는 동사예요.', explain: `${base} → ${past}`, visual: { kind: 'item', id: 'burger' } };
+    return { skill: 'e_past', q: `${sent} (${base})`, choices: shuffle([past, bad, base + 's']), answer: past, hint: LL('"Yesterday" and "Last…" tell about the past. This verb changes instead of adding -ed.', '"Yesterday, Last ~"은 과거를 말해요. -ed를 붙이지 않고 모양이 바뀌는 동사예요.'), explain: `${base} → ${past}`, visual: { kind: 'item', id: 'burger' } };
   },
   e_adj(g, lv){
     const qs = [['The toast is warm and ___.', 'crispy', ['jump', 'quickly']], ['The lemonade tastes ___.', 'sour', ['run', 'happily']], ['Hana bakes a ___ cookie.', 'sweet', ['sing', 'slowly']], ['Be careful! The grill is very ___.', 'hot', ['eat', 'softly']], ['The lettuce is fresh and ___.', 'green', ['swim', 'loudly']]];
     const [q, a, w] = pick(qs);
-    return { skill: 'e_adj', q: `Which word describes it? ${q}`, choices: shuffle([a, ...w]), answer: a, hint: '어떤지(맛, 색, 느낌)를 꾸며 주는 말을 골라요.', explain: `${a} = 꾸며 주는 말 (adjective)`, visual: { kind: 'item', id: a === 'crispy' ? 'toast' : a === 'sour' ? 'lemonade' : a === 'green' ? 'lettuce' : a === 'hot' ? 'patty' : 'cookie' } };
+    return { skill: 'e_adj', q: `Which word describes it? ${q}`, choices: shuffle([a, ...w]), answer: a, hint: LL('Pick the word that tells what it is like (taste, color, feel).', '어떤지(맛, 색, 느낌)를 꾸며 주는 말을 골라요.'), explain: LL(`${a} is an adjective.`, `${a} = 꾸며 주는 말 (adjective)`), visual: { kind: 'item', id: a === 'crispy' ? 'toast' : a === 'sour' ? 'lemonade' : a === 'green' ? 'lettuce' : a === 'hot' ? 'patty' : 'cookie' } };
   },
   e_compare(g, lv){
     const qs = [['The big burger is ___ than the hamburger.', 'bigger', ['big', 'biggest']], ['Of all the drinks, the hot cocoa is the ___.', 'hottest', ['hot', 'hotter']], ['Lily is ___ than her little brother.', 'taller', ['tall', 'tallest']], ['This is the ___ sandwich in Maple Town!', 'best', ['good', 'better']]];
     const [q, a, w] = pick(qs);
-    return { skill: 'e_compare', q, choices: shuffle([a, ...w]), answer: a, hint: '둘을 비교하면 -er (than), 셋 이상 중에서 제일이면 -est (the) 를 써요.', explain: a, visual: { kind: 'item', id: 'bigburger' } };
+    return { skill: 'e_compare', q, choices: shuffle([a, ...w]), answer: a, hint: LL('Comparing two: -er (than). The most of three or more: -est (the).', '둘을 비교하면 -er (than), 셋 이상 중에서 제일이면 -est (the) 를 써요.'), explain: a, visual: { kind: 'item', id: 'bigburger' } };
   },
   e_compound(g, lv){
     const list = [['cup', 'cake', 'cupcake'], ['pan', 'cake', 'pancake'], ['pop', 'corn', 'popcorn'], ['straw', 'berry', 'strawberry'], ['blue', 'berry', 'blueberry'], ['sun', 'flower', 'sunflower'], ['rain', 'coat', 'raincoat'], ['lunch', 'box', 'lunchbox']];
     const [a, b, w] = pick(list);
     const others = list.filter(l => l[2] !== w).map(l => l[2]);
-    return { skill: 'e_compound', q: `${a} + ${b} = ?`, choices: uniqChoices(w, others, 3), answer: w, hint: '두 단어를 이어 붙이면 새 단어가 돼요.', explain: `${a} + ${b} = ${w}`, visual: { kind: 'item', id: w } };
+    return { skill: 'e_compound', q: `${a} + ${b} = ?`, choices: uniqChoices(w, others, 3), answer: w, hint: LL('Put two words together to make a new word.', '두 단어를 이어 붙이면 새 단어가 돼요.'), explain: `${a} + ${b} = ${w}`, visual: { kind: 'item', id: w } };
   },
   e_read(g, lv, ctx = {}){
     const o = ctx.order;
@@ -1037,14 +1085,14 @@ const GEN = {
       if (o.drinks.length){ opts.push({ q: `Read the order again. What drink does ${o.name} want?`, a: DRINKS[o.drinks[0].id].en, pool: Object.values(DRINKS).map(d => d.en) }); }
       opts.push({ q: `Read the order again. What food does ${o.name} want?`, a: MENU[o.menu].en, pool: Object.values(MENU).map(m => m.en) });
       const it = pick(opts);
-      return { skill: 'e_read', q: it.q + `\n"${o.text}"`, speak: o.text + ' ' + it.q, choices: uniqChoices(it.a, it.pool, 3), answer: it.a, hint: '주문 문장을 다시 천천히 읽어 보세요. no, not 같은 말을 찾아봐요.', explain: `"${o.text}"` };
+      return { skill: 'e_read', q: it.q + `\n"${o.text}"`, speak: o.text + ' ' + it.q, choices: uniqChoices(it.a, it.pool, 3), answer: it.a, hint: LL('Read the order again slowly. Look for words like "no" and "not".', '주문 문장을 다시 천천히 읽어 보세요. no, not 같은 말을 찾아봐요.'), explain: `"${o.text}"` };
     }
     return GEN.e_vocab(g, lv);
   },
   e_prep(g, lv, ctx = {}){
     const words = ['next to', 'across from', 'behind', 'between'];
     const a = ctx.answer || pick(words);
-    return { skill: 'e_prep', q: ctx.q || 'Where is it?', choices: shuffle(words.slice()), answer: a, hint: 'next to = 바로 옆, across from = 길 건너 맞은편, behind = 뒤, between = 둘 사이', explain: a };
+    return { skill: 'e_prep', q: ctx.q || 'Where is it?', choices: shuffle(words.slice()), answer: a, hint: LL('next to = right beside, across from = on the other side of the street, behind = in back of, between = in the middle of two', 'next to = 바로 옆, across from = 길 건너 맞은편, behind = 뒤, between = 둘 사이'), explain: a };
   },
 };
 function numWord(n){ return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n); }
@@ -1203,7 +1251,7 @@ function drawStack(g, plate, cx, y, w, t, opts = {}){
     g.save(); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = w * .02; g.setLineDash([w * .04, w * .03]);
     for (let i = 1; i < plate.cut; i++){ const xx = cx - w / 2 + w * i / plate.cut; g.beginPath(); g.moveTo(xx, topY - w * .05); g.lineTo(xx, y + w * .02); g.stroke(); }
     g.restore();
-    g.fillStyle = '#3A2A24'; g.font = `${Math.round(w * .11)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText(`${plate.cut}조각`, cx, topY - w * .1);
+    g.fillStyle = '#3A2A24'; g.font = `${Math.round(w * .11)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText(LL(`${plate.cut} pieces`, `${plate.cut}조각`), cx, topY - w * .1);
   }
   return y - yy;
 }
@@ -1341,8 +1389,8 @@ function drawGrill(g, x, y, w, h, slots, t){
       g.fillStyle = k >= 1.8 ? `rgba(60,60,60,${(1 - p) * .55})` : `rgba(255,255,255,${(1 - p) * .45})`;
       ell(g, cx + Math.sin(p * 6 + j) * sw * .12, cy - p * h * .55, sw * (.06 + p * .08), sw * (.06 + p * .08)); g.fill();
     }
-    if (k >= 1 && k < 1.8){ g.fillStyle = '#5DD36A'; g.font = `${Math.round(h * .13)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText('다 익었어요!', cx, y - h * .05); }
-    if (k >= 1.8){ g.fillStyle = '#FF4A3A'; g.font = `${Math.round(h * .13)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText('탔어요!', cx, y - h * .05); }
+    if (k >= 1 && k < 1.8){ g.fillStyle = '#5DD36A'; g.font = `${Math.round(h * .13)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText(LL('Ready!', '다 익었어요!'), cx, y - h * .05); }
+    if (k >= 1.8){ g.fillStyle = '#FF4A3A'; g.font = `${Math.round(h * .13)}px Jua, sans-serif`; g.textAlign = 'center'; g.fillText(LL('Burnt!', '탔어요!'), cx, y - h * .05); }
   });
 }
 function drawToaster(g, x, y, w, h, T, t){
@@ -2132,7 +2180,7 @@ function drawVisual(g, v, W, H, t){
       const gridC = n <= 4 ? n : n / 2, gridR = n <= 4 ? 1 : 2;
       for (let i = 0; i < n; i++){
         const c = i % gridC, r = Math.floor(i / gridC), px = x + c * w / gridC, py = y + r * h / gridR;
-        if (i < k){ g.fillStyle = 'rgba(255,122,106,.55)'; g.fillRect(px + 2, py + 2, w / gridC - 4, h / gridR - 4); g.fillStyle = '#C8504A'; g.font = '14px Jua'; g.fillText('냠', px + w / gridC / 2, py + h / gridR / 2); }
+        if (i < k){ g.fillStyle = 'rgba(255,122,106,.55)'; g.fillRect(px + 2, py + 2, w / gridC - 4, h / gridR - 4); g.fillStyle = '#C8504A'; g.font = '14px Jua'; g.fillText(LL('yum', '냠'), px + w / gridC / 2, py + h / gridR / 2); }
         else { g.fillStyle = '#7FD05A'; g.fillRect(px + 6, py + h / gridR * .42, w / gridC - 12, 4); g.fillStyle = '#FFC93A'; g.fillRect(px + 6, py + h / gridR * .55, w / gridC - 12, 4); }
       }
       g.strokeStyle = '#8A5A2E'; g.lineWidth = 3; g.setLineDash([7, 5]);
@@ -2373,32 +2421,33 @@ function orderUses(o){
 function judgePlate(plate, tray, o){
   const issues = [];
   const L = plate.layers.map(l => l.id), exp = expectedLayers(o);
-  if (!L.length) return { score: 0, issues: ['접시가 비어 있어요.'], empty: true };
+  if (!L.length) return { score: 0, issues: [tr('plateEmpty')], empty: true };
   const breadEnd = exp[0];
   if (L[0] !== breadEnd || L[L.length - 1] !== breadEnd || L.length < 2){
-    issues.push(`아래와 맨 위에 ${josa(ING[breadEnd].ko, '이/가')} 있어야 해요.`);
+    issues.push(LL(`Put ${ING[breadEnd].en} on the bottom and on the top.`, `아래와 맨 위에 ${josa(ING[breadEnd].ko, '이/가')} 있어야 해요.`));
   }
   const cnt = arr => arr.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {});
   const mid = cnt(L.slice(1, -1)), want = cnt(exp.slice(1, -1));
-  for (const id of o.no) if (mid[id]){ issues.push(`${josa(ING[id].ko, '을/를')} 빼 달라고 했어요 (no ${NO_WORD[id]}).`); delete mid[id]; }
+  for (const id of o.no) if (mid[id]){ issues.push(LL(`They said "no ${NO_WORD[id]}".`, `${josa(ING[id].ko, '을/를')} 빼 달라고 했어요 (no ${NO_WORD[id]}).`)); delete mid[id]; }
   const keys = new Set([...Object.keys(mid), ...Object.keys(want)]);
   for (const id of keys){
     const a = mid[id] || 0, b = want[id] || 0;
-    if (a < b) issues.push(o.extra.includes(id) && a === b - 1 ? `${ING[id].ko} 하나 더 (extra ${ING[id].en}) 넣어 주세요.` : `${josa(ING[id].ko, '이/가')} 빠졌어요 (${ING[id].en}).`);
-    else if (a > b) issues.push(`${josa(ING[id].ko, '이/가')} 너무 많이 들어갔어요.`);
+    if (a < b) issues.push(o.extra.includes(id) && a === b - 1 ? LL(`Add one more: extra ${ING[id].en}.`, `${ING[id].ko} 하나 더 (extra ${ING[id].en}) 넣어 주세요.`) : LL(`The ${ING[id].en} is missing.`, `${josa(ING[id].ko, '이/가')} 빠졌어요 (${ING[id].en}).`));
+    else if (a > b) issues.push(LL(`Too much ${ING[id].en}.`, `${josa(ING[id].ko, '이/가')} 너무 많이 들어갔어요.`));
   }
-  if ((plate.cut || 1) !== o.cut) issues.push(o.cut > 1 ? `${o.cut}조각으로 잘라 달라고 했어요 (cut it ${CUT_WORD[o.cut]}).` : '자르지 말아야 해요.');
+  if ((plate.cut || 1) !== o.cut) issues.push(o.cut > 1 ? LL(`They said "cut it ${CUT_WORD[o.cut]}" (${o.cut} pieces).`, `${o.cut}조각으로 잘라 달라고 했어요 (cut it ${CUT_WORD[o.cut]}).`) : LL('Do not cut this one.', '자르지 말아야 해요.'));
   const tc = cnt(tray), dw = {}; o.drinks.forEach(d => dw[d.id] = d.n);
   const dk = new Set([...Object.keys(tc), ...Object.keys(dw)]);
   let drinkBad = false; for (const k of dk) if ((tc[k] || 0) !== (dw[k] || 0)) drinkBad = true;
-  if (drinkBad) issues.push(o.drinks.length ? `음료는 ${o.drinks.map(d => `${DRINKS[d.id].ko} ${d.n}개`).join(', ')}예요.` : '음료는 주문하지 않았어요.');
+  if (drinkBad) issues.push(o.drinks.length ? LL(`The drinks are: ${o.drinks.map(d => `${d.n} ${DRINKS[d.id].en}`).join(', ')}.`, `음료는 ${o.drinks.map(d => `${DRINKS[d.id].ko} ${d.n}개`).join(', ')}예요.`) : LL('No drinks in this order.', '음료는 주문하지 않았어요.'));
   const score = issues.length === 0 ? 3 : issues.length === 1 ? 2 : issues.length <= 3 ? 1 : 0;
-  return { score, issues };
+  return { score, issues, drinkBad };
 }
 
 /* ---------- delivery map ---------- */
 const PREPS = ['next to', 'across from', 'behind', 'between'];
 const PREP_KO = { 'next to': '바로 옆', 'across from': '길 건너 맞은편', 'behind': '뒤쪽', 'between': '두 건물 사이' };
+const PREP_EN = { 'next to': 'right beside', 'across from': 'on the other side of the street', 'behind': 'in back of', 'between': 'in the middle of two places' };
 function makeMap(){
   for (let tries = 0; tries < 200; tries++){
     const lots = [];
@@ -2450,7 +2499,7 @@ function flyText(txt, x, y, col = '#2E8B57'){ const d = document.createElement('
 
 function updateHUD(){
   if (!P) return;
-  $('hudDay').innerHTML = `<span class="k">하루</span><b>${P.day}</b>`;
+  $('hudDay').innerHTML = `<span class="k">${tr('day')}</span><b>${P.day}</b>`;
   $('hudMoney').querySelector('b').textContent = fmt$(P.cash);
   $('hudStars').querySelector('b').textContent = P.stars;
   if (DAY){ const mins = Math.round(DAY.idx / Math.max(1, DAY.total) * 180); const h = 11 + Math.floor(mins / 60), m = mins % 60; $('hudClock').textContent = `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}`; }
@@ -2505,7 +2554,7 @@ function askProblem(prob, opt = {}){
     PROB = { prob, res, attempts: 0, done: false, given: [], t: 0 };
     MODAL++; AudioSys.focus(true);
     $('probSubj').textContent = `${subj.ko} ${subj.en}`; $('probSubj').style.background = subj.color;
-    $('probSkill').textContent = `${sk.ko} · ${sk.std}`;
+    $('probSkill').textContent = `${nm(sk)} · ${sk.std}`;
     $('probWho').textContent = opt.who || ''; $('probWho').hidden = !opt.who;
     $('probText').textContent = prob.q;
     show('probVis', !!prob.visual);
@@ -2546,9 +2595,9 @@ function finishProblem(first, solved){
   const S = PROB; S.done = true;
   const ans = S.prob.type === 'coins' ? money(S.prob.answerCents) : S.prob.answer;
   let head;
-  if (first){ head = pick(['정답이에요!', '최고예요!', '완벽해요!', '딩동댕!']); AudioSys.sfx('correct'); setTimeout(() => AudioSys.sfx('star'), 280); P.stars++; flyText('+1 ★', 270, 300, '#E6A100'); goalTick('solve'); }
-  else if (solved){ head = '잘 고쳤어요!'; AudioSys.sfx('okay'); }
-  else head = `정답은 <span class="en">${esc(ans)}</span> 이에요.`;
+  if (first){ head = pick(LL(['Correct!', 'Great job!', 'Perfect!', 'You got it!'], ['정답이에요!', '최고예요!', '완벽해요!', '딩동댕!'])); AudioSys.sfx('correct'); setTimeout(() => AudioSys.sfx('star'), 280); P.stars++; flyText('+1 ★', 270, 300, '#E6A100'); goalTick('solve'); }
+  else if (solved){ head = LL('Nice fix!', '잘 고쳤어요!'); AudioSys.sfx('okay'); }
+  else head = LL(`The answer is <span class="en">${esc(ans)}</span>.`, `정답은 <span class="en">${esc(ans)}</span> 이에요.`);
   $('probExp').innerHTML = `<b>${head}</b><br>${esc(S.prob.explain || '')}`;
   show('probExp', true); show('probHint', false); show('probHintBtn', false); show('probNext', true);
   updateHUD();
@@ -2573,13 +2622,13 @@ function renderTray(){
 function giveChange(){
   const S = PROB; if (!S || S.done) return;
   const sum = S.given.reduce((a, b) => a + b, 0);
-  if (!S.given.length){ toast('돈을 눌러서 거스름돈을 모아 주세요'); return; }
+  if (!S.given.length){ toast(LL('Tap the money to make change.', '돈을 눌러서 거스름돈을 모아 주세요')); return; }
   S.attempts++;
   const ok = sum === S.prob.answerCents;
   if (S.attempts === 1) recordResult(S.prob.skill, ok, S.prob);
   if (ok){ finishProblem(S.attempts === 1, true); return; }
   AudioSys.sfx('wrong');
-  if (S.attempts === 1){ show('probHint', true); $('probHint').textContent = (sum > S.prob.answerCents ? '너무 많이 줬어요. ' : '조금 모자라요. ') + S.prob.hint; S.given = []; renderTray(); }
+  if (S.attempts === 1){ show('probHint', true); $('probHint').textContent = (sum > S.prob.answerCents ? LL('That is too much. ', '너무 많이 줬어요. ') : LL('Not enough yet. ', '조금 모자라요. ')) + S.prob.hint; S.given = []; renderTray(); }
   else { S.given = changeBreakdown(S.prob.answerCents); renderTray(); finishProblem(false, false); }
 }
 function changeBreakdown(c){ const out = []; for (const v of TRAY_VALUES){ while (c >= v){ out.push(v); c -= v; } } return out; }
@@ -2592,10 +2641,10 @@ function openBook(){
     const d = document.createElement('div'); d.className = 'recipe' + (lock ? ' lock' : '');
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     drawIcon(cv.getContext('2d'), k, 64, 64, 110, 0);
-    const ings = M.base.map(id => `${ING[id].ko}`).join(' → ');
+    const ings = M.base.map(id => nm(ING[id])).join(' → ');
     d.appendChild(cv);
     const info = document.createElement('div');
-    info.innerHTML = `<div class="n">${M.ko} <b class="logo" style="font-weight:400;color:#2E8B57">$${M.price}</b></div><div class="en">${M.en}</div><div class="ing">${lock ? `${M.day}일째에 열려요` : ings}</div>`;
+    info.innerHTML = `<div class="n">${isKo() ? M.ko : cap(M.en)} <b class="logo" style="font-weight:400;color:#2E8B57">$${M.price}</b></div>${isKo() ? `<div class="en">${M.en}</div>` : ''}<div class="ing">${lock ? LL(`Opens on day ${M.day}`, `${M.day}일째에 열려요`) : ings}</div>`;
     d.appendChild(info); box.appendChild(d);
   }
   MODAL++; show('book', true); AudioSys.sfx('page');
@@ -2623,24 +2672,24 @@ function openMarket(){
   return new Promise(res => {
     const cart = {}; const items = marketItems();
     const grid = $('mkGrid'); grid.innerHTML = '';
-    $('mkSub').textContent = `오늘 손님은 약 ${DAY.queue.filter(q => !q.big).length}명! 남은 재료도 확인하세요.`;
+    $('mkSub').textContent = LL(`About ${DAY.queue.filter(q => !q.big).length} customers today! Check what you already have.`, `오늘 손님은 약 ${DAY.queue.filter(q => !q.big).length}명! 남은 재료도 확인하세요.`);
     const total = () => items.reduce((s, id) => s + (cart[id] || 0) * PACKS[id].price, 0);
     const refresh = () => {
-      items.forEach(id => { const e = grid.querySelector(`[data-id="${id}"]`); e.querySelector('.mkStep b').textContent = cart[id] || 0; e.querySelector('.have').textContent = `가진 것 ${P.stock[id] || 0}개`; });
-      const t = total(); $('mkTot').textContent = '$' + t; $('mkCash').textContent = `/ 가진 돈 ${fmt$(P.cash)}`;
-      $('mkPay').disabled = t * 100 > P.cash; $('mkPay').textContent = t === 0 ? '그냥 출발' : '계산하기';
+      items.forEach(id => { const e = grid.querySelector(`[data-id="${id}"]`); e.querySelector('.mkStep b').textContent = cart[id] || 0; e.querySelector('.have').textContent = LL(`have ${P.stock[id] || 0}`, `가진 것 ${P.stock[id] || 0}개`); });
+      const t = total(); $('mkTot').textContent = '$' + t; $('mkCash').textContent = LL(`/ you have ${fmt$(P.cash)}`, `/ 가진 돈 ${fmt$(P.cash)}`);
+      $('mkPay').disabled = t * 100 > P.cash; $('mkPay').textContent = t === 0 ? LL('Just go', '그냥 출발') : tr('pay');
     };
     for (const id of items){
       const d = document.createElement('div'); d.className = 'mkItem'; d.dataset.id = id;
       const cv = document.createElement('canvas'); cv.width = cv.height = 104; drawIcon(cv.getContext('2d'), id, 52, 54, 88, 0);
       d.appendChild(cv);
       const info = document.createElement('div'); info.className = 'mkInfo';
-      info.innerHTML = `<div class="mkName">${ING[id].ko} <span class="en">${id === 'pickle' ? 'pickles' : ING[id].en}</span></div><div class="mkMeta">1팩 ${PACKS[id].n}개 · <b style="color:#2E8B57">$${PACKS[id].price}</b></div>`;
+      info.innerHTML = `<div class="mkName">${isKo() ? ING[id].ko + ' ' : ''}<span class="${isKo() ? 'en' : ''}">${id === 'pickle' ? 'pickles' : ING[id].en}</span></div><div class="mkMeta">${LL(`pack of ${PACKS[id].n}`, `1팩 ${PACKS[id].n}개`)} · <b style="color:#2E8B57">$${PACKS[id].price}</b></div>`;
       d.appendChild(info);
       const st = document.createElement('div'); st.className = 'mkStep';
-      st.innerHTML = `<span class="have"></span><button aria-label="빼기">−</button><b>0</b><button aria-label="더하기">+</button>`;
+      st.innerHTML = `<span class="have"></span><button aria-label="-">−</button><b>0</b><button aria-label="+">+</button>`;
       st.children[1].onclick = () => { cart[id] = Math.max(0, (cart[id] || 0) - 1); AudioSys.sfx('tap'); refresh(); };
-      st.children[3].onclick = () => { if ((total() + PACKS[id].price) * 100 > P.cash){ toast('돈이 모자라요!'); AudioSys.sfx('cancel'); return; } cart[id] = (cart[id] || 0) + 1; AudioSys.sfx('select'); refresh(); };
+      st.children[3].onclick = () => { if ((total() + PACKS[id].price) * 100 > P.cash){ toast(LL('Not enough money!', '돈이 모자라요!')); AudioSys.sfx('cancel'); return; } cart[id] = (cart[id] || 0) + 1; AudioSys.sfx('select'); refresh(); };
       d.appendChild(st); grid.appendChild(d);
     }
     $('mkAuto').onclick = () => { Object.assign(cart, recommendCart()); AudioSys.sfx('confirm'); refresh(); };
@@ -2648,13 +2697,13 @@ function openMarket(){
       const t = total();
       if (t === 0){
         const low = items.filter(id => (P.stock[id] || 0) < 2);
-        if (low.length && !$('mkPay').dataset.warned){ $('mkPay').dataset.warned = 1; toast(`${ING[low[0]].ko} 재료가 부족해요! 그래도 가려면 한 번 더`); return; }
+        if (low.length && !$('mkPay').dataset.warned){ $('mkPay').dataset.warned = 1; toast(LL(`Low on ${ING[low[0]].en}! Tap again to go anyway.`, `${ING[low[0]].ko} 재료가 부족해요! 그래도 가려면 한 번 더`)); return; }
         delete $('mkPay').dataset.warned; show('market', false); res(); return;
       }
       delete $('mkPay').dataset.warned;
       show('market', false);
       const lines = items.filter(id => cart[id] > 0).map(id => ({ id, q: cart[id], p: PACKS[id].price }));
-      await askProblem(checkoutProblem(lines), { who: '농부 조 아저씨: "계산을 도와줄래?"' });
+      await askProblem(checkoutProblem(lines), { who: LL('Farmer Joe: "Can you help me add it up?"', '농부 조 아저씨: "계산을 도와줄래?"') });
       P.cash -= t * 100; DAY.spent += t * 100;
       for (const L of lines) P.stock[L.id] = (P.stock[L.id] || 0) + L.q * PACKS[L.id].n;
       AudioSys.sfx('register'); updateHUD(); saveGame();
@@ -2677,7 +2726,7 @@ function checkoutProblem(lines){
     explain = sel.map(L => `$${L.q * L.p}`).join(' + ') + ` = $${ans}`;
   }
   return { skill: 'm_total', q, choices: numChoices(ans, v => '$' + v, [1, 2, -1, -2, 3]), answer: '$' + ans,
-    hint: g >= 3 ? '팩 수 × 한 팩 값을 먼저 구하고, 모두 더해요.' : '두 값을 더해 보세요. 손가락이나 수직선을 써도 좋아요.', explain, visual: { kind: 'receipt', lines: sel, each: g >= 3 } };
+    hint: g >= 3 ? LL('First do packs × price for each, then add them all.', '팩 수 × 한 팩 값을 먼저 구하고, 모두 더해요.') : LL('Add the two prices. Fingers or a number line can help.', '두 값을 더해 보세요. 손가락이나 수직선을 써도 좋아요.'), explain, visual: { kind: 'receipt', lines: sel, each: g >= 3 } };
 }
 
 /* ---------- day end ---------- */
@@ -2687,48 +2736,124 @@ function dayRating(){
   return 1 + (hr >= .6 ? 1 : 0) + (tried && ok / tried >= .7 ? 1 : 0);
 }
 function diaryText(r){
-  const w = WEATHER[DAY.weather];
-  const lines = [];
-  lines.push(`오늘 날씨는 ${w.ko}, ${w.tempF}°F였다.`);
-  lines.push(`손님 ${DAY.served}명에게 음식을 팔았다.`);
-  if (r === 3) lines.push('모두가 웃으면서 돌아갔다. 최고의 하루!');
-  else if (r === 2) lines.push('조금 실수도 했지만 즐거운 하루였다.');
-  else lines.push('내일은 주문을 더 천천히 읽어 봐야지.');
+  const w = WEATHER[DAY.weather], lines = [];
+  lines.push(LL(`The weather was ${w.en}, ${DAY.tempF}°F.`, `오늘 날씨는 ${w.ko}, ${DAY.tempF}°F였다.`));
+  lines.push(LL(`I served ${DAY.served} customers.`, `손님 ${DAY.served}명에게 음식을 팔았다.`));
+  if (r === 3) lines.push(LL('Everyone left smiling. Best day ever!', '모두가 웃으면서 돌아갔다. 최고의 하루!'));
+  else if (r === 2) lines.push(LL('I made a few mistakes, but it was a fun day.', '조금 실수도 했지만 즐거운 하루였다.'));
+  else lines.push(LL('Tomorrow I will read the orders more slowly.', '내일은 주문을 더 천천히 읽어 봐야지.'));
   const best = Object.keys(DAY.solved).sort((a, b) => (DAY.solved[b] || 0) - (DAY.solved[a] || 0))[0];
-  if (best) lines.push(`${SUBJ[best].ko} 문제를 제일 많이 맞혔다!`);
-  lines.push(pick(['모카가 트럭 지붕에서 낮잠을 잤다.', '할머니가 보시면 좋아하시겠지?', '내일은 어떤 손님이 올까?']));
+  if (best) lines.push(LL(`I got the most ${SUBJ[best].en} problems right!`, `${SUBJ[best].ko} 문제를 제일 많이 맞혔다!`));
+  for (const n of DAY.stories){ const C = CUSTOMERS.find(c => c.name === n); if (C) lines.push(LL(`${C.name} told me a little story today.`, `오늘 ${josa(C.ko, '이/가')} 이야기를 들려줬다.`)); }
+  lines.push(pick(LL(['Mocha took a nap on the truck roof.', 'Grandma would be proud, right?', 'Who will come tomorrow?'], ['모카가 트럭 지붕에서 낮잠을 잤다.', '할머니가 보시면 좋아하시겠지?', '내일은 어떤 손님이 올까?'])));
   return lines.join(' ');
+}
+function fameHTML(){
+  const f = P.fame || 0, lv = fameLv(f), cur = FAME[lv], nx = FAME[lv + 1];
+  const pc = nx ? Math.round((f - cur.at) / (nx.at - cur.at) * 100) : 100;
+  return `<div class="fame"><div class="nm">${LL('Truck level', '트럭 단계')} ${lv + 1}: <b>${nm(cur)}</b></div>
+    <div class="bar"><i style="width:${pc}%"></i></div>
+    <div class="nx">${nx ? LL(`Next: ${nm(nx)}`, `다음 단계: ${nm(nx)}`) : LL('The most famous truck in town!', '메이플 타운 최고의 트럭!')}</div></div>`;
 }
 function openDayEnd(){
   return new Promise(res => {
     const r = dayRating();
     const profit = DAY.revenue + DAY.tips - DAY.spent;
     P.history.push({ day: DAY.n, profit, served: DAY.served, hearts: DAY.hearts, max: DAY.maxHearts, solved: { ...DAY.solved }, tried: { ...DAY.tried }, rating: r });
-    const nextMenu = Object.keys(MENU).filter(k => MENU[k].day === DAY.n + 1).map(k => MENU[k].ko);
+    const nextMenu = Object.keys(MENU).filter(k => MENU[k].day === DAY.n + 1).map(k => isKo() ? MENU[k].ko : MENU[k].en);
     const subjRows = ['math', 'science', 'english'].map(s => {
       const a = DAY.solved[s] || 0, b = DAY.tried[s] || 0;
-      return `<div class="subjRow"><span style="width:52px">${SUBJ[s].ko}</span><div class="bar"><i style="width:${b ? a / b * 100 : 0}%;background:${SUBJ[s].color}"></i></div><span style="width:44px;text-align:right">${a}/${b}</span></div>`;
+      return `<div class="subjRow"><span style="width:70px">${nm(SUBJ[s])}</span><div class="bar"><i style="width:${b ? a / b * 100 : 0}%;background:${SUBJ[s].color}"></i></div><span style="width:44px;text-align:right">${a}/${b}</span></div>`;
     }).join('');
-    $('dayendBody').innerHTML = `<h2>${DAY.n}일째 영업 끝!</h2>
+    const goals = DAY.goals.map(G => `<div class="gl ${G.done ? 'done' : ''}" style="font-size:17px"><i class="ck"></i>${GOAL_TXT[G.id](G.n)}<b>${G.id === 'tips' ? fmt$(Math.min(G.have, G.n)) + '/' + fmt$(G.n) : Math.min(G.have, G.n) + '/' + G.n}</b></div>`).join('');
+    const cell = (k, v, col = '') => `<div class="sumCell"><div class="k">${k}</div><div class="v" ${col ? `style="color:${col}"` : ''}>${v}</div></div>`;
+    $('dayendBody').innerHTML = `<h2>${LL(`Day ${DAY.n} is done!`, `${DAY.n}일째 영업 끝!`)}</h2>
       <div class="bigStars">${[0, 1, 2].map(i => `<i class="${i < r ? 'on' : ''}" style="animation-delay:${i * .25}s"></i>`).join('')}</div>
       <div class="sumGrid">
-        <div class="sumCell"><div class="k">손님</div><div class="v">${DAY.served}명${DAY.left ? ` <span style="font-size:15px;color:#8A7A70">(${DAY.left}명 돌아감)</span>` : ''}</div></div>
-        <div class="sumCell"><div class="k">만족도</div><div class="v" style="color:#E0558A">${DAY.hearts} / ${DAY.maxHearts} ♥</div></div>
-        <div class="sumCell"><div class="k">판매 + 팁</div><div class="v" style="color:#2E8B57">${fmt$(DAY.revenue)} + ${fmt$(DAY.tips)}</div></div>
-        <div class="sumCell"><div class="k">장보기</div><div class="v" style="color:#E0584A">− ${fmt$(DAY.spent)}</div></div>
-        <div class="sumCell"><div class="k">오늘 번 돈</div><div class="v">${profit >= 0 ? '' : '−'}${fmt$(Math.abs(profit))}</div></div>
-        <div class="sumCell"><div class="k">오늘 받은 별</div><div class="v" style="color:#E6A100">★ ${P.stars - DAY.starsStart}</div></div>
+        ${cell(LL('Customers', '손님'), `${DAY.served}${LL('', '명')}${DAY.left ? ` <span style="font-size:15px;color:#8A7A70">(${LL(`${DAY.left} left`, `${DAY.left}명 돌아감`)})</span>` : ''}`)}
+        ${cell(LL('Happiness', '만족도'), `${DAY.hearts} / ${DAY.maxHearts} ♥`, '#E0558A')}
+        ${cell(LL('Sales + tips', '판매 + 팁'), `${fmt$(DAY.revenue)} + ${fmt$(DAY.tips)}`, '#2E8B57')}
+        ${cell(LL('Shopping', '장보기'), `− ${fmt$(DAY.spent)}`, '#E0584A')}
+        ${cell(LL('Profit today', '오늘 번 돈'), `${profit >= 0 ? '' : '−'}${fmt$(Math.abs(profit))}`)}
+        ${cell(LL('Stars today', '오늘 받은 별'), `★ ${P.stars - DAY.starsStart}`, '#E6A100')}
       </div>
-      <div style="font-size:18px;margin-top:6px">오늘 푼 문제</div>${subjRows}
-      <div class="diary"><b>하나의 일기</b><br>${diaryText(r)}</div>
-      ${nextMenu.length ? `<div class="note">내일은 <b style="color:#E0584A">${nextMenu.join(', ')}</b>${nextMenu.length > 1 ? '가' : josa(nextMenu[0], '이/가').slice(nextMenu[0].length)} 새로 나와요!</div>` : ''}
-      <div class="probBar"><button class="btn teal" id="deNext">상점으로</button></div>`;
+      <div style="font-size:18px;margin-top:6px">${tr('goals')}</div>${goals}
+      ${fameHTML()}
+      <div style="font-size:18px;margin-top:6px">${LL('Problems today', '오늘 푼 문제')}</div>${subjRows}
+      <div class="diary"><b>${LL("Hana's diary", '하나의 일기')}</b><br>${diaryText(r)}</div>
+      ${nextMenu.length ? `<div class="note">${LL(`New tomorrow: <b style="color:#E0584A">${nextMenu.join(', ')}</b>!`, `내일은 <b style="color:#E0584A">${nextMenu.join(', ')}</b> 새로 나와요!`)}</div>` : ''}
+      <div class="probBar"><button class="btn teal" id="deNext">${LL('To the shop', '상점으로')}</button></div>`;
     show('dayend', true);
     AudioSys.play('fanfare', () => AudioSys.play('dayend'));
     if (r === 3) setTimeout(() => AudioSys.sfx('cheer'), 600);
-    $('deNext').onclick = () => { AudioSys.sfx('confirm'); show('dayend', false); res(); };
+    $('deNext').onclick = async () => {
+      AudioSys.sfx('confirm'); show('dayend', false);
+      const before = fameLv(DAY.fameStart), now = fameLv();
+      for (let lv = before + 1; lv <= now; lv++) await openNews(lv);
+      res();
+    };
     if (TIME.fast) $('deNext').onclick();
   });
+}
+/* ---------- newspaper: the truck reached a new level ---------- */
+function openNews(lv){
+  return new Promise(res => {
+    if (TIME.fast){ res(); return; }
+    const F = FAME[lv], d = calOf(P.day);
+    $('newsBody').innerHTML = `<div class="news"><div class="mast">The Maple Times</div>
+      <div class="date">${WEEKDAYS[d.wd][1]} · ${LL('Day', '하루')} ${P.day} · ${SEASONS[d.season].en}</div>
+      <div class="hl">${esc(F.en)}</div>
+      <div class="ko">${esc(tx(F.news))}</div>
+      <canvas id="newsCv" width="900" height="400"></canvas>
+      <div class="gift">${LL('Truck level', '트럭 단계')} ${lv + 1}: <b>${nm(F)}</b><br>${esc(tx(F.gift))}</div>
+      <div class="probBar" style="justify-content:center"><button class="btn teal" id="newsOk">${LL('Hooray!', '야호!')}</button></div></div>`;
+    show('news', true); MODAL++;
+    AudioSys.play('fanfare', () => AudioSys.play('dayend')); setTimeout(() => AudioSys.sfx('cheer'), 500);
+    NEWS = { lv, t: 0 };
+    $('newsOk').onclick = () => { AudioSys.sfx('confirm'); NEWS = null; show('news', false); MODAL = Math.max(0, MODAL - 1); res(); };
+  });
+}
+let NEWS = null;
+function drawNewsCanvas(){
+  const c = $('newsCv'); if (!c) return; const gg = c.getContext('2d'); gg.setTransform(2, 0, 0, 2, 0, 0);
+  const W2 = 450, H2 = 200;
+  const sky = gg.createLinearGradient(0, 0, 0, H2); sky.addColorStop(0, '#8FD3FF'); sky.addColorStop(1, '#F2FAFF'); gg.fillStyle = sky; gg.fillRect(0, 0, W2, H2);
+  gg.fillStyle = '#D6D2CA'; gg.fillRect(0, 170, W2, 30);
+  for (let i = 0; i < 6; i++){ const C = CUSTOMERS[(i * 5 + NEWS.lv) % CUSTOMERS.length]; gg.save(); gg.translate(30 + i * 26, 182); drawCustomer(gg, C, 0, 0, 70, 'happy', TT + i, 7); gg.restore(); }
+  drawTruck(gg, 170, 182, 260, truckOpts({ hanaMood: 'happy', hanaAction: 'wave', fame: NEWS.lv }));
+  gg.save(); gg.globalAlpha = .5; gg.fillStyle = '#FFFFFF'; for (let i = 0; i < 8; i++){ star(gg, (hash2(i, 9) * W2 + TT * 20) % W2, 20 + hash2(i, 4) * 60, 4 + Math.sin(TT * 2 + i) * 1.5, 5); } gg.restore();
+}
+/* ---------- regulars album (collection) ---------- */
+function openAlbum(){
+  const p = P || loadGame(); const fr = (p && p.friends) || {};
+  let sel = null;
+  const render = () => {
+    const met = CUSTOMERS.filter(C => fr[C.name] && fr[C.name].visits).length;
+    const stickers = CUSTOMERS.filter(C => fr[C.name] && STORIES[C.name] && fr[C.name].beat >= STORIES[C.name].beats.length).map(C => `<span class="sticker">${esc(tx(STORIES[C.name].sticker))}</span>`).join('');
+    $('albumBody').innerHTML = `<h2>${LL('Regulars of Maple Town', '메이플 타운 단골 수첩')}</h2>
+      <div class="sub">${LL(`Met ${met} / ${CUSTOMERS.length}. Serve good food to hear their stories!`, `${met} / ${CUSTOMERS.length}명을 만났어요. 맛있게 만들어 주면 이야기를 들려줘요!`)}</div>
+      <div class="albumGrid">${CUSTOMERS.map((C, i) => { const F = fr[C.name] || { h: 0, beat: 0, visits: 0 }, known = F.visits > 0;
+        return `<button class="aCard ${known ? '' : 'unk'} ${sel === i ? 'sel' : ''}" data-i="${i}"><canvas width="160" height="160"></canvas>${known ? esc(nm(C)) : '???'}<div class="hs">${'♥'.repeat(F.beat)}${'♡'.repeat(3 - F.beat)}</div></button>`; }).join('')}</div>
+      <div class="aStory" id="aStory">${sel == null ? LL('Tap a friend to read their story.', '친구를 눌러 이야기를 읽어 보세요.') : storyText(CUSTOMERS[sel], fr[CUSTOMERS[sel].name])}</div>
+      ${stickers ? `<div style="margin-top:8px">${LL('Stickers', '스티커')}: ${stickers}</div>` : ''}
+      <div class="probBar"><button class="btn teal" id="albClose">${tr('close')}</button></div>`;
+    $('albumBody').querySelectorAll('.aCard').forEach(b => {
+      const C = CUSTOMERS[+b.dataset.i], cvs = b.querySelector('canvas'); drawFacePortrait(cvs, C, 'happy');
+      if (!(fr[C.name] && fr[C.name].visits)){ const x = cvs.getContext('2d'); x.save(); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(90,80,100,.85)'; x.fillRect(0, 0, 160, 160); x.restore(); }
+      b.onclick = () => { sel = +b.dataset.i; AudioSys.sfx('page'); render(); };
+    });
+    $('albClose').onclick = () => { show('album', false); MODAL = Math.max(0, MODAL - 1); AudioSys.sfx('tap'); };
+  };
+  MODAL++; render(); show('album', true); AudioSys.sfx('page');
+}
+function storyText(C, F){
+  F = F || { h: 0, beat: 0, visits: 0 };
+  if (!F.visits) return LL('You have not met this friend yet.', '아직 만나지 못한 친구예요.');
+  const S = STORIES[C.name], out = [`<b>${esc(nm(C))}</b> — <span class="en">"${esc(C.line)}"</span>`];
+  for (let i = 0; i < F.beat; i++) out.push('• ' + esc(tx(S.beats[i][0][1])));
+  if (F.beat < S.beats.length) out.push(`<span style="color:#8A7A70">${LL(`Next story at ${FRIEND_BEATS[F.beat]} ♥ (now ${F.h} ♥)`, `다음 이야기: ♥ ${FRIEND_BEATS[F.beat]}개 (지금 ♥ ${F.h}개)`)}</span>`);
+  else out.push(`<span class="sticker">${esc(tx(S.sticker))}</span>`);
+  return out.join('<br>');
 }
 
 /* ---------- shop ---------- */
@@ -2737,26 +2862,28 @@ function openShop(){
   return new Promise(res => {
     SHOP_OPEN = true;
     const render = () => {
-      $('shopSub').textContent = `가진 돈 ${fmt$(P.cash)} · 번 돈으로 트럭을 꾸며요!`;
+      $('shopSub').textContent = LL(`You have ${fmt$(P.cash)} · Decorate your truck!`, `가진 돈 ${fmt$(P.cash)} · 번 돈으로 트럭을 꾸며요!`);
       const list = $('shopList'); list.innerHTML = '';
-      const def = [{ id: 'paint_def', group: 'paint', ko: '트럭 색: 민트 (기본)', price: 0, value: null }, { id: 'awn_def', group: 'awning', ko: '차양: 빨강 줄무늬 (기본)', price: 0, value: null }];
+      const def = [{ id: 'paint_def', group: 'paint', ko: '트럭 색: 민트 (기본)', label: 'Truck color: Mint (basic)', price: 0, value: null }, { id: 'awn_def', group: 'awning', ko: '차양: 빨강 줄무늬 (기본)', label: 'Awning: red stripes (basic)', price: 0, value: null }];
       for (const U of [...def, ...UPGRADES]){
         const own = U.price === 0 || owns(U.id);
         const using = (U.group === 'paint' && P.paint === U.value) || (U.group === 'awning' && P.awning === U.value);
         const d = document.createElement('div'); d.className = 'shopItem' + (own ? ' own' : '');
         const sw = U.group === 'paint' ? `<i class="sw" style="background:${U.value || PAINT_DEFAULT}"></i>` : U.group === 'awning' ? `<i class="sw" style="background:${U.value === 'rainbow' ? 'linear-gradient(90deg,#F0605A,#FFD23F,#4AA8F0,#9A7AE8)' : (U.value || AWNING_DEFAULT)}"></i>` : '';
-        const desc = { grill3: '그릴에 패티를 3개까지!', fasttoast: '빵이 더 빨리 구워져요', lights: '반짝반짝 알전구', plants: '창가에 예쁜 화분', catbed: '모카가 지붕에서 쿨쿨', neon: '반짝이는 간판과 OPEN 사인' }[U.id] || '';
+        const D = { grill3: B('Cook up to 3 patties!', '그릴에 패티를 3개까지!'), fasttoast: B('Toast gets done faster', '빵이 더 빨리 구워져요'), lights: B('Twinkly lights', '반짝반짝 알전구'), plants: B('Pretty pots by the window', '창가에 예쁜 화분'), catbed: B('Mocha naps on the roof', '모카가 지붕에서 쿨쿨'), neon: B('A glowing sign and OPEN light', '반짝이는 간판과 OPEN 사인') }[U.id];
+        const desc = D ? tx(D) : '';
+        const buy = `<button class="btn small" data-buy="${U.id}" ${P.cash < U.price * 100 ? 'disabled' : ''}>${LL(`Buy $${U.price}`, `$${U.price} 사기`)}</button>`;
         let btn;
-        if (U.group === 'paint' || U.group === 'awning') btn = own ? (using ? `<button class="btn small white" disabled>사용 중</button>` : `<button class="btn small sky" data-use="${U.id}">사용하기</button>`) : `<button class="btn small" data-buy="${U.id}" ${P.cash < U.price * 100 ? 'disabled' : ''}>$${U.price} 사기</button>`;
-        else btn = own ? `<button class="btn small white" disabled>가지고 있어요</button>` : `<button class="btn small" data-buy="${U.id}" ${P.cash < U.price * 100 ? 'disabled' : ''}>$${U.price} 사기</button>`;
-        d.innerHTML = `<div class="n">${sw}${U.ko}</div>${desc ? `<div class="note" style="font-size:14px">${desc}</div>` : ''}${btn}`;
+        if (U.group === 'paint' || U.group === 'awning') btn = own ? (using ? `<button class="btn small white" disabled>${LL('Using', '사용 중')}</button>` : `<button class="btn small sky" data-use="${U.id}">${LL('Use', '사용하기')}</button>`) : buy;
+        else btn = own ? `<button class="btn small white" disabled>${LL('Owned', '가지고 있어요')}</button>` : buy;
+        d.innerHTML = `<div class="n">${sw}${esc(nm(U))}</div>${desc ? `<div class="note" style="font-size:14px">${desc}</div>` : ''}${btn}`;
         list.appendChild(d);
       }
       list.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
         const U = UPGRADES.find(u => u.id === b.dataset.buy); if (P.cash < U.price * 100) return;
         P.cash -= U.price * 100; P.owned.push(U.id);
         if (U.group === 'paint') P.paint = U.value; if (U.group === 'awning') P.awning = U.value;
-        AudioSys.sfx('unlock'); saveGame(); updateHUD(); render();
+        AudioSys.sfx('unlock'); P.fame = (P.fame || 0) + 1; saveGame(); updateHUD(); render();
       });
       list.querySelectorAll('[data-use]').forEach(b => b.onclick = () => {
         const U = [...def, ...UPGRADES].find(u => u.id === b.dataset.use);
@@ -2773,46 +2900,69 @@ function openShop(){
 /* ---------- parent report ---------- */
 function openReport(){
   const p = P || loadGame();
-  if (!p){ $('reportBody').innerHTML = `<h2>부모님 리포트</h2><div class="note">아직 기록이 없어요. 게임을 시작하면 과목별 학습 기록이 여기에 쌓여요.</div><div class="probBar"><button class="btn teal" id="repClose">닫기</button></div>`; }
+  const close = `<div class="probBar"><button class="btn teal" id="repClose">${tr('close')}</button></div>`;
+  if (!p){ $('reportBody').innerHTML = `<h2>${LL('Parent report', '부모님 리포트')}</h2><div class="note">${LL('No records yet. Learning records for each subject appear here once you play.', '아직 기록이 없어요. 게임을 시작하면 과목별 학습 기록이 여기에 쌓여요.')}</div>${close}`; }
   else {
     const subj = ['math', 'science', 'english'].map(s => { const d = p.subj[s] || { att: 0, ok: 0 }; const pc = d.att ? Math.round(d.ok / d.att * 100) : 0;
-      return `<div class="subjRow"><span style="width:96px">${SUBJ[s].ko} ${SUBJ[s].en}</span><div class="bar"><i style="width:${pc}%;background:${SUBJ[s].color}"></i></div><span style="width:84px;text-align:right">${d.ok}/${d.att} (${pc}%)</span></div>`; }).join('');
+      return `<div class="subjRow"><span style="width:96px">${nm(SUBJ[s])}</span><div class="bar"><i style="width:${pc}%;background:${SUBJ[s].color}"></i></div><span style="width:84px;text-align:right">${d.ok}/${d.att} (${pc}%)</span></div>`; }).join('');
     const rows = Object.keys(SKILLS).filter(k => p.skills[k] && p.skills[k].att).map(k => { const s = p.skills[k];
-      return `<tr><td>${SKILLS[k].ko}<br><span class="en" style="font-size:12px;color:#8A7A70">${SKILLS[k].std}</span></td><td><span style="color:${SUBJ[SKILLS[k].subj].color}">${SUBJ[SKILLS[k].subj].ko}</span></td><td class="lv">${'★'.repeat(s.lv)}${'☆'.repeat(3 - s.lv)}</td><td>${s.ok}/${s.att}</td></tr>`; }).join('');
-    const mist = p.mistakes.slice(0, 8).map(m => `<div class="mist"><span style="color:${SUBJ[SKILLS[m.skill].subj].color}">${SKILLS[m.skill].ko}</span> · ${m.day}일째<div class="en">${esc(m.q)}</div><div>정답: <b class="en">${esc(m.a)}</b></div></div>`).join('');
+      return `<tr><td>${esc(nm(SKILLS[k]))}<br><span class="en" style="font-size:12px;color:#8A7A70">${SKILLS[k].std}</span></td><td><span style="color:${SUBJ[SKILLS[k].subj].color}">${nm(SUBJ[SKILLS[k].subj])}</span></td><td class="lv">${'★'.repeat(s.lv)}${'☆'.repeat(3 - s.lv)}</td><td>${s.ok}/${s.att}</td></tr>`; }).join('');
+    const mist = p.mistakes.slice(0, 8).map(m => `<div class="mist"><span style="color:${SUBJ[SKILLS[m.skill].subj].color}">${esc(nm(SKILLS[m.skill]))}</span> · ${LL(`day ${m.day}`, `${m.day}일째`)}<div class="en">${esc(m.q)}</div><div>${LL('Answer', '정답')}: <b class="en">${esc(m.a)}</b></div></div>`).join('');
     const days = p.history.length, earned = p.history.reduce((s, h) => s + h.profit, 0);
-    $('reportBody').innerHTML = `<h2>부모님 리포트</h2>
-      <div class="sub">학년: ${p.grade === 'mix' ? '2·3학년 섞어서' : p.grade + '학년'} · 영업 ${days}일 · 별 ${p.stars}개 · 총 이익 ${fmt$(Math.max(0, earned))}</div>
-      <div class="note">문제는 영어, 설명은 한글로 나와요. 같은 단원을 3번 연속 맞히면 난이도(★)가 올라가고, 2번 틀리면 내려가요. 미국 Common Core(수학·영어)와 NGSS(과학) 2~3학년 기준을 따릅니다.</div>
-      <div style="margin:10px 0 4px;font-size:18px">과목별 정답률</div>${subj}
-      ${rows ? `<div style="margin:12px 0 4px;font-size:18px">단원별 기록</div><table class="repTable"><tr><th>단원 (기준)</th><th>과목</th><th>난이도</th><th>정답</th></tr>${rows}</table>` : ''}
-      ${mist ? `<div style="margin:12px 0 4px;font-size:18px">최근에 틀린 문제 (복습용)</div>${mist}` : ''}
-      <div class="probBar"><button class="btn teal" id="repClose">닫기</button></div>`;
+    const met = CUSTOMERS.filter(C => p.friends && p.friends[C.name] && p.friends[C.name].visits).length;
+    const gradeTxt = p.grade === 'mix' ? LL('Grades 2–3 mixed', '2·3학년 섞어서') : LL(`Grade ${p.grade}`, `${p.grade}학년`);
+    $('reportBody').innerHTML = `<h2>${LL('Parent report', '부모님 리포트')}</h2>
+      <div class="sub">${gradeTxt} · ${LL(`${days} days played`, `영업 ${days}일`)} · ★ ${p.stars} · ${LL('total profit', '총 이익')} ${fmt$(Math.max(0, earned))}</div>
+      <div class="note">${LL('Questions are always in English; hints and explanations follow the language setting. Three right in a row raises a topic\'s level (★); two misses lowers it. Based on US Common Core (math, ELA) and NGSS (science), grades 2–3.', '문제는 영어, 설명은 고른 언어로 나와요. 같은 단원을 3번 연속 맞히면 난이도(★)가 올라가고, 2번 틀리면 내려가요. 미국 Common Core(수학·영어)와 NGSS(과학) 2~3학년 기준을 따릅니다.')}</div>
+      <div class="note" style="margin-top:6px">${LL(`Truck level: ${nm(FAME[fameLv(p.fame || 0)])} · Regulars met: ${met}/${CUSTOMERS.length} · Daily goals done: ${p.goalsDone || 0}`, `트럭 단계: ${nm(FAME[fameLv(p.fame || 0)])} · 만난 단골: ${met}/${CUSTOMERS.length}명 · 달성한 목표: ${p.goalsDone || 0}개`)}</div>
+      <div style="margin:10px 0 4px;font-size:18px">${LL('Accuracy by subject', '과목별 정답률')}</div>${subj}
+      ${rows ? `<div style="margin:12px 0 4px;font-size:18px">${LL('By topic', '단원별 기록')}</div><table class="repTable"><tr><th>${LL('Topic (standard)', '단원 (기준)')}</th><th>${LL('Subject', '과목')}</th><th>${LL('Level', '난이도')}</th><th>${LL('Right', '정답')}</th></tr>${rows}</table>` : ''}
+      ${mist ? `<div style="margin:12px 0 4px;font-size:18px">${LL('Recent mistakes (to review)', '최근에 틀린 문제 (복습용)')}</div>${mist}` : ''}
+      ${close}`;
   }
   MODAL++; show('report', true); AudioSys.sfx('page');
   $('repClose').onclick = () => { show('report', false); MODAL = Math.max(0, MODAL - 1); AudioSys.sfx('tap'); };
 }
 
-/* ---------- settings ---------- */
+/* ---------- settings (also the pause menu in game) ---------- */
+let SETTINGS_OPEN = false;
 function openSettings(inGame){
   const body = $('settingsBody');
   const tg = (id, on, label) => `<div class="setRow"><span>${label}</span><button class="tgl ${on ? 'on' : ''}" id="${id}" aria-label="${label}"></button></div>`;
-  const grade = P ? P.grade : null;
-  body.innerHTML = `<h2>설정</h2>
-    ${tg('sMusic', AudioSys.musicOn, '배경 음악')}
-    ${tg('sSfx', AudioSys.sfxOn, '효과음')}
-    ${tg('sVoice', Voice.on, '영어 읽어 주기 (스피커 버튼)')}
-    ${P ? tg('sAuto', P.autoSpeak, '문제가 나오면 자동으로 읽기') : ''}
-    ${P ? `<div class="setRow" style="display:block"><div style="margin-bottom:8px">문제 학년</div><div class="seg" id="sGrade"><button data-g="2" class="${grade === 2 ? 'on' : ''}">2학년</button><button data-g="3" class="${grade === 3 ? 'on' : ''}">3학년</button><button data-g="mix" class="${grade === 'mix' ? 'on' : ''}">섞어서</button></div></div>` : ''}
-    <div class="probBar">${inGame ? '<button class="btn white small" id="sTitle">저장하고 타이틀로</button>' : ''}<button class="btn teal" id="sClose">닫기</button></div>`;
-  const flip = (id, fn) => { const b = $(id); if (!b) return; b.onclick = () => { const on = !b.classList.contains('on'); b.classList.toggle('on', on); fn(on); AudioSys.sfx('tap'); }; };
-  flip('sMusic', on => AudioSys.setMusic(on)); flip('sSfx', on => AudioSys.setSfx(on));
-  flip('sVoice', on => { Voice.on = on; store.set('hana-voice', on); });
-  flip('sAuto', on => { P.autoSpeak = on; saveGame(); });
-  body.querySelectorAll('#sGrade button').forEach(b => b.onclick = () => { P.grade = b.dataset.g === 'mix' ? 'mix' : +b.dataset.g; body.querySelectorAll('#sGrade button').forEach(x => x.classList.toggle('on', x === b)); saveGame(); AudioSys.sfx('select'); });
-  MODAL++; show('settings', true);
-  $('sClose').onclick = () => { show('settings', false); MODAL = Math.max(0, MODAL - 1); AudioSys.sfx('tap'); };
-  if ($('sTitle')) $('sTitle').onclick = () => { show('settings', false); MODAL = 0; saveGame(); location.reload(); };
+  const vol = (id, v, on, label) => `<div class="vol"><span>${label}</span><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" id="${id}V" aria-label="${label}"><button class="tgl ${on ? 'on' : ''}" id="${id}" aria-label="${label}"></button></div>`;
+  const render = () => {
+    const grade = P ? P.grade : null;
+    body.innerHTML = `<h2>${inGame ? tr('paused') + ' · ' : ''}${tr('settings')}</h2>
+      <div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('lang')}</div><div class="seg" id="sLang"><button data-l="en" class="${!isKo() ? 'on' : ''}">English</button><button data-l="ko" class="${isKo() ? 'on' : ''}">한국어</button></div></div>
+      ${vol('sMusic', AudioSys.musicVol, AudioSys.musicOn, tr('music'))}
+      ${vol('sSfx', AudioSys.sfxVol, AudioSys.sfxOn, tr('sfx'))}
+      ${tg('sVoice', Voice.on, tr('voice'))}
+      ${P ? tg('sAuto', P.autoSpeak, tr('autoRead')) : ''}
+      ${P ? tg('sHints', P.hints !== false, tr('hints')) : ''}
+      ${P ? `<div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('grade')}</div><div class="seg" id="sGrade"><button data-g="2" class="${grade === 2 ? 'on' : ''}">${tr('g2')}</button><button data-g="3" class="${grade === 3 ? 'on' : ''}">${tr('g3')}</button><button data-g="mix" class="${grade === 'mix' ? 'on' : ''}">${tr('gmix')}</button></div></div>` : ''}
+      <div class="probBar">${inGame ? `<button class="btn white small" id="sTitle">${tr('saveTitle')}</button>` : ''}<button class="btn teal" id="sClose">${inGame ? tr('cont') : tr('close')}</button></div>`;
+    const flip = (id, fn) => { const b = $(id); if (!b) return; b.onclick = () => { const on = !b.classList.contains('on'); b.classList.toggle('on', on); fn(on); AudioSys.sfx('tap'); }; };
+    flip('sMusic', on => AudioSys.setMusic(on)); flip('sSfx', on => AudioSys.setSfx(on));
+    $('sMusicV').oninput = e => { AudioSys.setMusicVol(e.target.value / 100); $('sMusic').classList.toggle('on', AudioSys.musicOn); };
+    $('sSfxV').oninput = e => { AudioSys.setSfxVol(e.target.value / 100); $('sSfx').classList.toggle('on', AudioSys.sfxOn); };
+    $('sSfxV').onchange = () => AudioSys.sfx('coin');
+    flip('sVoice', on => { Voice.on = on; store.set('hana-voice', on); });
+    flip('sAuto', on => { P.autoSpeak = on; saveGame(); });
+    flip('sHints', on => { P.hints = on; saveGame(); });
+    body.querySelectorAll('#sGrade button').forEach(b => b.onclick = () => { P.grade = b.dataset.g === 'mix' ? 'mix' : +b.dataset.g; body.querySelectorAll('#sGrade button').forEach(x => x.classList.toggle('on', x === b)); saveGame(); AudioSys.sfx('select'); });
+    body.querySelectorAll('#sLang button').forEach(b => b.onclick = () => { setLang(b.dataset.l); AudioSys.sfx('select'); refreshLangUI(); render(); });
+    $('sClose').onclick = closeSettings;
+    if ($('sTitle')) $('sTitle').onclick = () => { show('settings', false); MODAL = 0; saveGame(); location.reload(); };
+  };
+  if (!SETTINGS_OPEN){ MODAL++; SETTINGS_OPEN = true; }
+  render(); show('settings', true);
+}
+function closeSettings(){ if (!SETTINGS_OPEN) return; SETTINGS_OPEN = false; show('settings', false); MODAL = Math.max(0, MODAL - 1); AudioSys.sfx('tap'); }
+// redraw any visible text after switching language
+function refreshLangUI(){
+  updateHUD(); renderGoals(); updateCutLabel();
+  if (SCENE === 'title') goTitle(true);
+  if (cur && cur.order && !$('bubble').hidden) bubbleFor(cur);
 }
 function chooseGrade(){
   return new Promise(res => {
@@ -2931,14 +3081,14 @@ function drawKitchen(){
   // back counter
   rr(g, 0, 586, W, 20, 0); g.fillStyle = '#B9C0CC'; g.fill(); g.fillStyle = '#DDE3EA'; g.fillRect(0, 586, W, 5);
   // equipment
-  g.fillStyle = '#8A7A70'; g.font = '14px Jua'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; if (!KIT.grill.some(s => s)) g.fillText('그릴 · 패티를 굽는 곳', GRILL.x + 4, GRILL.y - 8);
+  g.fillStyle = '#8A7A70'; g.font = '14px Jua'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; if (!KIT.grill.some(s => s)) g.fillText(LL('Grill · cook patties here', '그릴 · 패티를 굽는 곳'), GRILL.x + 4, GRILL.y - 8);
   drawGrill(g, GRILL.x, GRILL.y, GRILL.w, GRILL.h, KIT.grill, TT);
-  if (hasToaster()){ g.fillStyle = '#8A7A70'; g.fillText('토스터', TOASTER.x + 4, TOASTER.y - 30); drawToaster(g, TOASTER.x, TOASTER.y, TOASTER.w, TOASTER.h, KIT.toaster, TT); }
+  if (hasToaster()){ g.fillStyle = '#8A7A70'; g.fillText(LL('Toaster', '토스터'), TOASTER.x + 4, TOASTER.y - 30); drawToaster(g, TOASTER.x, TOASTER.y, TOASTER.w, TOASTER.h, KIT.toaster, TT); }
   else { // radio + jar decoration
     rr(g, 262, 530, 80, 50, 10); g.fillStyle = '#5FD3B5'; g.fill(); outline(g, 2); ell(g, 286, 556, 14, 14); g.fillStyle = '#3A2A24'; g.fill(); rr(g, 308, 542, 26, 8, 3); g.fillStyle = '#FFF'; g.fill();
     for (let i = 0; i < 2; i++){ const p = (TT * .6 + i * .5) % 1; g.fillStyle = `rgba(58,42,36,${1 - p})`; g.font = '14px serif'; g.fillText('♪', 320 + p * 20, 520 - p * 30); }
   }
-  if (DAY && DAY.drinksOn){ g.fillStyle = '#8A7A70'; g.font = '14px Jua'; g.fillText('음료 냉장고', COOLER.x + 4, COOLER.y - 6); drawCooler(g, COOLER.x, COOLER.y, COOLER.w, COOLER.h, ['lemonade', 'milk', 'juice', 'cocoa'], TT); }
+  if (DAY && DAY.drinksOn){ g.fillStyle = '#8A7A70'; g.font = '14px Jua'; g.fillText(LL('Drink cooler', '음료 냉장고'), COOLER.x + 4, COOLER.y - 6); drawCooler(g, COOLER.x, COOLER.y, COOLER.w, COOLER.h, ['lemonade', 'milk', 'juice', 'cocoa'], TT); }
   else { // shelf with plant & jar
     g.fillStyle = '#C98A4A'; g.fillRect(380, 520, 140, 8); outline(g, 1.5);
     drawIcon(g, 'pickle', 410, 498, 44, TT); drawIcon(g, 'ketchup', 450, 498, 40, TT); drawIcon(g, 'mustard', 484, 498, 40, TT);
@@ -2954,12 +3104,12 @@ function drawKitchen(){
   rr(g, PLATE.x - 110, PLATE.y - 12, 220, 34, 10); g.fillStyle = '#F2D2A0'; g.fill(); outline(g, 2);
   drawPlate(g, PLATE.x, PLATE.y, PLATE.w);
   if (KIT.plate.layers.length) drawStack(g, KIT.plate, PLATE.x, PLATE.y - 6, 136, TT);
-  else { g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '16px Jua'; g.textAlign = 'center'; g.fillText('재료를 눌러 쌓아요', PLATE.x, PLATE.y - 40); }
+  else { g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '16px Jua'; g.textAlign = 'center'; g.fillText(LL('Tap food to stack it', '재료를 눌러 쌓아요'), PLATE.x, PLATE.y - 40); }
   // drinks tray
   if (DAY && DAY.drinksOn){
     rr(g, TRAYR.x, TRAYR.y + TRAYR.h - 16, TRAYR.w, 16, 6); g.fillStyle = '#C9CDD6'; g.fill(); outline(g, 2);
     KIT.tray.forEach((id, i) => drawDrink(g, id, TRAYR.x + 18 + i * 26, TRAYR.y + TRAYR.h - 14, 52));
-    if (!KIT.tray.length){ g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '13px Jua'; g.textAlign = 'center'; g.fillText('음료 쟁반', TRAYR.x + TRAYR.w / 2, TRAYR.y + TRAYR.h - 26); }
+    if (!KIT.tray.length){ g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '13px Jua'; g.textAlign = 'center'; g.fillText(LL('Drink tray', '음료 쟁반'), TRAYR.x + TRAYR.w / 2, TRAYR.y + TRAYR.h - 26); }
   }
   // bins
   g.fillStyle = '#6A6E78'; g.fillRect(0, 786, W, 120);
@@ -2967,7 +3117,7 @@ function drawKitchen(){
     rr(g, b.x, b.y, b.w, b.h, 8); g.fillStyle = '#E9EDF2'; g.fill(); outline(g, 2);
     rr(g, b.x + 4, b.y + 4, b.w - 8, b.h - 8, 6); g.fillStyle = '#C9D0DA'; g.fill();
     drawIcon(g, b.id, b.x + b.w / 2, b.y + b.h / 2 - 3, 40, TT);
-    g.fillStyle = INK; g.font = '12px Jua'; g.textAlign = 'center'; g.fillText(ING[b.id].ko.replace('햄버거 ', ''), b.x + b.w / 2, b.y + b.h - 5);
+    g.fillStyle = INK; g.font = '12px Jua'; g.textAlign = 'center'; g.fillText(isKo() ? ING[b.id].ko.replace('햄버거 ', '') : ING[b.id].en, b.x + b.w / 2, b.y + b.h - 5);
     if (!FREE_ING.includes(b.id)){
       const n = P.stock[b.id] || 0;
       rr(g, b.x + b.w - 24, b.y - 4, 26, 18, 9); g.fillStyle = n === 0 ? '#E5483A' : n < 3 ? '#FFB547' : '#3A2A24'; g.fill();
@@ -2981,7 +3131,7 @@ function drawTicket(){
   g.save(); g.translate(x + w / 2, y); g.rotate(-.03);
   rr(g, -w / 2, 0, w, h, 6); g.fillStyle = '#FFFEF6'; g.fill(); outline(g, 2);
   g.fillStyle = '#E5483A'; g.fillRect(-w / 2 + 2, 2, w - 4, 6);
-  g.fillStyle = INK; g.font = '13px Jua'; g.textAlign = 'left'; g.fillText(`주문 #${DAY.idx + 1}  ${cur.entry.phone ? '배달' : ''}`, -w / 2 + 8, 24);
+  g.fillStyle = INK; g.font = '13px Jua'; g.textAlign = 'left'; g.fillText(LL(`Order #${DAY.idx + 1}  ${cur.entry.phone ? 'delivery' : ''}`, `주문 #${DAY.idx + 1}  ${cur.entry.phone ? '배달' : ''}`), -w / 2 + 8, 24);
   g.font = 'bold 12.5px Andika'; wrapText(g, cur.order.text, -w / 2 + 8, 42, w - 16, 15, 7);
   g.restore();
 }
@@ -3008,39 +3158,39 @@ function takeStock(id){
   if (FREE_ING.includes(id)) return true;
   if ((P.stock[id] || 0) > 0){ P.stock[id]--; return true; }
   const pk = PACKS[id], cost = pk.price * 200;
-  if (P.cash >= cost){ P.cash -= cost; DAY.spent += cost; P.stock[id] = pk.n - 1; toast(`${ING[id].ko} 긴급 주문! (−${fmt$(cost)})`, 2000); AudioSys.sfx('horn'); }
-  else { P.stock[id] = pk.n - 1; toast(`이웃 첸 아주머니가 ${josa(ING[id].ko, '을/를')} 빌려줬어요!`, 2000); AudioSys.sfx('door'); }
+  if (P.cash >= cost){ P.cash -= cost; DAY.spent += cost; P.stock[id] = pk.n - 1; toast(LL(`Rush order: ${ING[id].en}! (−${fmt$(cost)})`, `${ING[id].ko} 긴급 주문! (−${fmt$(cost)})`), 2000); AudioSys.sfx('horn'); }
+  else { P.stock[id] = pk.n - 1; toast(LL(`Mrs. Chen next door lent you some ${ING[id].en}!`, `이웃 첸 아주머니가 ${josa(ING[id].ko, '을/를')} 빌려줬어요!`), 2000); AudioSys.sfx('door'); }
   updateHUD(); return true;
 }
 function addIngredient(id){
   if (ING[id].grill){
     const i = KIT.grill.indexOf(null);
-    if (i < 0){ toast('그릴이 꽉 찼어요!'); AudioSys.sfx('cancel'); return; }
+    if (i < 0){ toast(LL('The grill is full!', '그릴이 꽉 찼어요!')); AudioSys.sfx('cancel'); return; }
     takeStock(id); KIT.grill[i] = { id, t: 0, done: false }; AudioSys.sfx('sizzleOn'); hana('happy', 'cook', 900);
     return;
   }
-  if (KIT.plate.layers.length >= 12){ toast('너무 높아요!'); return; }
+  if (KIT.plate.layers.length >= 12){ toast(LL('Too tall!', '너무 높아요!')); return; }
   takeStock(id);
   KIT.plate.layers.push({ id, cook: 1 }); AudioSys.sfx(ING[id].sfx || 'plop');
 }
 function tapGrill(i){
   const s = KIT.grill[i]; if (!s) return;
   const k = s.t / ING[s.id].grill;
-  if (k < 1){ toast('아직 익는 중이에요. 조금만 기다려요!'); AudioSys.sfx('cancel'); return; }
-  if (k >= 1.8){ KIT.grill[i] = null; AudioSys.sfx('trash'); toast('탄 건 버렸어요. 다시 구워요!'); burst('smoke', GRILL.x + (i + .5) * GRILL.w / KIT.grill.length, GRILL.y + 40, 4); return; }
-  if (KIT.plate.layers.length >= 12){ toast('너무 높아요!'); return; }
+  if (k < 1){ toast(LL('Still cooking. Wait a little!', '아직 익는 중이에요. 조금만 기다려요!')); AudioSys.sfx('cancel'); return; }
+  if (k >= 1.8){ KIT.grill[i] = null; AudioSys.sfx('trash'); toast(LL('Burnt one tossed out. Cook a new one!', '탄 건 버렸어요. 다시 구워요!')); burst('smoke', GRILL.x + (i + .5) * GRILL.w / KIT.grill.length, GRILL.y + 40, 4); return; }
+  if (KIT.plate.layers.length >= 12){ toast(LL('Too tall!', '너무 높아요!')); return; }
   KIT.grill[i] = null; KIT.plate.layers.push({ id: s.id, cook: 1 }); AudioSys.sfx('flip');
 }
 function tapToaster(){
   const T = KIT.toaster;
-  if (T.n && !T.done){ toast('빵이 구워지는 중이에요'); return; }
+  if (T.n && !T.done){ toast(LL('The bread is toasting', '빵이 구워지는 중이에요')); return; }
   if (T.done){ if (KIT.plate.layers.length >= 12) return; KIT.plate.layers.push({ id: 'toast', cook: 1 }); T.n--; AudioSys.sfx('bread'); if (T.n <= 0){ T.n = 0; T.done = false; T.t = 0; } return; }
   takeStock('bread'); takeStock('bread'); T.n = 2; T.t = 0; T.done = false; AudioSys.sfx('toasterIn');
 }
 function tapCooler(x){
   const ids = ['lemonade', 'milk', 'juice', 'cocoa'], i = Math.floor((x - COOLER.x - COOLER.w * .05) / (COOLER.w * .9 / 4));
   if (i < 0 || i > 3) return;
-  if (KIT.tray.length >= 4){ toast('쟁반이 꽉 찼어요'); return; }
+  if (KIT.tray.length >= 4){ toast(LL('The tray is full', '쟁반이 꽉 찼어요')); return; }
   KIT.tray.push(ids[i]); AudioSys.sfx(ids[i] === 'milk' ? 'fridge' : 'pour');
 }
 function trashAll(){
@@ -3048,7 +3198,7 @@ function trashAll(){
   KIT.plate = { layers: [], cut: 1 }; KIT.tray = []; AudioSys.sfx('trash'); updateCutLabel();
 }
 function cutPlate(){
-  if (!KIT.plate.layers.length){ toast('먼저 음식을 만들어요'); return; }
+  if (!KIT.plate.layers.length){ toast(LL('Make the food first', '먼저 음식을 만들어요')); return; }
   KIT.plate.cut = KIT.plate.cut >= 4 ? 1 : KIT.plate.cut + 1; AudioSys.sfx('chop'); updateCutLabel();
 }
 function inRect(x, y, r){ return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
@@ -3067,8 +3217,8 @@ function kitchenTap(x, y){
 /* ---------- customers ---------- */
 function bubbleFor(c){
   const o = c.order; if (!o){ show('bubble', false); return; }
-  $('bubWho').textContent = c.entry.phone ? '전화 주문' : c.entry.C.ko;
-  $('bubWhoEn').textContent = c.entry.C.name;
+  $('bubWho').textContent = c.entry.phone ? LL('Phone order', '전화 주문') : nm(c.entry.C);
+  $('bubWhoEn').textContent = isKo() ? c.entry.C.name : '';
   $('bubTxt').textContent = o.text;
   $('bubble').classList.toggle('phone', !!c.entry.phone);
   show('patience', !c.entry.phone);
@@ -3098,7 +3248,7 @@ async function phoneOrder(){
   e.order = o; cur.order = o; cur.state = 'wait';
   hana('happy', 'serve', 2500);
   bubbleFor(cur); AudioSys.sfx('bell');
-  toast('배달 주문이 들어왔어요! 음식을 만들어서 내놓아요', 2400);
+  toast(LL('A delivery order! Make the food, then tap Serve.', '배달 주문이 들어왔어요! 음식을 만들어서 내놓아요'), 2400);
 }
 async function arriveAtWindow(){
   cur.state = 'order'; AudioSys.sfx('bell'); hana('happy', 'wave', 1200);
@@ -3107,7 +3257,7 @@ async function arriveAtWindow(){
   await sleep(700);
   if (cur.entry.moment === 'read'){
     const o = cur.order;
-    await askProblem(makeProblem('e_read', { order: { name: cur.entry.C.name, no: o.no, drinks: o.drinks, menu: o.menu, text: o.text } }), { who: `${cur.entry.C.ko}: "제 주문 잘 읽었나요?"` });
+    await askProblem(makeProblem('e_read', { order: { name: cur.entry.C.name, no: o.no, drinks: o.drinks, menu: o.menu, text: o.text } }), { who: `${nm(cur.entry.C)}: ${LL('"Did you read my order?"', '"제 주문 잘 읽었나요?"')}` });
   }
   if (cur) cur.state = 'wait';
 }
@@ -3123,9 +3273,9 @@ function updateCustomers(dt){
     const k = cur.pat / cur.maxPat;
     cur.mood = k < .25 ? 'upset' : k < .5 ? 'wait' : 'idle';
     $('patience').firstElementChild.style.width = Math.max(0, k * 100) + '%';
-    if (cur.pat <= 0 && DAY.n <= 2){ cur.pat = 0; cur.mood = 'wait'; if (!cur.kindToast){ cur.kindToast = true; toast(`${josa(cur.entry.C.ko, '이/가')} 기다려 줄게요. 천천히 해요!`, 2200); } }
+    if (cur.pat <= 0 && DAY.n <= 2){ cur.pat = 0; cur.mood = 'wait'; if (!cur.kindToast){ cur.kindToast = true; toast(LL(`${cur.entry.C.name} will wait. Take your time!`, `${josa(cur.entry.C.ko, '이/가')} 기다려 줄게요. 천천히 해요!`), 2200); } }
     else if (cur.pat <= 0){
-      DAY.left++; AudioSys.sfx('sad'); toast(`${josa(cur.entry.C.ko, '이/가')} 기다리다 돌아갔어요…`, 2200); hana('oops', null, 2000);
+      DAY.left++; AudioSys.sfx('sad'); toast(LL(`${cur.entry.C.name} got tired of waiting…`, `${josa(cur.entry.C.ko, '이/가')} 기다리다 돌아갔어요…`), 2200); hana('oops', null, 2000);
       customerLeave(false);
     }
   }
@@ -3138,7 +3288,7 @@ function updateCustomers(dt){
 /* ---------- goals, regulars, fame ---------- */
 function renderGoals(popIdx = -1){
   const box = $('goals'); if (!DAY || !DAY.goals) { box.hidden = true; return; }
-  box.innerHTML = `<div class="gt">오늘의 목표</div>` + DAY.goals.map((G, i) =>
+  box.innerHTML = `<div class="gt">${tr('goals')}</div>` + DAY.goals.map((G, i) =>
     `<div class="gl ${G.done ? 'done' : ''} ${i === popIdx ? 'pop' : ''}"><i class="ck"></i>${GOAL_TXT[G.id](G.n)}<b>${G.id === 'tips' ? `${fmt$(Math.min(G.have, G.n))}/${fmt$(G.n)}` : `${Math.min(G.have, G.n)}/${G.n}`}</b></div>`).join('');
 }
 function goalTick(id, amt = 1){
@@ -3148,8 +3298,8 @@ function goalTick(id, amt = 1){
     G.have += amt;
     if (G.have >= G.n){
       G.done = true; P.stars++; P.fame = (P.fame || 0) + 2; P.goalsDone = (P.goalsDone || 0) + 1;
-      setTimeout(() => { AudioSys.sfx('unlock'); toast(`목표 달성! ${GOAL_TXT[G.id](G.n)} ★+1`, 2000); confetti(400, 110, 26); flyText('+1 ★', 430, 120, '#E6A100'); updateHUD(); }, 350);
-      if (DAY.goals.every(x => x.done)) setTimeout(() => { P.cash += 300; AudioSys.sfx('cheer'); toast('오늘의 목표 모두 달성! 보너스 $3', 2400); flyText('+$3', 430, 150); updateHUD(); saveGame(); }, 2500);
+      setTimeout(() => { AudioSys.sfx('unlock'); toast(LL(`Goal done! ${GOAL_TXT[G.id](G.n)} ★+1`, `목표 달성! ${GOAL_TXT[G.id](G.n)} ★+1`), 2000); confetti(400, 110, 26); flyText('+1 ★', 430, 120, '#E6A100'); updateHUD(); }, 350);
+      if (DAY.goals.every(x => x.done)) setTimeout(() => { P.cash += 300; AudioSys.sfx('cheer'); toast(LL('All goals done! Bonus $3', '오늘의 목표 모두 달성! 보너스 $3'), 2400); flyText('+$3', 430, 150); updateHUD(); saveGame(); }, 2500);
     }
     renderGoals(G.done ? i : -1);
   });
@@ -3163,23 +3313,23 @@ async function friendAfterMeal(C, score){
   const S = STORIES[C.name]; if (!S || F.beat >= S.beats.length || F.h < FRIEND_BEATS[F.beat]) return;
   const beat = S.beats[F.beat]; F.beat++;
   P.fame += 3; DAY.stories.push(C.name);
-  AudioSys.sfx('door'); toast(`${C.ko}의 이야기 ♥ ${F.beat}/3`, 1600);
+  AudioSys.sfx('door'); toast(LL(`${C.name}'s story ♥ ${F.beat}/3`, `${C.ko}의 이야기 ♥ ${F.beat}/3`), 1600);
   await sleep(500);
   await say(beat.map(([who, txt]) => [who === 'C' ? C : who, txt, 'happy']));
-  if (F.beat === S.beats.length){ AudioSys.sfx('unlock'); toast(`스티커를 받았어요: ${S.sticker}!`, 2200); confetti(300, 300, 20); }
+  if (F.beat === S.beats.length){ AudioSys.sfx('unlock'); toast(LL(`New sticker: ${tx(S.sticker)}!`, `스티커를 받았어요: ${tx(S.sticker)}!`), 2200); confetti(300, 300, 20); }
   saveGame();
 }
 function confetti(x, y, n = 18){ for (let i = 0; i < n; i++) FX.push({ kind: 'confetti', x, y, vx: rand(-140, 140), vy: rand(-220, -60), life: 1.6 + Math.random() * .6, col: RAINBOW[i % RAINBOW.length], rot: rand(0, 6) }); }
 
 /* ---------- serving & payment ---------- */
 async function serve(){
-  if (!cur || cur.state !== 'wait'){ toast(cur ? '손님이 주문하는 중이에요' : '아직 손님이 없어요'); return; }
+  if (!cur || cur.state !== 'wait'){ toast(cur ? LL('The customer is still ordering', '손님이 주문하는 중이에요') : LL('No customer yet', '아직 손님이 없어요')); return; }
   const j = judgePlate(KIT.plate, KIT.tray, cur.order);
-  if (j.empty){ toast('접시가 비어 있어요!'); AudioSys.sfx('cancel'); return; }
-  if (j.score === 0){ AudioSys.sfx('sad'); cur.mood = 'upset'; toast('이건 주문한 음식이 아니에요! ' + j.issues[0], 2600); if (!cur.entry.phone) cur.pat = Math.max(1, cur.pat - cur.maxPat * .1); return; }
+  if (j.empty){ toast(LL('The plate is empty!', '접시가 비어 있어요!')); AudioSys.sfx('cancel'); return; }
+  if (j.score === 0){ AudioSys.sfx('sad'); cur.mood = 'upset'; toast(LL('That is not what they ordered! ', '이건 주문한 음식이 아니에요! ') + j.issues[0], 2600); if (!cur.entry.phone) cur.pat = Math.max(1, cur.pat - cur.maxPat * .1); return; }
   cur.state = 'paying'; cur.served = true;
   const cutOk = cur.order.cut > 1 && (KIT.plate.cut || 1) === cur.order.cut;
-  const drinkN = cur.order.drinks.reduce((s, d) => s + d.n, 0), drinksOk = drinkN && !j.issues.some(x => x.startsWith('음료'));
+  const drinkN = cur.order.drinks.reduce((s, d) => s + d.n, 0), drinksOk = drinkN && !j.drinkBad;
   KIT.plate = { layers: [], cut: 1 }; KIT.tray = []; updateCutLabel();
   goalTick('serve'); if (j.score === 3) goalTick('perfect'); if (cutOk) goalTick('cut'); if (drinksOk) goalTick('drinks', drinkN);
   DAY.hearts += j.score; DAY.maxHearts += 3; DAY.served++; P.served++; if (j.score === 3) P.perfect++;
@@ -3187,7 +3337,7 @@ async function serve(){
   cur.mood = j.score >= 2 ? 'happy' : 'upset';
   hana(j.score >= 2 ? 'happy' : 'oops', 'serve', 1500);
   if (!cur.entry.phone) burst('heart', WINDOW_X, 270, j.score * 2);
-  const msg = j.score === 3 ? pick(['완벽해요! ♥♥♥', '딱 주문한 그대로예요! ♥♥♥', '맛있겠다! ♥♥♥']) : j.score === 2 ? `♥♥ ${j.issues[0]}` : `♥ ${j.issues[0]}`;
+  const msg = j.score === 3 ? pick(LL(['Perfect! ♥♥♥', 'Just right! ♥♥♥', 'Yummy! ♥♥♥'], ['완벽해요! ♥♥♥', '딱 주문한 그대로예요! ♥♥♥', '맛있겠다! ♥♥♥'])) : j.score === 2 ? `♥♥ ${j.issues[0]}` : `♥ ${j.issues[0]}`;
   toast(msg, j.score === 3 ? 1500 : 3000);
   await sleep(700);
   if (cur.entry.phone) await doDelivery(j);
@@ -3198,12 +3348,12 @@ function tipFor(j){ const fast = cur.entry.phone || cur.pat / cur.maxPat > .5; r
 async function doPayment(j){
   const o = cur.order, C = cur.entry.C, m = cur.entry.moment;
   let tip = tipFor(j);
-  const chat = pick(['하나야, 퀴즈 하나 낼게!', '이거 알아요?', '같이 풀어 볼래요?', '하나는 똑똑하니까 알 거야!']);
+  const chat = pick(LL(['Quiz time, Hana!', 'Do you know this?', 'Can we solve this together?', 'You are smart, Hana. Try this!'], ['하나야, 퀴즈 하나 낼게!', '이거 알아요?', '같이 풀어 볼래요?', '하나는 똑똑하니까 알 거야!']));
   if (m === 'change'){
     const prob = makeProblem('m_change', { priceCents: o.price, name: C.name });
     const paid = prob.visual.cents;
     AudioSys.sfx('bill');
-    const r = await askProblem(prob, { who: `${josa(C.ko, '이/가')} ${fmt$(paid)} 지폐를 냈어요. 거스름돈을 세어 주세요!` });
+    const r = await askProblem(prob, { who: LL(`${C.name} paid with ${fmt$(paid)}. Count the change!`, `${josa(C.ko, '이/가')} ${fmt$(paid)} 지폐를 냈어요. 거스름돈을 세어 주세요!`) });
     if (r.ok) tip += 25;
   } else {
     let prob = null;
@@ -3214,14 +3364,14 @@ async function doPayment(j){
     }
     else if (m === 'science') prob = makeProblem(C.name === 'Dr. Patel' ? 's_food' : pickSkill('science'));
     else if (m === 'english') prob = makeProblem(pickSkill('english'));
-    if (prob){ const r = await askProblem(prob, { who: `${C.ko}: "${chat}"` }); if (r.ok) tip += 25; }
+    if (prob){ const r = await askProblem(prob, { who: `${nm(C)}: "${chat}"` }); if (r.ok) tip += 25; }
   }
   pay(o.price, tip);
 }
 function pay(price, tip){
   P.cash += price + tip; DAY.revenue += price; DAY.tips += tip; P.earned += price + tip; goalTick('tips', tip);
   AudioSys.sfx('register'); setTimeout(() => AudioSys.sfx('coin'), 200);
-  flyText(`+${fmt$(price + tip)}`, 400, 230); if (tip) setTimeout(() => flyText(`팁 ${fmt$(tip)}`, 400, 262, '#E0558A'), 300);
+  flyText(`+${fmt$(price + tip)}`, 400, 230); if (tip) setTimeout(() => flyText(LL(`tip ${fmt$(tip)}`, `팁 ${fmt$(tip)}`), 400, 262, '#E0558A'), 300);
   burst('coin', 400, 300, 6);
   updateHUD();
 }
@@ -3234,7 +3384,7 @@ async function doDelivery(j){
   SCENE = 'map'; AudioSys.play('think');
   MAP.highlight = null; MAP.wrong = null; MAP.truck = null;
   $('mapTxt').textContent = `"Please bring it to ${MAP.clue}."`;
-  $('mapKo').textContent = '지도에서 배달할 집을 찾아 눌러 보세요.';
+  $('mapKo').textContent = LL('Find the house on the map and tap it.', '지도에서 배달할 집을 찾아 눌러 보세요.');
   show('mapQ', true);
   if (Voice.on && P.autoSpeak) Voice.say(`Please bring it to ${MAP.clue}.`);
   // wait for a tap on a house
@@ -3247,14 +3397,14 @@ async function doDelivery(j){
     if (tries === 1){ first = ok; recordResult('e_prep', ok, { q: `Find ${MAP.clue}.`, answer: `${MAP.target.color} house` }); }
     if (ok){ MAP.highlight = L; AudioSys.sfx('correct'); if (first){ P.stars++; flyText('+1 ★', 270, 260, '#E6A100'); setTimeout(() => AudioSys.sfx('star'), 250); goalTick('solve'); } updateHUD(); break; }
     MAP.wrong = L; AudioSys.sfx('wrong');
-    $('mapKo').innerHTML = `힌트: <b class="en">${MAP.prep}</b> = ${PREP_KO[MAP.prep]} · 찾는 곳: ${MAP.ko}의 <span class="en">${MAP.target.color}</span> house`;
+    $('mapKo').innerHTML = LL(`Hint: <b class="en">${MAP.prep}</b> = ${PREP_EN[MAP.prep]} · look for the <span class="en">${MAP.target.color}</span> house`, `힌트: <b class="en">${MAP.prep}</b> = ${PREP_KO[MAP.prep]} · 찾는 곳: ${MAP.ko}의 <span class="en">${MAP.target.color}</span> house`);
     if (tries >= 3){ MAP.highlight = MAP.target; await sleep(1200); break; }
   }
   await sleep(600);
   show('mapQ', false);
   // check the clock before driving
   const timeProb = gradeNow() >= 3 ? makeProblem('m_elapsed') : makeProblem('m_time');
-  await askProblem(timeProb, { who: '출발하기 전에 시계를 확인해요!' });
+  await askProblem(timeProb, { who: LL('Check the clock before you drive!', '출발하기 전에 시계를 확인해요!') });
   // drive
   AudioSys.play('delivery'); Loops.set('engine', true);
   const R = mapLotRect(10, 150, 520, 600, MAP.target.row, MAP.target.col);
@@ -3267,11 +3417,11 @@ async function doDelivery(j){
   // arrival scene
   SCENE = 'arrive'; MAP.arriveT = 0; AudioSys.sfx('door');
   await sleep(900);
-  const lines = [[cur.entry.C, `${josa(cur.entry.C.ko, '이/가')} 문을 열고 나왔어요. "Thank you, Hana! It smells great!"`, 'happy'], ['hana', pick(['맛있게 드세요! 또 주문해 주세요!', '배달 완료! 다음에 또 만나요!'])]];
+  const lines = [[cur.entry.C, LL(`${cur.entry.C.name} opens the door. "Thank you, Hana! It smells great!"`, `${josa(cur.entry.C.ko, '이/가')} 문을 열고 나왔어요. "Thank you, Hana! It smells great!"`), 'happy'], ['hana', pick(LL(['Enjoy! Please order again!', 'Delivered! See you next time!'], ['맛있게 드세요! 또 주문해 주세요!', '배달 완료! 다음에 또 만나요!']))]];
   await say(lines);
   const tip = tipFor(j) + 200;
   pay(o.price, tip);
-  toast('배달비 $2 포함!', 1600); goalTick('delivery'); P.fame = (P.fame || 0) + j.score; friendOf(cur.entry.C).visits++;
+  toast(LL('Includes a $2 delivery fee!', '배달비 $2 포함!'), 1600); goalTick('delivery'); P.fame = (P.fame || 0) + j.score; friendOf(cur.entry.C).visits++;
   await sleep(900);
   SCENE = 'service'; show('actions', true); AudioSys.play(WEATHER[DAY.weather].music);
   DAY.deliveryDone = true;
@@ -3281,7 +3431,7 @@ function mapTap(x, y){
   for (const L of MAP.lots){
     const R = mapLotRect(10, 150, 520, 600, L.row, L.col);
     if (x >= R.x - 4 && x <= R.x + R.w + 4 && y >= R.y - 10 && y <= R.y + R.h + 18){
-      if (L.kind !== 'house'){ toast(`${LANDMARKS[L.kind].ko}${hasBatchim(LANDMARKS[L.kind].ko) ? '이에요' : '예요'}. 집을 찾아요!`); AudioSys.sfx('tap'); return; }
+      if (L.kind !== 'house'){ toast(isKo() ? `${LANDMARKS[L.kind].ko}${hasBatchim(LANDMARKS[L.kind].ko) ? '이에요' : '예요'}. 집을 찾아요!` : `That is the ${LANDMARKS[L.kind].en}. Find a house!`); AudioSys.sfx('tap'); return; }
       const f = MAPCLICK; MAPCLICK = null; f(L); return;
     }
   }
@@ -3298,7 +3448,7 @@ function drawMapScene(dt){
   drawTownMap(g, 10, 150, 520, 600, MAP.lots, { t: TT, highlight: MAP.highlight, wrong: MAP.wrong, truck: MAP.truck, paint: P.paint, awning: P.awning });
   // Hana with the food box
   drawHanaFull(g, 70, 900, 140, 'happy', TT, 'basket');
-  g.fillStyle = '#FFF'; g.font = '20px Jua'; g.textAlign = 'left'; g.fillText('메이플 타운 지도', 130, 800);
+  g.fillStyle = '#FFF'; g.font = '20px Jua'; g.textAlign = 'left'; g.fillText(LL('Maple Town', '메이플 타운 지도'), 130, 800);
   g.font = 'bold 15px Andika'; g.fillStyle = '#FFE8C8'; g.fillText('MAPLE TOWN MAP', 130, 824);
 }
 function drawArriveScene(dt){
@@ -3330,29 +3480,29 @@ async function runBigOrder(e){
   cur = { entry: { C: CUSTOMERS[0], big: true }, x: 180, state: 'big', mood: 'happy', pat: 1, maxPat: 1 };
   AudioSys.sfx('cheer');
   AudioSys.play('think');
-  await say([[CUSTOMERS[0], '"Hello, Hana! My class is on a field trip today!"', 'happy'], ['hana', '로페즈 선생님 반 친구들이 현장학습을 왔어요! 큰 주문이에요!'], [CUSTOMERS[0], '"Can you help us with our lunch? Let\'s do some math together!"', 'happy']]);
+  await say([[CUSTOMERS[0], '"Hello, Hana! My class is on a field trip today!"', 'happy'], ['hana', B("Ms. Lopez's class is here on a field trip! A big order!", '로페즈 선생님 반 친구들이 현장학습을 왔어요! 큰 주문이에요!')], [CUSTOMERS[0], '"Can you help us with our lunch? Let\'s do some math together!"', 'happy']]);
   const g3 = gradeNow() >= 3;
   let probs;
   if (g3){
     const a = ri(3, 5), b = ri(4, 6), N = a * b;
     probs = [
-      { skill: 'm_mult', q: `There are ${a} tables. ${cap(numWord(b))} students sit at each table. How many students are there?`, choices: numChoices(N, String, [a, -a, b, -b, 1]), answer: String(N), hint: `${a} × ${b} 를 계산해요. ${Array(a).fill(b).join(' + ')} 처럼 더해도 돼요.`, explain: `${a} × ${b} = ${N}`, visual: { kind: 'array', r: a, c: b, small: true } },
-      { skill: 'm_div', q: `Hana packs ${N} cookies into ${a} lunch bags equally. How many cookies go in each bag?`, choices: numChoices(b, String, [1, -1, 2, a]), answer: String(b), hint: `${a} × ? = ${N} 를 생각해요.`, explain: `${N} ÷ ${a} = ${b}`, visual: { kind: 'groups', total: N, groups: a } },
+      { skill: 'm_mult', q: `There are ${a} tables. ${cap(numWord(b))} students sit at each table. How many students are there?`, choices: numChoices(N, String, [a, -a, b, -b, 1]), answer: String(N), hint: LL(`Work out ${a} × ${b}. You can also add ${Array(a).fill(b).join(' + ')}.`, `${a} × ${b} 를 계산해요. ${Array(a).fill(b).join(' + ')} 처럼 더해도 돼요.`), explain: `${a} × ${b} = ${N}`, visual: { kind: 'array', r: a, c: b, small: true } },
+      { skill: 'm_div', q: `Hana packs ${N} cookies into ${a} lunch bags equally. How many cookies go in each bag?`, choices: numChoices(b, String, [1, -1, 2, a]), answer: String(b), hint: LL(`Think: ${a} × ? = ${N}`, `${a} × ? = ${N} 를 생각해요.`), explain: `${N} ÷ ${a} = ${b}`, visual: { kind: 'groups', total: N, groups: a } },
       makeProblem('m_frac', { parts: pick([2, 4]) }),
     ];
   } else {
     const r = ri(2, 4), c = ri(2, 5), N = r * c, k = ri(2, N - 1);
     probs = [
-      { skill: 'm_array', q: `Hana puts the lunch boxes in ${r} rows. Each row has ${c} lunch boxes. How many lunch boxes are there?`, choices: numChoices(N, String, [1, -1, c, -c, 2]), answer: String(N), hint: `한 줄에 ${c}개씩 ${r}줄이에요. ${Array(r).fill(c).join(' + ')}`, explain: `${Array(r).fill(c).join(' + ')} = ${N}`, visual: { kind: 'array', r, c } },
-      { skill: 'm_evenodd', q: `There are ${N} students. They walk to the bus in pairs. Is ${N} an even number or an odd number?`, choices: ['even', 'odd'], answer: N % 2 ? 'odd' : 'even', hint: '둘씩 짝을 지어 보세요. 하나가 남으면 odd예요.', explain: `${N} → ${N % 2 ? 'odd (하나가 남아요)' : 'even (짝이 딱 맞아요)'}`, visual: { kind: 'pairs', n: N } },
-      { skill: 'm_addsub', q: `${N} students want lemonade. Hana has ${k} cups. How many more cups does she need?`, choices: numChoices(N - k, String, [1, -1, 2, 10]), answer: String(N - k), hint: `${N}에서 ${k}를 빼 보세요.`, explain: `${N} - ${k} = ${N - k}`, visual: { kind: 'menuItems', item: 'hamcheese', drinks: [{ id: 'lemonade', n: 1 }] } },
+      { skill: 'm_array', q: `Hana puts the lunch boxes in ${r} rows. Each row has ${c} lunch boxes. How many lunch boxes are there?`, choices: numChoices(N, String, [1, -1, c, -c, 2]), answer: String(N), hint: LL(`${r} rows of ${c}: ${Array(r).fill(c).join(' + ')}`, `한 줄에 ${c}개씩 ${r}줄이에요. ${Array(r).fill(c).join(' + ')}`), explain: `${Array(r).fill(c).join(' + ')} = ${N}`, visual: { kind: 'array', r, c } },
+      { skill: 'm_evenodd', q: `There are ${N} students. They walk to the bus in pairs. Is ${N} an even number or an odd number?`, choices: ['even', 'odd'], answer: N % 2 ? 'odd' : 'even', hint: LL('Make pairs. If one is left over, it is odd.', '둘씩 짝을 지어 보세요. 하나가 남으면 odd예요.'), explain: `${N} → ${N % 2 ? 'odd (하나가 남아요)' : 'even (짝이 딱 맞아요)'}`, visual: { kind: 'pairs', n: N } },
+      { skill: 'm_addsub', q: `${N} students want lemonade. Hana has ${k} cups. How many more cups does she need?`, choices: numChoices(N - k, String, [1, -1, 2, 10]), answer: String(N - k), hint: LL(`Take ${k} away from ${N}.`, `${N}에서 ${k}를 빼 보세요.`), explain: `${N} - ${k} = ${N - k}`, visual: { kind: 'menuItems', item: 'hamcheese', drinks: [{ id: 'lemonade', n: 1 }] } },
     ];
   }
   let good = 0;
-  for (const p of probs){ const r = await askProblem(p, { who: '로페즈 선생님: "Let\'s count together!"' }); if (r.ok) good++; }
+  for (const p of probs){ const r = await askProblem(p, { who: LL('Ms. Lopez: "Let\'s count together!"', '로페즈 선생님: "Let\'s count together!"') }); if (r.ok) good++; }
   BIG.boxes = 0;
   AudioSys.play('fanfare', () => AudioSys.play(WEATHER[DAY.weather].music));
-  await say([['hana', `점심 도시락 준비 완료! ${good === 3 ? '하나도 안 틀렸어!' : '다 같이 맛있게 먹어요!'}`], [CUSTOMERS[0], '"Thank you so much, Hana! Here is the money for our lunch."', 'happy']]);
+  await say([['hana', LL(`Lunch boxes are ready! ${good === 3 ? 'Not a single mistake!' : 'Enjoy your lunch, everyone!'}`, `점심 도시락 준비 완료! ${good === 3 ? '하나도 안 틀렸어!' : '다 같이 맛있게 먹어요!'}`)], [CUSTOMERS[0], '"Thank you so much, Hana! Here is the money for our lunch."', 'happy']]);
   DAY.hearts += 3; DAY.maxHearts += 3;
   pay(2000, good * 100);
   burst('star', 270, 280, 10);
@@ -3391,13 +3541,13 @@ function startService(){
   Loops.set('rain', DAY.weather === 'rainy');
   if (DAY.n === 1 && !P.tutored){
     P.tutored = true;
-    say([['hana', '주문을 읽고, 아래 재료 칸을 눌러서 접시에 쌓아요. 빵 → 속재료 → 빵 순서!'], ['hana', '패티는 그릴에 올라가요. 초록 불이 들어오면 눌러서 꺼내요. 너무 오래 두면 타요!'], ['hana', '다 만들면 "내놓기"! 모르는 영어는 스피커 버튼을 눌러 들어 봐요.']]).then(() => spawnNext());
+    say([['hana', B('Read the order, then tap the food boxes below to stack it on the plate: bread → fillings → bread!', '주문을 읽고, 아래 재료 칸을 눌러서 접시에 쌓아요. 빵 → 속재료 → 빵 순서!')], ['hana', B('Patties go on the grill. When it says Ready, tap to take it out. Too long and it burns!', '패티는 그릴에 올라가요. 초록 불이 들어오면 눌러서 꺼내요. 너무 오래 두면 타요!')], ['hana', B('When it is ready, tap "Serve"! Tap the speaker to hear any English you don\'t know.', '다 만들면 "내놓기"! 모르는 영어는 스피커 버튼을 눌러 들어 봐요.')]]).then(() => spawnNext());
   } else spawnNext();
 }
 async function endService(){
   show('actions', false); show('bubble', false); Loops.stopAll();
   SCENE = 'closing'; AudioSys.play('dayend');
-  await say([['hana', pick(['오늘 영업 끝! 셔터를 내리자.', '휴, 오늘도 열심히 일했다!', '모카야, 오늘 장사 어땠어?'])], ['mocha', '야옹~']]);
+  await say([['hana', pick(LL(['Closing time! Down goes the shutter.', 'Phew, we worked hard today!', 'Mocha, how was today?'], ['오늘 영업 끝! 셔터를 내리자.', '휴, 오늘도 열심히 일했다!', '모카야, 오늘 장사 어땠어?']))], ['mocha', '야옹~']]);
   await openDayEnd();
   P.day++; DAY = null; saveGame();
   await openShop();
@@ -3476,8 +3626,8 @@ $('btnCut').onclick = () => cutPlate();
 $('btnBook').onclick = () => openBook();
 $('bookClose').onclick = () => closeBook();
 $('btnServe').onclick = () => serve();
-$('bubSpk').onclick = () => { if (cur && cur.order){ if (!Voice.say(cur.order.text)) toast('이 기기에서는 읽어 주기를 쓸 수 없어요'); } };
-$('probSpk').onclick = () => { if (PROB){ if (!Voice.say(PROB.prob.speak || PROB.prob.q.replace(/\n/g, ' '))) toast('이 기기에서는 읽어 주기를 쓸 수 없어요'); } };
+$('bubSpk').onclick = () => { if (cur && cur.order){ if (!Voice.say(cur.order.text)) toast(LL('Read-aloud is not available on this device', '이 기기에서는 읽어 주기를 쓸 수 없어요')); } };
+$('probSpk').onclick = () => { if (PROB){ if (!Voice.say(PROB.prob.speak || PROB.prob.q.replace(/\n/g, ' '))) toast(LL('Read-aloud is not available on this device', '이 기기에서는 읽어 주기를 쓸 수 없어요')); } };
 $('probHintBtn').onclick = () => { show('probHint', true); AudioSys.sfx('blip'); };
 $('probNext').onclick = () => { AudioSys.sfx('confirm'); closeProblem(); };
 $('trayClear').onclick = () => { if (PROB && !PROB.done){ PROB.given = []; renderTray(); AudioSys.sfx('cancel'); } };
