@@ -183,11 +183,11 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 .tBtns{position:absolute; left:40px; right:40px; bottom:40px; display:flex; flex-direction:column; gap:12px}
 .tBtns .row .btn{flex:1}
 #intro{position:absolute; inset:0; z-index:60}
-#introTxt{position:absolute; left:24px; right:24px; bottom:64px; padding:18px 20px; font-size:25px; line-height:1.4; text-align:center; border-radius:22px; opacity:0}
+#introTxt{position:absolute; left:20px; right:20px; bottom:36px; padding:14px 18px; font-size:23px; line-height:1.4; text-align:center; border-radius:22px; opacity:0}
 #introTxt.in{animation:introIn .7s ease-out forwards}
 @keyframes introIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
 #introSkip{position:absolute; right:14px; top:14px}
-#introDots{position:absolute; left:0; right:0; bottom:30px; display:flex; justify-content:center; gap:8px}
+#introDots{position:absolute; left:0; right:0; bottom:12px; display:flex; justify-content:center; gap:8px}
 #introDots i{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.6); border:2px solid var(--ink)}
 #introDots i.on{background:#FFC23D}
 #seasonCard{position:absolute; left:50%; top:230px; transform:translateX(-50%); z-index:30; width:380px; text-align:center; padding:16px 22px 18px; border-radius:26px}
@@ -2374,7 +2374,7 @@ const FREE_ING = ['ketchup', 'mustard'];
 function dayDef(n){
   const cal = calOf(n);
   if (n <= DAYS.length){ const d = Object.assign({ cal }, DAYS[n - 1]); if ((n - 1) % 7 === 6) d.intro = d.intro.concat([SEASON_HINT[seasonBlend(n).b]]); return d; }
-  const BL = seasonBlend(n), w = pick(SEASONS[Math.random() < BL.k ? BL.b : BL.a].weather);
+  const BL = seasonBlend(n), w = cal.wd === 0 && cal.season === 'winter' ? 'snowy' : pick(SEASONS[cal.wd >= 5 && Math.random() < BL.k ? BL.b : BL.a].weather);
   const ev = EVENTS[cal.wd] || null;
   const intro = (n - 1) % 7 === 0 ? SEASON_START[cal.season] : ev ? [ev.line].concat(pick(FREE_INTRO).slice(0, 1)) : pick(FREE_INTRO);
   return { n, cal, event: ev, weather: w, customers: 6 + (ev && ev.extra || 0), delivery: true, bigOrder: n % 4 === 1, intro: cal.wd === 6 ? intro.concat([SEASON_HINT[BL.b]]) : intro, free: true };
@@ -3681,26 +3681,25 @@ function drawIntro(i, u, t){
   if (i === 0){ // Hana and Mocha, hearts floating up
     for (let k = 0; k < 6; k++){ const y = 560 - ((u * 40 + k * 90) % 420), x = 120 + k * 60 + Math.sin(t + k) * 10; g.globalAlpha = Math.max(0, Math.min(1, (y - 140) / 120)); heart(g, x, y, 12 + (k % 3) * 4, ['#FF7A8A', '#FFC23D', '#FF9FC0'][k % 3]); }
     g.globalAlpha = 1;
-    drawHanaFull(g, 220, 790, 210, 'happy', t, 'wave'); drawCat(g, 350, 790, 46, t, false);
+    drawHanaFull(g, 220, 740, 210, 'happy', t, 'wave'); drawCat(g, 350, 740, 46, t, false);
   } else if (i === 1){ // the truck drives in and Hana waves
     drawTruck(g, -420 + ease(u / 2.6) * 570, 600, 380, { t, hanaMood: 'happy', hanaAction: u > 2.8 ? 'wave' : null, steam: u > 2.6, lights: true, cat: true });
   } else if (i === 2){ // neighbors arrive
     drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: 'wave', steam: true, lights: true, cat: true });
     for (let k = 0; k < 3; k++){ const C = CUSTOMERS[[0, 3, 8][k] % CUSTOMERS.length], tx0 = 90 + k * 140, x = W + 80 + k * 120 - ease((u - k * .5) / 2.4) * (W + 80 + k * 120 - tx0);
-      drawCustomer(g, C, x, 790, C.adult ? 150 : 115, 'happy', t, k); }
-    drawCat(g, 470, 800, 40, t, false);
+      drawCustomer(g, C, x, 740, C.adult ? 150 : 115, 'happy', t, k); }
   } else if (i === 3){ // stack a sandwich and count coins
     drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: null, steam: true, lights: true, cat: true });
-    g.fillStyle = '#E8B878'; g.fillRect(0, 700, W, 260); g.fillStyle = '#C9965A'; g.fillRect(0, 700, W, 10);
+    g.fillStyle = '#E8B878'; g.fillRect(0, 620, W, 340); g.fillStyle = '#C9965A'; g.fillRect(0, 620, W, 10);
     const L = MENU.cheeseburger.base, n = Math.min(L.length, Math.floor(u / .55));
-    drawPlate(g, 170, 860, 230); drawStack(g, { layers: L.slice(0, n).map(id => ({ id, cook: 1 })) }, 170, 850, 190, t);
+    drawPlate(g, 160, 748, 200); drawStack(g, { layers: L.slice(0, n).map(id => ({ id, cook: 1 })) }, 160, 742, 120, t);
     rr(g, 40, 120, 300, 92, 20); g.fillStyle = '#FFFDF6'; g.fill(); outline(g, 3);
     g.fillStyle = '#3A2A24'; g.font = "24px 'Andika', 'Jua', sans-serif"; g.textAlign = 'left'; g.fillText('Hi, Hana! Can I have a', 60, 158); g.fillText('cheeseburger, please?', 60, 190);
-    [100, 100, 100, 100, 100, 25, 25].forEach((c, k) => { const d = Math.max(0, Math.min(1, (u - 2.4 - k * .3) / .5)); if (d > 0) drawMoney(g, c, 380 + (k % 3) * 52, 760 + Math.floor(k / 3) * 70 - (1 - ease(d)) * 60, 22); });
+    [100, 100, 100, 100, 100].forEach((c, k) => { const d = Math.max(0, Math.min(1, (u - 2.4 - k * .3) / .5)); if (d > 0) drawMoney(g, c, 360 + (k % 3) * 56, 670 + Math.floor(k / 3) * 60 - (1 - ease(d)) * 50, 22); });
   } else { // the truck has grown famous
     drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: 'wave', steam: true, lights: true, cat: true, neon: true, fame: 4 });
-    drawHanaFull(g, 90, 790, 170, 'happy', t, 'wave');
-    for (let k = 0; k < 3; k++){ const C = CUSTOMERS[(k * 4 + 1) % CUSTOMERS.length]; drawCustomer(g, C, 260 + k * 100, 800, C.adult ? 140 : 110, 'happy', t, k); }
+    drawHanaFull(g, 90, 740, 170, 'happy', t, 'wave');
+    for (let k = 0; k < 3; k++){ const C = CUSTOMERS[(k * 4 + 1) % CUSTOMERS.length]; drawCustomer(g, C, 260 + k * 100, 745, C.adult ? 140 : 110, 'happy', t, k); }
   }
 }
 $('introSkip').onclick = e => { e.stopPropagation(); AudioSys.sfx('tap'); closeIntro(); };

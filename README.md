@@ -59,3 +59,4 @@ npm run ios:add && npm run ios:open   # Mac에서만
 
 1. 처음 한 번: `./setup-release-key.sh` 를 실행해 서명 키를 만들고, 안내대로 GitHub 저장소 Secrets에 넣습니다. 키 파일과 비밀번호는 꼭 따로 보관하세요(잃어버리면 앱 업데이트를 못 합니다).
 2. GitHub → Actions → **Play 스토어 출시용 AAB 만들기** → Run workflow. 끝나면 `.aab` 파일을 내려받아 Play Console에 올립니다.
+- **2차**: 처음 실행할 때 게임 소개(건너뛰기 가능, 시작 화면의 "게임 소개"로 다시 보기)가 나오고, 계절은 경계 며칠 동안 나무 색·하늘·날씨·음악이 서서히 바뀌며 새 계절 첫날 알림 카드가 한 번 나옵니다.
