@@ -163,7 +163,8 @@ const M = {
   },
   stop(){ if (!this.cur || !this.ctx) return; this.cur.g.gain.setTargetAtTime(0, this.ctx.currentTime, .3); this.cur.dead = true; this.cur = null; },
   setIntensity(x){ this.intensity = Math.max(0, Math.min(1, x)); },
-  setSeason(s){ if (SEASON_LEAD[s]) this.season = s; },
+  // s = this season; near a season change, some bars borrow the next (or last) season's lead instrument (k = 0..1)
+  setSeason(s, other, k){ if (SEASON_LEAD[s]) this.season = s; this.blendTo = SEASON_LEAD[other] ? other : null; this.blendK = this.blendTo ? (k || 0) : 0; },
   setFocus(on){
     on = !!on; if (on === this.focus || !this.ctx) { this.focus = on; return; }
     this.focus = on; const t = this.ctx.currentTime;
@@ -204,7 +205,8 @@ const M = {
     // ---- bass ----
     for (const e of d._bass.byStep[step % d._bass.steps] || []) this.bass(d.bass, mtof(e.midi), when, e.len * sd * .92, .2, out);
     // ---- lead melody ----
-    const leadPatch = d.lead === 'season' ? SEASON_LEAD[this.season] : d.lead;
+    const leadSea = this.blendK && ((bar * 7 + pass * 3) % 10) / 10 < this.blendK ? this.blendTo : this.season;
+    const leadPatch = d.lead === 'season' ? SEASON_LEAD[leadSea] : d.lead;
     if (!breakdown) for (const e of d._mel.byStep[step % d._mel.steps] || []){
       const dur = e.len * sd * .95;
       this.lead(leadPatch, mtof(e.midi), when, dur, this.focus ? .07 : .1, out, t.echo);

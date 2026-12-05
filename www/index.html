@@ -182,6 +182,19 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 .tLogo .c{font-size:24px; color:#fff; margin-top:8px; text-shadow:0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink)}
 .tBtns{position:absolute; left:40px; right:40px; bottom:40px; display:flex; flex-direction:column; gap:12px}
 .tBtns .row .btn{flex:1}
+#intro{position:absolute; inset:0; z-index:60}
+#introTxt{position:absolute; left:24px; right:24px; bottom:64px; padding:18px 20px; font-size:25px; line-height:1.4; text-align:center; border-radius:22px; opacity:0}
+#introTxt.in{animation:introIn .7s ease-out forwards}
+@keyframes introIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+#introSkip{position:absolute; right:14px; top:14px}
+#introDots{position:absolute; left:0; right:0; bottom:30px; display:flex; justify-content:center; gap:8px}
+#introDots i{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.6); border:2px solid var(--ink)}
+#introDots i.on{background:#FFC23D}
+#seasonCard{position:absolute; left:50%; top:230px; transform:translateX(-50%); z-index:30; width:380px; text-align:center; padding:16px 22px 18px; border-radius:26px}
+#seasonCard canvas{width:96px; height:96px; display:block; margin:0 auto 4px}
+#seasonCard .sn{font-size:38px} #seasonCard .sl{font-size:21px; color:var(--muted); margin-top:4px}
+#seasonCard.in{animation:introIn .6s ease-out}
+@media (prefers-reduced-motion: reduce){ #introTxt.in, #seasonCard.in{animation:none; opacity:1} }
 .tSave{font-size:16px; color:#fff; text-align:center; text-shadow:0 1px 2px rgba(0,0,0,.6)}
 
 /* map */
@@ -279,9 +292,12 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
       <div class="tSave" id="tSave"></div>
       <button class="btn" id="tContinue" data-i18n="cont">Continue</button>
       <button class="btn sun" id="tNew" data-i18n="newGame">New game</button>
-      <div class="row"><button class="btn white small" id="tAlbum" data-i18n="album">Regulars</button><button class="btn white small" id="tReport" data-i18n="report">Parents</button><button class="btn white small" id="tSettings" data-i18n="settings">Settings</button></div>
+      <div class="row"><button class="btn white small" id="tIntro" data-i18n="intro">Intro</button><button class="btn white small" id="tAlbum" data-i18n="album">Regulars</button><button class="btn white small" id="tReport" data-i18n="report">Parents</button><button class="btn white small" id="tSettings" data-i18n="settings">Settings</button></div>
     </div>
   </div>
+
+  <div id="intro" hidden><div id="introTxt" class="panel"></div><div id="introDots"></div><button class="btn white small" id="introSkip" data-i18n="skip">Skip</button></div>
+  <div id="seasonCard" class="panel" hidden><canvas id="seasonCv" width="192" height="192"></canvas><div class="sn" id="seasonName"></div><div class="sl" id="seasonLine"></div></div>
 
   <!-- dialogue -->
   <div id="dayCard" class="panel" hidden><div class="d" id="dayCardD"></div><div class="w" id="dayCardW"></div></div>
@@ -382,7 +398,7 @@ const nm = o => !o ? '' : LANG.cur === 'ko' ? o.ko : (o.label || o.name || o.en)
 const STR = {
   en: {
     appName: "Hana's Sandwich Truck", subtitle: 'Read orders · Cook · Learn!', day: 'Day', settings: 'Settings', customer: 'Customer', readAloud: 'Read aloud',
-    trash: 'Trash', cut: 'Cut', book: 'Menu', serve: 'Serve', cont: 'Continue', newGame: 'New game', album: 'Regulars', report: 'Parents',
+    trash: 'Trash', cut: 'Cut', book: 'Menu', serve: 'Serve', cont: 'Continue', newGame: 'New game', album: 'Regulars', report: 'Parents', intro: 'Intro', skip: 'Skip',
     tapNext: 'Tap to continue ▸', math: 'Math', readProblem: 'Read the problem', given: 'Given', recount: 'Start over', giveChange: 'Give change',
     hintBtn: 'Hint', next: 'Next', market: 'Market shopping', total: 'Total', autoCart: 'Fill my cart', pay: 'Pay',
     bookTitle: "Hana's Menu", bookSub: 'Stack food from the bottom up.',
@@ -395,7 +411,7 @@ const STR = {
   },
   ko: {
     appName: '하나의 샌드위치 트럭', subtitle: '하나의 샌드위치 트럭', day: '하루', settings: '설정', customer: '손님', readAloud: '읽어 주기',
-    trash: '버리기', cut: '자르기', book: '메뉴판', serve: '내놓기', cont: '이어하기', newGame: '처음부터 시작', album: '단골 수첩', report: '부모님 리포트',
+    trash: '버리기', cut: '자르기', book: '메뉴판', serve: '내놓기', cont: '이어하기', newGame: '처음부터 시작', intro: '게임 소개', skip: '건너뛰기', album: '단골 수첩', report: '부모님 리포트',
     tapNext: '눌러서 계속 ▸', math: '수학', readProblem: '문제 읽어 주기', given: '준 돈', recount: '다시 세기', giveChange: '거스름돈 주기',
     hintBtn: '힌트 보기', next: '계속', market: '시장에서 장보기', total: '합계', autoCart: '필요한 만큼 담기', pay: '계산하기',
     bookTitle: '하나의 메뉴판', bookSub: '재료는 아래에서부터 위로 쌓아요. 영어 이름도 함께 익혀요!',
@@ -694,6 +710,33 @@ const SEASON_ORDER = ['fall', 'winter', 'spring', 'summer'];
 // day 1 is a Monday in the fall; every 7 days the season turns
 function calOf(n){ return { wd: (n - 1) % 7, season: SEASON_ORDER[Math.floor((n - 1) / 7) % 4], week: Math.floor((n - 1) / 7) + 1 }; }
 function tempFor(weather, season){ if (weather === 'snowy') return 28; if (weather === 'hot') return 92; return Math.round(WEATHER[weather].tempF + SEASONS[season].temp); }
+// Seasons change slowly: the last 2 days of a season borrow a little of the next one, the first 2 days keep a little of the last one.
+function seasonBlend(n){
+  const c = calOf(n), d = (n - 1) % 7, i = SEASON_ORDER.indexOf(c.season);
+  if (d >= 5) return { a: c.season, b: SEASON_ORDER[(i + 1) % 4], k: d === 5 ? .2 : .4 };
+  if (n > 7 && d <= 1) return { a: c.season, b: SEASON_ORDER[(i + 3) % 4], k: d === 0 ? .3 : .12 };
+  return { a: c.season, b: c.season, k: 0 };
+}
+// a hint the day before a new season
+const SEASON_HINT = {
+  winter: ['hana', B('The radio says the first snow may come soon. Brr!', '라디오에서 곧 첫눈이 올지도 모른대. 으슬으슬!')],
+  spring: ['hana', B('Look, tiny green buds on the trees! Spring is coming.', '나무에 작은 새싹이 돋았어! 봄이 오나 봐.')],
+  summer: ['hana', B('It gets warmer every day. Summer is almost here!', '날이 하루하루 더워지네. 곧 여름이야!')],
+  fall:   ['hana', B('A few leaves are turning yellow. Fall is on its way.', '나뭇잎이 몇 개 노랗게 물들었어. 가을이 오고 있나 봐.')],
+};
+// the card shown once on the first day of a new season
+const SEASON_CARD = {
+  winter: B('Snowflakes, scarves and hot cocoa!', '눈송이, 목도리, 따뜻한 핫초코!'),
+  spring: B('Flowers bloom all over Maple Town.', '메이플 타운 곳곳에 꽃이 피어요.'),
+  summer: B('Sunshine, vacation and cold lemonade!', '햇살, 방학, 시원한 레모네이드!'),
+  fall:   B('Red and yellow leaves dance in the wind.', '빨갛고 노란 잎이 바람에 춤춰요.'),
+};
+const TREE_COL = { winter: ['#E8EEF6', '#DDE6F0'], spring: ['#FFC1D6', '#FFB0C8', '#F7D2E0', '#8FD06A'], summer: ['#5DB840', '#4CA838', '#6CC84A', '#3D9A34'], fall: ['#E8662E', '#F2A12E', '#D8402E', '#F2C23A', '#6CB84A'] };
+const SEASON_TINT = { winter: ['216,232,255', .2], spring: ['255,214,230', .12], summer: ['255,236,160', .1], fall: ['255,212,160', .08] };
+function mixHex(a, b, k){
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), Bc = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (Bc[i] - v) * k).toString(16).padStart(2, '0')).join('');
+}
 const SEASON_START = {
   winter: [['hana', B('The first snow fell last night! Maple Town is all white.', '밤사이 첫눈이 내렸어! 메이플 타운이 하얗게 변했네.')], ['hana', B('Hot cocoa will be popular on cold days.', '추운 날엔 따뜻한 핫초코가 인기일 거야.')]],
   spring: [['hana', B('The cherry trees are blooming in the park. It\'s spring!', '공원에 벚꽃이 활짝 피었어! 봄이다!')], ['mocha', B('Meow~ (Mocha jumps at a flower petal!)', '야옹~ (꽃잎을 잡으려고 폴짝!)')]],
@@ -1876,6 +1919,7 @@ function drawStreet(g, W, top, ground, near, o){
   // o = { sky, t, scroll, leaves, weather }
   const t = o.t || 0, sc = o.scroll || 0;
   drawSky(g, 0, top, W, ground - top, o.sky, t);
+  if (DAY && DAY.blend && o.sky !== 'night'){ const BL = DAY.blend; for (const [sea, a] of [[BL.a, 1 - BL.k], [BL.b, BL.k]]){ const T = SEASON_TINT[sea]; if (a > .01){ g.fillStyle = `rgba(${T[0]},${T[1] * a})`; g.fillRect(0, top, W, ground - top); } } }
   // hills
   g.fillStyle = o.sky === 'snowy' ? '#E8EEF6' : o.sky === 'night' ? '#26365A' : '#9FD47A';
   g.beginPath(); g.moveTo(0, ground - 70); for (let x = 0; x <= W; x += 20) g.lineTo(x, ground - 80 - Math.sin((x + sc * .2) / 70) * 14); g.lineTo(W, ground); g.lineTo(0, ground); g.closePath(); g.fill();
@@ -1893,8 +1937,8 @@ function drawStreet(g, W, top, ground, near, o){
   g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1; for (let x = -(sc % 30); x < W; x += 30){ g.beginPath(); g.moveTo(x, ground - 46); g.lineTo(x, ground - 30); g.stroke(); }
   // trees
   const SEA = DAY ? DAY.season : 'fall';
-  const tc = o.sky === 'snowy' || SEA === 'winter' ? ['#E8EEF6', '#DDE6F0'] : SEA === 'spring' ? ['#FFC1D6', '#FFB0C8', '#F7D2E0', '#8FD06A'] : SEA === 'summer' ? ['#5DB840', '#4CA838', '#6CC84A', '#3D9A34'] : ['#E8662E', '#F2A12E', '#D8402E', '#F2C23A', '#6CB84A'];
-  for (let i = 0; i < 7; i++){ const tx = ((i * 170 + 60 - sc * .8) % 1190 + 1190) % 1190 - 60; if (tx < W + 60) drawTree(g, tx, ground - 36, 70 + (i % 3) * 8, tc[i % tc.length], t, i); }
+  const BL = DAY && DAY.blend, snowy = o.sky === 'snowy', tc = snowy ? TREE_COL.winter : TREE_COL[SEA], tcB = BL && BL.k && !snowy ? TREE_COL[BL.b] : null;
+  for (let i = 0; i < 7; i++){ const tx = ((i * 170 + 60 - sc * .8) % 1190 + 1190) % 1190 - 60; if (tx < W + 60) drawTree(g, tx, ground - 36, 70 + (i % 3) * 8, tcB ? mixHex(tc[i % tc.length], tcB[i % tcB.length], Math.max(0, Math.min(1, BL.k * 2.2 - hash2(i, 11)))) : tc[i % tc.length], t, i); }
   // lamp post + hydrant
   const lx = ((380 - sc) % 700 + 700) % 700 - 20;
   g.fillStyle = '#3A3E46'; g.fillRect(lx, ground - 120, 4, 90); rr(g, lx - 8, ground - 128, 20, 10, 4); g.fill(); ell(g, lx + 2, ground - 116, 6, 4); g.fillStyle = o.sky === 'night' || o.sky === 'dusk' ? '#FFE88A' : '#FFF6D0'; g.fill();
@@ -1921,19 +1965,19 @@ function drawWeatherFx(g, W, top, bottom, kind, t){
   } else if (kind === 'hot'){
     g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2;
     for (let i = 0; i < 6; i++){ const y = bottom - 60 - i * 6; g.beginPath(); for (let x = 0; x <= W; x += 12) g.lineTo(x, y + Math.sin(x / 20 + t * 4 + i) * 2); g.stroke(); }
-  } else if (DAY && DAY.season === 'spring'){ // drifting blossom petals
-    for (let i = 0; i < 10; i++){ const x = (hash2(i, 5) * W + t * 22 + Math.sin(t * 1.3 + i) * 24) % W, y = top + ((hash2(i, 6) * (bottom - top) + t * 22) % (bottom - top));
-      g.save(); g.translate(x, y); g.rotate(t * 1.5 + i); ell(g, 0, 0, 4, 2.5); g.fillStyle = '#FFC1D6'; g.fill(); g.restore(); }
-  } else if (DAY && (DAY.season === 'summer' || DAY.season === 'winter')){ // a couple of butterflies / nothing in winter sun
-    if (DAY.season === 'summer') for (let i = 0; i < 3; i++){ const x = (hash2(i, 8) * W + t * 30) % W, y = top + 120 + Math.sin(t * 1.7 + i * 2) * 40 + i * 50, f = Math.abs(Math.sin(t * 12 + i));
-      g.fillStyle = ['#FFD23F', '#FF9FC0', '#9AD0FF'][i]; ell(g, x - 4 * f, y, 4 * f + 1, 5); g.fill(); ell(g, x + 4 * f, y, 4 * f + 1, 5); g.fill(); }
-  } else {
-    // falling maple leaves
-    for (let i = 0; i < 9; i++){
-      const x = (hash2(i, 5) * W + t * 18 + Math.sin(t * 1.5 + i) * 20) % W, y = top + ((hash2(i, 6) * (bottom - top) + t * 26) % (bottom - top));
-      g.save(); g.translate(x, y); g.rotate(t * 2 + i); g.fillStyle = ['#E8662E', '#F2A12E', '#D8402E'][i % 3]; drawLeaf(g, 6); g.restore();
-    }
-  }
+  } else if (!DAY) seasonParticles(g, W, top, bottom, t, 'fall', 1);
+  else { const BL = DAY.blend || { a: DAY.season, b: DAY.season, k: 0 }; seasonParticles(g, W, top, bottom, t, BL.a, 1 - BL.k); if (BL.k) seasonParticles(g, W, top, bottom, t, BL.b, BL.k); }
+}
+function seasonParticles(g, W, top, bottom, t, sea, amt){
+  const n = c => Math.round(c * amt), o = SEASON_ORDER.indexOf(sea) * 20, H2 = bottom - top;
+  if (sea === 'spring') for (let i = 0; i < n(10); i++){ const x = (hash2(i + o, 5) * W + t * 22 + Math.sin(t * 1.3 + i) * 24) % W, y = top + ((hash2(i + o, 6) * H2 + t * 22) % H2);
+    g.save(); g.translate(x, y); g.rotate(t * 1.5 + i); ell(g, 0, 0, 4, 2.5); g.fillStyle = '#FFC1D6'; g.fill(); g.restore(); }
+  else if (sea === 'summer') for (let i = 0; i < n(3); i++){ const x = (hash2(i + o, 8) * W + t * 30) % W, y = top + 120 + Math.sin(t * 1.7 + i * 2) * 40 + i * 50, f = Math.abs(Math.sin(t * 12 + i));
+    g.fillStyle = ['#FFD23F', '#FF9FC0', '#9AD0FF'][i]; ell(g, x - 4 * f, y, 4 * f + 1, 5); g.fill(); ell(g, x + 4 * f, y, 4 * f + 1, 5); g.fill(); }
+  else if (sea === 'winter'){ if (amt < 1) for (let i = 0; i < n(16); i++){ const x = (hash2(i + o, 1) * W + Math.sin(t + i) * 12) % W, y = top + ((hash2(i + o, 2) * H2 + t * 30) % H2); // a few early flakes
+    ell(g, x, y, 2, 2); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill(); } }
+  else for (let i = 0; i < n(9); i++){ const x = (hash2(i + o, 5) * W + t * 18 + Math.sin(t * 1.5 + i) * 20) % W, y = top + ((hash2(i + o, 6) * H2 + t * 26) % H2);
+    g.save(); g.translate(x, y); g.rotate(t * 2 + i); g.fillStyle = ['#E8662E', '#F2A12E', '#D8402E'][i % 3]; drawLeaf(g, 6); g.restore(); }
 }
 function drawLeaf(g, s){
   g.beginPath();
@@ -2329,11 +2373,11 @@ const FREE_ING = ['ketchup', 'mustard'];
 
 function dayDef(n){
   const cal = calOf(n);
-  if (n <= DAYS.length) return Object.assign({ cal }, DAYS[n - 1]);
-  const w = pick(SEASONS[cal.season].weather);
+  if (n <= DAYS.length){ const d = Object.assign({ cal }, DAYS[n - 1]); if ((n - 1) % 7 === 6) d.intro = d.intro.concat([SEASON_HINT[seasonBlend(n).b]]); return d; }
+  const BL = seasonBlend(n), w = pick(SEASONS[Math.random() < BL.k ? BL.b : BL.a].weather);
   const ev = EVENTS[cal.wd] || null;
   const intro = (n - 1) % 7 === 0 ? SEASON_START[cal.season] : ev ? [ev.line].concat(pick(FREE_INTRO).slice(0, 1)) : pick(FREE_INTRO);
-  return { n, cal, event: ev, weather: w, customers: 6 + (ev && ev.extra || 0), delivery: true, bigOrder: n % 4 === 1, intro, free: true };
+  return { n, cal, event: ev, weather: w, customers: 6 + (ev && ev.extra || 0), delivery: true, bigOrder: n % 4 === 1, intro: cal.wd === 6 ? intro.concat([SEASON_HINT[BL.b]]) : intro, free: true };
 }
 function menuFor(n){ return Object.keys(MENU).filter(k => MENU[k].day <= Math.min(n, 4)); }
 function stockNeed(id){ return FREE_ING.includes(id) ? 0 : 1; }
@@ -2354,7 +2398,7 @@ function binsFor(menu){
 function setupDay(){
   const def = dayDef(P.day);
   const menu = menuFor(P.day);
-  DAY = { n: P.day, def, cal: def.cal, season: def.cal.season, tempF: tempFor(def.weather, def.cal.season), event: def.event || null, weather: def.weather, menu, bins: binsFor(menu), drinksOn: P.day >= 3, cutOn: P.day >= 4 || (P.grade !== 2 && P.day >= 2),
+  DAY = { n: P.day, def, cal: def.cal, season: def.cal.season, blend: seasonBlend(P.day), tempF: tempFor(def.weather, def.cal.season), event: def.event || null, weather: def.weather, menu, bins: binsFor(menu), drinksOn: P.day >= 3, cutOn: P.day >= 4 || (P.grade !== 2 && P.day >= 2),
     total: def.customers, queue: [], idx: 0, served: 0, left: 0, revenue: 0, tips: 0, spent: 0, hearts: 0, maxHearts: 0,
     solved: {}, tried: {}, starsStart: P.stars, cashStart: P.cash, log: [], deliveryDone: false, bigDone: false,
     fameStart: P.fame, stories: [], goals: [] };
@@ -3558,7 +3602,8 @@ function updateBig(dt){
 async function startDay(){
   setupDay(); resetKitchen(); updateHUD();
   SCENE = 'intro'; show('hud', true); show('title', false);
-  AudioSys.play('morning'); HanaMusic.setSeason(DAY.season);
+  AudioSys.play('morning'); HanaMusic.setSeason(DAY.season, DAY.blend.b, DAY.blend.k);
+  if (DAY.cal.wd === 0 && DAY.n > 1 && P.seasonCard !== DAY.cal.week){ P.seasonCard = DAY.cal.week; saveGame(); await showSeasonCard(DAY.season); }
   const w = WEATHER[DAY.weather], wd = WEEKDAYS[DAY.cal.wd], se = SEASONS[DAY.season];
   $('dayCardD').textContent = LL(`Day ${DAY.n} · ${wd[1]}`, `${DAY.n}일째 · ${wd[0]}`);
   $('dayCardW').innerHTML = `${tr('town')} · ${nm(se)} · ${LL(cap(w.en), w.ko)} ${DAY.tempF}°F`
@@ -3599,6 +3644,85 @@ function goTitle(){
   $('tSave').textContent = sv ? LL(`Day ${sv.day} · ${fmt$(sv.cash)} · ★ ${sv.stars}`, `${sv.day}일째 · 가진 돈 ${fmt$(sv.cash)} · 별 ${sv.stars}개`) : '';
   AudioSys.play('title');
 }
+/* ---------- game intro (first run, and from the title screen) ---------- */
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const INTRO = { on: false, i: 0, u: 0 }, INTRO_DUR = 5.5, INTRO_KEY = 'hana-intro-seen';
+const INTRO_TXT = [
+  B('Made for Hajun and Hana — and for every kid who loves to play and learn.', '하준이와 하나를 위해, 그리고 놀며 배우는 모든 아이들을 위해 만들었어요.'),
+  B('This is Hana. She runs a little sandwich truck in Maple Town.', '이 친구는 하나예요. 메이플 타운에서 작은 샌드위치 트럭을 해요.'),
+  B('Her cat Mocha helps too! Every day, neighbors stop by — and each one has a story.', '고양이 모카도 함께 도와요! 날마다 이웃들이 찾아오는데, 저마다 이야기가 있어요.'),
+  B('Read each order in English, stack the sandwich, and count the change. Fun puzzles pop up too!', '영어 주문을 읽고, 샌드위치를 쌓고, 거스름돈을 세어요. 재미있는 문제도 나와요!'),
+  B('Make your customers smile, and your little truck will become the star of the town!', '손님들을 웃게 하면, 작은 트럭이 동네의 명물이 될 거예요!'),
+];
+function introSeen(){ try { return !!localStorage.getItem(INTRO_KEY); } catch (e){ return true; } }
+function openIntro(){
+  INTRO.on = true; SCENE = 'introfilm'; show('title', false); show('intro', true); AudioSys.play('story'); introGo(0);
+}
+function introGo(i){
+  if (i >= INTRO_TXT.length){ closeIntro(); return; }
+  INTRO.i = i; INTRO.u = 0;
+  const el = $('introTxt'); el.textContent = tx(INTRO_TXT[i]); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  $('introDots').innerHTML = INTRO_TXT.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+}
+function closeIntro(){
+  if (!INTRO.on) return; INTRO.on = false;
+  try { localStorage.setItem(INTRO_KEY, '1'); } catch (e){}
+  show('intro', false); goTitle();
+}
+function heart(g, x, y, r, col){
+  g.beginPath(); g.moveTo(x, y + r * .9); g.bezierCurveTo(x - r * 1.6, y - r * .2, x - r * .7, y - r * 1.3, x, y - r * .45); g.bezierCurveTo(x + r * .7, y - r * 1.3, x + r * 1.6, y - r * .2, x, y + r * .9);
+  g.fillStyle = col; g.fill(); outline(g, 2);
+}
+function drawIntro(i, u, t){
+  const ease = k => 1 - Math.pow(1 - Math.max(0, Math.min(1, k)), 3);
+  drawStreet(g, W, 0, 600, 660, { sky: 'sunny', t, scroll: i === 1 ? (1 - ease(u / 2.6)) * 300 : 0 });
+  g.fillStyle = '#7FB86A'; g.fillRect(0, 660, W, 300);
+  g.fillStyle = 'rgba(255,255,255,.18)'; for (let k = 0; k < 40; k++){ ell(g, hash2(k, 1) * W, 680 + hash2(k, 2) * 270, 6, 2); g.fill(); }
+  if (i === 0){ // Hana and Mocha, hearts floating up
+    for (let k = 0; k < 6; k++){ const y = 560 - ((u * 40 + k * 90) % 420), x = 120 + k * 60 + Math.sin(t + k) * 10; g.globalAlpha = Math.max(0, Math.min(1, (y - 140) / 120)); heart(g, x, y, 12 + (k % 3) * 4, ['#FF7A8A', '#FFC23D', '#FF9FC0'][k % 3]); }
+    g.globalAlpha = 1;
+    drawHanaFull(g, 220, 790, 210, 'happy', t, 'wave'); drawCat(g, 350, 790, 46, t, false);
+  } else if (i === 1){ // the truck drives in and Hana waves
+    drawTruck(g, -420 + ease(u / 2.6) * 570, 600, 380, { t, hanaMood: 'happy', hanaAction: u > 2.8 ? 'wave' : null, steam: u > 2.6, lights: true, cat: true });
+  } else if (i === 2){ // neighbors arrive
+    drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: 'wave', steam: true, lights: true, cat: true });
+    for (let k = 0; k < 3; k++){ const C = CUSTOMERS[[0, 3, 8][k] % CUSTOMERS.length], tx0 = 90 + k * 140, x = W + 80 + k * 120 - ease((u - k * .5) / 2.4) * (W + 80 + k * 120 - tx0);
+      drawCustomer(g, C, x, 790, C.adult ? 150 : 115, 'happy', t, k); }
+    drawCat(g, 470, 800, 40, t, false);
+  } else if (i === 3){ // stack a sandwich and count coins
+    drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: null, steam: true, lights: true, cat: true });
+    g.fillStyle = '#E8B878'; g.fillRect(0, 700, W, 260); g.fillStyle = '#C9965A'; g.fillRect(0, 700, W, 10);
+    const L = MENU.cheeseburger.base, n = Math.min(L.length, Math.floor(u / .55));
+    drawPlate(g, 170, 860, 230); drawStack(g, { layers: L.slice(0, n).map(id => ({ id, cook: 1 })) }, 170, 850, 190, t);
+    rr(g, 40, 120, 300, 92, 20); g.fillStyle = '#FFFDF6'; g.fill(); outline(g, 3);
+    g.fillStyle = '#3A2A24'; g.font = "24px 'Andika', 'Jua', sans-serif"; g.textAlign = 'left'; g.fillText('Hi, Hana! Can I have a', 60, 158); g.fillText('cheeseburger, please?', 60, 190);
+    [100, 100, 100, 100, 100, 25, 25].forEach((c, k) => { const d = Math.max(0, Math.min(1, (u - 2.4 - k * .3) / .5)); if (d > 0) drawMoney(g, c, 380 + (k % 3) * 52, 760 + Math.floor(k / 3) * 70 - (1 - ease(d)) * 60, 22); });
+  } else { // the truck has grown famous
+    drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: 'wave', steam: true, lights: true, cat: true, neon: true, fame: 4 });
+    drawHanaFull(g, 90, 790, 170, 'happy', t, 'wave');
+    for (let k = 0; k < 3; k++){ const C = CUSTOMERS[(k * 4 + 1) % CUSTOMERS.length]; drawCustomer(g, C, 260 + k * 100, 800, C.adult ? 140 : 110, 'happy', t, k); }
+  }
+}
+$('introSkip').onclick = e => { e.stopPropagation(); AudioSys.sfx('tap'); closeIntro(); };
+$('intro').onclick = () => { AudioSys.sfx('tap'); introGo(INTRO.i + 1); };
+$('tIntro').onclick = () => { AudioSys.init(); openIntro(); };
+
+/* ---------- season change card ---------- */
+function showSeasonCard(sea){
+  return new Promise(res => {
+    const cv = $('seasonCv'), x = cv.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 96, 96); x.save(); x.translate(48, 48);
+    if (sea === 'winter'){ x.strokeStyle = '#4AA8F0'; x.lineWidth = 5; x.lineCap = 'round'; for (let k = 0; k < 6; k++){ x.save(); x.rotate(k * Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -36); x.moveTo(0, -22); x.lineTo(-9, -31); x.moveTo(0, -22); x.lineTo(9, -31); x.stroke(); x.restore(); } }
+    else if (sea === 'spring'){ for (let k = 0; k < 5; k++){ x.save(); x.rotate(k * Math.PI * 2 / 5); ell(x, 0, -20, 13, 19); x.fillStyle = '#FFB0C8'; x.fill(); outline(x, 2.5); x.restore(); } ell(x, 0, 0, 10, 10); x.fillStyle = '#FFD23F'; x.fill(); outline(x, 2.5); }
+    else if (sea === 'summer'){ x.strokeStyle = '#F2A12E'; x.lineWidth = 5; x.lineCap = 'round'; for (let k = 0; k < 8; k++){ x.save(); x.rotate(k * Math.PI / 4); x.beginPath(); x.moveTo(0, -28); x.lineTo(0, -40); x.stroke(); x.restore(); } ell(x, 0, 0, 22, 22); x.fillStyle = '#FFD23F'; x.fill(); outline(x, 3); }
+    else { x.fillStyle = '#E8662E'; x.scale(5, 5); drawLeaf(x, 7); }
+    x.restore();
+    $('seasonName').textContent = nm(SEASONS[sea]); $('seasonLine').textContent = tx(SEASON_CARD[sea]);
+    const el = $('seasonCard'); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); el.hidden = false; AudioSys.sfx('bell');
+    let done = false; const fin = () => { if (done) return; done = true; el.hidden = true; el.onclick = null; res(); };
+    el.onclick = fin; setTimeout(fin, TIME.fast ? 10 : 3000);
+  });
+}
+
 function drawTitle(){
   drawStreet(g, W, 0, 600, 660, { sky: 'sunny', t: TT, scroll: TT * 4 });
   drawTruck(g, 150, 600, 380, truckOpts({ hanaMood: 'happy', hanaAction: Math.sin(TT * .7) > .6 ? 'wave' : null, steam: true, lights: true, neon: P ? owns('neon') : true }));
@@ -3625,9 +3749,10 @@ function tick(dt){
   musicIntensity();
   if (!MODAL) AMB.t += dt;
   if ((TT * 4 | 0) !== LBOX.k){ LBOX.k = TT * 4 | 0; const sk = SKY[SCENE === 'title' || SCENE === 'market' ? 'sunny' : SCENE === 'closing' ? 'dusk' : skyKind()] || SKY.sunny;
-    const bot = SCENE === 'title' ? '#7FB86A' : SCENE === 'market' ? '#E8DCC0' : SCENE === 'map' ? '#C98A4A' : SCENE === 'arrive' ? '#7FB86A' : '#6A6E78';
+    const bot = SCENE === 'title' || SCENE === 'introfilm' ? '#7FB86A' : SCENE === 'market' ? '#E8DCC0' : SCENE === 'map' ? '#C98A4A' : SCENE === 'arrive' ? '#7FB86A' : '#6A6E78';
     const top = SCENE === 'map' ? '#C98A4A' : sk[0], v = top + '|' + bot;
     if (v !== LBOX.v){ LBOX.v = v; $('wrap').style.background = `linear-gradient(${top} 0 50%, ${bot} 50% 100%)`; } }
+  if (SCENE === 'introfilm'){ INTRO.u += dt; if (INTRO.u > INTRO_DUR){ introGo(INTRO.i + 1); if (!INTRO.on) return; } drawIntro(INTRO.i, RM ? INTRO_DUR : INTRO.u, RM ? 0 : TT); return; }
   if (SCENE === 'title' || SCENE === 'boot'){ drawTitle(); return; }
   if (SCENE === 'market'){ drawMarket(g, W, 0, H - 120, TT); g.fillStyle = '#E8DCC0'; g.fillRect(0, H - 120, W, 120); drawHanaFull(g, 90, H - 40, 170, 'happy', TT, 'basket'); return; }
   if (SCENE === 'map'){ drawMapScene(dt); drawFX(dt); return; }
@@ -3705,6 +3830,7 @@ function musicIntensity(){
    Back → pause menu (settings). Back again while the menu is open → close the app (title: exit).
    Uses @capacitor/app when running as an app; browsers use history/popstate. */
 function closeTopOverlay(){
+  if (INTRO.on){ closeIntro(); return true; }
   if (!$('book').hidden){ closeBook(); return true; }
   if (!$('report').hidden){ $('repClose').click(); return true; }
   if (!$('album').hidden){ $('albClose').click(); return true; }
@@ -3802,6 +3928,7 @@ fit();
 buildMoneyImages();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => buildMoneyImages());
 goTitle();
+if (!introSeen()) openIntro();
 requestAnimationFrame(frame);
 
 })();
