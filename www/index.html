@@ -1737,7 +1737,7 @@ function drawTruck(g, x, gy, w, o = {}){
     g.strokeStyle = '#3A3E46'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(130, -168);
     for (let i = 0; i <= 10; i++){ const lx = 130 + i * 21; g.quadraticCurveTo(lx - 10, -160, lx, -168); }
     g.stroke();
-    for (let i = 0; i < 11; i++){ const lx = 130 + i * 21, on = (Math.floor(t * 3) + i) % 3 !== 0;
+    for (let i = 0; i < 11; i++){ const lx = 130 + i * 21, on = Math.sin(t * 1.6 + i * 1.3) > -.6;
       const col = RAINBOW[i % RAINBOW.length]; if (on){ g.fillStyle = col + '55'; ell(g, lx, -163, 7, 7); g.fill(); }
       ell(g, lx, -164, 3, 4); g.fillStyle = on ? col : shade(col, -.4); g.fill(); }
   }
@@ -1756,6 +1756,26 @@ function drawTruck(g, x, gy, w, o = {}){
   g.fillStyle = '#FFC23D'; star(g, 320, -238, 5, 5);
   if (o.neon){ // OPEN sign in window corner
     rr(g, 112, -196, 30, 14, 4); g.fillStyle = `rgba(40,20,40,.9)`; g.fill(); g.fillStyle = `rgba(255,${90 + glow * 120},140,1)`; g.font = '9px "Lilita One", sans-serif'; g.textAlign = 'center'; g.fillText('OPEN', 127, -188);
+  }
+  // ---- truck growth decorations (fame level) ----
+  const lv = o.fame || 0;
+  if (lv >= 1){ // pennant flags from the cab to the sign
+    g.strokeStyle = '#6A4E3A'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(58, -152); g.quadraticCurveTo(100, -210, 150, -246); g.stroke();
+    for (let i = 1; i < 7; i++){ const k = i / 7, px = (1 - k) * (1 - k) * 58 + 2 * (1 - k) * k * 100 + k * k * 150, py = (1 - k) * (1 - k) * -152 + 2 * (1 - k) * k * -210 + k * k * -246;
+      g.fillStyle = RAINBOW[i % RAINBOW.length]; g.beginPath(); g.moveTo(px - 5, py); g.lineTo(px + 5, py); g.lineTo(px + Math.sin(t * 3 + i) * 1.5, py + 12); g.closePath(); g.fill(); }
+  }
+  if (lv >= 2){ g.save(); g.translate(241, -266 + Math.sin(t * 2) * 1.5); drawIcon(g, 'hamburger', 0, 0, 40, t); g.restore(); }
+  if (lv >= 3){ // gold medal + balloons
+    g.strokeStyle = '#3D7FE0'; g.lineWidth = 4; g.beginPath(); g.moveTo(117, -148); g.lineTo(123, -132); g.moveTo(129, -148); g.lineTo(123, -132); g.stroke();
+    ell(g, 123, -124, 12, 12); g.fillStyle = '#FFC23D'; g.fill(); outline(g, 2); g.fillStyle = '#E6A100'; star(g, 123, -124, 6, 5);
+    for (let i = 0; i < 3; i++){ const bx = 356 + i * 9, by = -250 - i * 14 + Math.sin(t * 1.4 + i) * 4;
+      g.strokeStyle = 'rgba(58,42,36,.6)'; g.lineWidth = 1; g.beginPath(); g.moveTo(350, -130); g.lineTo(bx, by + 14); g.stroke();
+      ell(g, bx, by, 10, 13); g.fillStyle = ['#FF7A6A', '#FFC23D', '#4AA8F0'][i]; g.fill(); outline(g, 1.5); ell(g, bx - 3, by - 4, 2.5, 4); g.fillStyle = 'rgba(255,255,255,.7)'; g.fill(); }
+  }
+  if (lv >= 4){ // crown on the giant burger
+    g.save(); g.translate(241, -292 + Math.sin(t * 2) * 1.5); g.beginPath(); g.moveTo(-14, 6); g.lineTo(-14, -6); g.lineTo(-7, 0); g.lineTo(0, -10); g.lineTo(7, 0); g.lineTo(14, -6); g.lineTo(14, 6); g.closePath();
+    g.fillStyle = '#FFD23F'; g.fill(); outline(g, 1.8); g.restore();
+    for (let i = 0; i < 4; i++){ const a = t * .8 + i * 1.57; g.fillStyle = `rgba(255,240,150,${.5 + .4 * Math.sin(t * 2 + i)})`; star(g, 241 + Math.cos(a) * 40, -272 + Math.sin(a) * 18, 3.5, 4); }
   }
   g.restore(); // bounce
   g.restore();
@@ -1872,7 +1892,8 @@ function drawStreet(g, W, top, ground, near, o){
   g.fillStyle = '#D6D2CA'; g.fillRect(0, ground - 46, W, 16);
   g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1; for (let x = -(sc % 30); x < W; x += 30){ g.beginPath(); g.moveTo(x, ground - 46); g.lineTo(x, ground - 30); g.stroke(); }
   // trees
-  const tc = o.sky === 'snowy' ? ['#E8EEF6', '#DDE6F0'] : ['#E8662E', '#F2A12E', '#D8402E', '#F2C23A', '#6CB84A'];
+  const SEA = DAY ? DAY.season : 'fall';
+  const tc = o.sky === 'snowy' || SEA === 'winter' ? ['#E8EEF6', '#DDE6F0'] : SEA === 'spring' ? ['#FFC1D6', '#FFB0C8', '#F7D2E0', '#8FD06A'] : SEA === 'summer' ? ['#5DB840', '#4CA838', '#6CC84A', '#3D9A34'] : ['#E8662E', '#F2A12E', '#D8402E', '#F2C23A', '#6CB84A'];
   for (let i = 0; i < 7; i++){ const tx = ((i * 170 + 60 - sc * .8) % 1190 + 1190) % 1190 - 60; if (tx < W + 60) drawTree(g, tx, ground - 36, 70 + (i % 3) * 8, tc[i % tc.length], t, i); }
   // lamp post + hydrant
   const lx = ((380 - sc) % 700 + 700) % 700 - 20;
@@ -1900,6 +1921,12 @@ function drawWeatherFx(g, W, top, bottom, kind, t){
   } else if (kind === 'hot'){
     g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2;
     for (let i = 0; i < 6; i++){ const y = bottom - 60 - i * 6; g.beginPath(); for (let x = 0; x <= W; x += 12) g.lineTo(x, y + Math.sin(x / 20 + t * 4 + i) * 2); g.stroke(); }
+  } else if (DAY && DAY.season === 'spring'){ // drifting blossom petals
+    for (let i = 0; i < 10; i++){ const x = (hash2(i, 5) * W + t * 22 + Math.sin(t * 1.3 + i) * 24) % W, y = top + ((hash2(i, 6) * (bottom - top) + t * 22) % (bottom - top));
+      g.save(); g.translate(x, y); g.rotate(t * 1.5 + i); ell(g, 0, 0, 4, 2.5); g.fillStyle = '#FFC1D6'; g.fill(); g.restore(); }
+  } else if (DAY && (DAY.season === 'summer' || DAY.season === 'winter')){ // a couple of butterflies / nothing in winter sun
+    if (DAY.season === 'summer') for (let i = 0; i < 3; i++){ const x = (hash2(i, 8) * W + t * 30) % W, y = top + 120 + Math.sin(t * 1.7 + i * 2) * 40 + i * 50, f = Math.abs(Math.sin(t * 12 + i));
+      g.fillStyle = ['#FFD23F', '#FF9FC0', '#9AD0FF'][i]; ell(g, x - 4 * f, y, 4 * f + 1, 5); g.fill(); ell(g, x + 4 * f, y, 4 * f + 1, 5); g.fill(); }
   } else {
     // falling maple leaves
     for (let i = 0; i < 9; i++){
@@ -3035,6 +3062,7 @@ function drawTopScene(o = {}){
   drawStreet(g, W, 0, TRUCK.gy, 432, { sky, t: TT, scroll: o.scroll || 0 });
   // menu board
   if (DAY && !o.noBoard) drawMenuBoard(g, 14, TRUCK.gy - 6, 104, DAY.menu.slice(0, 6).map(k => [MENU[k].en.replace(' sandwich', '').replace('ham and cheese', 'ham & cheese'), '$' + MENU[k].price]).concat(DAY.drinksOn ? [['drinks', '75¢+']] : []));
+  drawStreetLife(g, TRUCK.gy, AMB.t);
   if (BIG && BIG.busX > -400) drawBus(g, BIG.busX, TRUCK.gy + 4, 250, TT);
   const steam = KIT.grill.some(s => s);
   const hm = TT < HANAST.until ? HANAST : { mood: cur && cur.state === 'wait' ? (cur.pat / cur.maxPat < .3 ? 'oops' : 'idle') : 'happy', action: steam ? 'cook' : null };
@@ -3553,7 +3581,7 @@ function startService(){
   } else spawnNext();
 }
 async function endService(){
-  show('actions', false); show('bubble', false); show('goals', false); Loops.stopAll();
+  show('actions', false); show('bubble', false); show('goals', false); show('mapQ', false); show('dayCard', false); Loops.stopAll();
   SCENE = 'closing'; AudioSys.play('dayend');
   await say([['hana', pick(LL(['Closing time! Down goes the shutter.', 'Phew, we worked hard today!', 'Mocha, how was today?'], ['오늘 영업 끝! 셔터를 내리자.', '휴, 오늘도 열심히 일했다!', '모카야, 오늘 장사 어땠어?']))], ['mocha', '야옹~']]);
   await openDayEnd();
@@ -3595,6 +3623,7 @@ function tick(dt){
   if (SHOP_OPEN) drawShopPreview();
   if (NEWS) drawNewsCanvas();
   musicIntensity();
+  if (!MODAL) AMB.t += dt;
   if ((TT * 4 | 0) !== LBOX.k){ LBOX.k = TT * 4 | 0; const sk = SKY[SCENE === 'title' || SCENE === 'market' ? 'sunny' : SCENE === 'closing' ? 'dusk' : skyKind()] || SKY.sunny;
     const bot = SCENE === 'title' ? '#7FB86A' : SCENE === 'market' ? '#E8DCC0' : SCENE === 'map' ? '#C98A4A' : SCENE === 'arrive' ? '#7FB86A' : '#6A6E78';
     const top = SCENE === 'map' ? '#C98A4A' : sk[0], v = top + '|' + bot;
@@ -3627,6 +3656,40 @@ function drawShopPreview(){
 }
 
 const LBOX = { k: -1, v: '' };
+// ambient clock: stops while a quiz or menu is open so the street is calm during thinking
+const AMB = { t: 0 };
+const CAR_COLS = ['#F0605A', '#4AA8F0', '#FFC23D', '#9A7AE8', '#5DCB6A', '#FF9F43'];
+function drawCar(g, x, gy, s, col, dir, t){
+  g.save(); g.translate(x, gy); g.scale(dir * s, s);
+  ell(g, 0, 0, 34, 4); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill();
+  rr(g, -32, -24, 64, 16, 6); g.fillStyle = col; g.fill(); outline(g, 1.6);
+  g.beginPath(); g.moveTo(-18, -24); g.lineTo(-10, -36); g.lineTo(12, -36); g.lineTo(20, -24); g.closePath(); g.fillStyle = shade(col, .15); g.fill(); outline(g, 1.6);
+  g.fillStyle = '#CFEAF8'; g.fillRect(-8, -33, 8, 8); g.fillRect(3, -33, 8, 8);
+  ell(g, 30, -17, 3, 3); g.fillStyle = '#FFF4B0'; g.fill();
+  drawWheel(g, -18, -7, 7, -t * 8); drawWheel(g, 18, -7, 7, -t * 8);
+  g.restore();
+}
+function drawWalker(g, x, gy, s, i, t, wet){
+  const C = CUSTOMERS[i % CUSTOMERS.length], step = Math.sin(t * 7 + i) * 3;
+  g.save(); g.translate(x, gy); g.scale(s, s);
+  g.strokeStyle = '#3A3E46'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(-2, -12); g.lineTo(-2 + step, 0); g.moveTo(2, -12); g.lineTo(2 - step, 0); g.stroke();
+  rr(g, -6, -28, 12, 17, 4); g.fillStyle = C.top; g.fill();
+  ell(g, 0, -34, 6, 6); g.fillStyle = C.skin; g.fill(); g.fillStyle = C.hair; g.beginPath(); g.arc(0, -35, 6, Math.PI, 0); g.fill();
+  if (wet){ g.fillStyle = ['#F0605A', '#FFC23D', '#4AA8F0'][i % 3]; g.beginPath(); g.arc(0, -42, 13, Math.PI, 0); g.fill(); g.fillStyle = '#3A3E46'; g.fillRect(-.6, -42, 1.2, 14); }
+  g.restore();
+}
+function drawStreetLife(g, gy, t){
+  // cars in the far lane pass behind the parked truck
+  for (let i = 0; i < 2; i++){ const sp = 70 + i * 25, span = W + 300, x = ((t * sp + i * 420) % span) - 150, dir = i ? -1 : 1;
+    drawCar(g, dir > 0 ? x : W - x, gy - 18, .62, CAR_COLS[(Math.floor((t * sp + i * 420) / span) + i * 3) % CAR_COLS.length], dir, t); }
+  // walkers on the far sidewalk — more people as the truck gets famous
+  const n = 2 + (P ? fameLv() : 0), wet = DAY && (DAY.weather === 'rainy' || DAY.weather === 'snowy');
+  for (let i = 0; i < n; i++){ const sp = 16 + (i % 3) * 6, span = W + 80, x = ((t * sp + i * 173) % span) - 40, dir = i % 2 ? -1 : 1;
+    drawWalker(g, dir > 0 ? x : W - x, gy - 33, .55, i + 3, t, wet); }
+  // a few birds
+  for (let i = 0; i < 3; i++){ const x = ((t * 26 + i * 190) % (W + 100)) - 50, y = 70 + i * 22 + Math.sin(t * 2 + i) * 6, f = Math.sin(t * 9 + i) * 4;
+    g.strokeStyle = 'rgba(58,42,36,.55)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - 7, y - f); g.quadraticCurveTo(x - 3, y - 2, x, y); g.quadraticCurveTo(x + 3, y - 2, x + 7, y - f); g.stroke(); }
+}
 // busy lunch rush → more layers + slightly faster; calm otherwise
 function musicIntensity(){
   let x = .5;
