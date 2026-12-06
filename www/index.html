@@ -368,6 +368,47 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
    Hana's Sandwich Truck — util + audio (music sequencer & SFX)
    ========================================================= */
 const $ = id => document.getElementById(id);
+/* ---------- painted art (SpriteCook). Every draw falls back to the vector drawing until its image has loaded. ---------- */
+const ART = {};
+let TREE_ART = 'fall';
+function art(k){
+  let im = ART[k];
+  if (!im){ im = ART[k] = new Image(); im.decoding = 'async'; im.src = 'art/' + k + '.webp'; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+// draw image k with its bottom-centre at (cx, by), height h (width from its aspect, times sx); returns false if not loaded
+function artAt(g, k, cx, by, h, flip, sx = 1){
+  const im = art(k); if (!im) return false;
+  const w = h * im.naturalWidth / im.naturalHeight * sx;
+  if (flip){ g.save(); g.translate(cx, 0); g.scale(-1, 1); g.drawImage(im, -w / 2, by - h, w, h); g.restore(); }
+  else g.drawImage(im, cx - w / 2, by - h, w, h);
+  return true;
+}
+// draw image k fitted inside box (x, y, w, h), bottom-centred
+function artFit(g, k, x, y, w, h){
+  const im = art(k); if (!im) return false;
+  const a = im.naturalWidth / im.naturalHeight, ww = Math.min(w, h * a), hh = ww / a;
+  g.drawImage(im, x + (w - ww) / 2, y + h - hh, ww, hh);
+  return true;
+}
+const TRUCK_ART = { '#5FD3B5': 'mint', '#FFC94A': 'sun', '#F0605A': 'red', '#5CB8F0': 'sky', '#B49AF0': 'grape' };
+const CUST_ART = { 'Ms. Lopez': 0, 'Mr. Kim': 1, 'Officer Brown': 2, 'Grandma Rose': 3, 'Coach Mike': 4, 'Lily': 5, 'Leo': 6, 'Dr. Patel': 7, 'Sam': 8, 'Mia': 9, 'Jamal': 10, 'Mrs. Chen': 11 };
+const FOOD_ICON = { egg: 'i_egg', cheese: 'i_cheese', lettuce: 'i_lettuce', tomato: 'i_tomato', pickle: 'i_pickle', pickles: 'i_pickle', ketchup: 'i_ketchup', mustard: 'i_mustard' };
+// painted layer heights (fraction of width) — slightly taller than the vector ones
+const ART_LH = { bun_bottom: .3, bun_top: .5, bread: .24, toast: .24, patty: .3, chicken: .3, egg: .2, ham: .2, bacon: .2, cheese: .14, lettuce: .18, tomato: .15, onion: .14, pickle: .12 };
+(function preload(){
+  const L = ['hana/w_idle', 'hana/w_cook', 'hana/w_wave', 'hana/w_serve', 'hana/wave', 'hana/basket', 'hana/walk', 'hana/cat_sit', 'hana/cat_sleep',
+    'kit/grill', 'kit/toaster', 'kit/cooler', 'kit/plate', 'kit/board'];
+  for (const k of Object.values(TRUCK_ART)) L.push('truck/' + k);
+  for (let i = 0; i < 12; i++) L.push('cust/c' + i);
+  for (const k of Object.keys(ART_LH)) L.push('food/' + k);
+  L.push('food/patty_raw', 'food/chicken_raw');
+  for (const k of ['red', 'blue', 'yellow', 'green', 'purple', 'orange', 'pink']) L.push('town/house_' + k);
+  for (const k of ['police', 'school', 'library', 'fire', 'bakery', 'post', 'flower', 'pet', 'park', 'tree_spring', 'tree_summer', 'tree_fall', 'tree_winter', 'lamp', 'hydrant', 'stall', 'farmer']) L.push('town/' + k);
+  for (const k of new Set(Object.values(FOOD_ICON))) L.push('food/' + k);
+  for (const k of ['lemonade', 'milk', 'juice', 'cocoa']) L.push('food/d_' + k);
+  L.forEach(art);
+})();
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -1188,6 +1229,7 @@ function outline(g, w = 2){ g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = '
 /* ---------- stack layers (side view). (cx, y) = bottom-centre of the layer; returns layer height ---------- */
 const LAYER_H = { bun_bottom: .26, bun_top: .5, bread: .2, toast: .2, patty: .2, chicken: .22, egg: .14, ham: .12, bacon: .1, cheese: .07, lettuce: .12, tomato: .1, onion: .07, pickle: .07, ketchup: .05, mustard: .05 };
 function drawLayer(g, id, cx, y, w, st = {}, t = 0){
+  if (ART_LH[id]){ const r = drawLayerArt(g, id, cx, y, w, st); if (r) return r; }
   const h = (LAYER_H[id] || .1) * w, x = cx - w / 2;
   g.save();
   switch (id){
@@ -1273,6 +1315,21 @@ function drawLayer(g, id, cx, y, w, st = {}, t = 0){
   g.restore();
   return h;
 }
+function drawLayerArt(g, id, cx, y, w, st){
+  const im = art('food/' + id); if (!im) return 0;
+  const h = ART_LH[id] * w, k = st.cook ?? 1;
+  const dh = Math.min(h * 1.9, w * im.naturalHeight / im.naturalWidth) * 1.02, dw = w * 1.06;
+  const draw = (img, a) => { g.globalAlpha = a; g.drawImage(img, cx - dw / 2, y - dh + h * .18, dw, dh); };
+  g.save();
+  const burnt = st.burnt || k >= 1.6;
+  if (burnt) g.filter = 'brightness(.42) saturate(.6)';
+  const raw = (id === 'patty' || id === 'chicken') ? art('food/' + id + '_raw') : null;
+  if (k < .99 && raw){ draw(raw, 1); if (k > .05) draw(im, Math.min(1, k)); }
+  else if (k < .99 && id === 'egg'){ g.filter = 'saturate(.55) brightness(1.08)'; draw(im, .55 + k * .45); }
+  else draw(im, 1);
+  g.restore();
+  return h;
+}
 function layerId(L, i, n){
   if (L.id === 'bun') return i === 0 ? 'bun_bottom' : 'bun_top';
   return L.id;
@@ -1301,6 +1358,8 @@ function drawStack(g, plate, cx, y, w, t, opts = {}){
 
 /* ---------- ingredient icons for bins and pictures ---------- */
 function drawIcon(g, id, cx, cy, s, t = 0){
+  if (FOOD_ICON[id] && artAt(g, 'food/' + FOOD_ICON[id], cx, cy + s * .4, s * .8)) return;
+  if (id === 'onion' && artAt(g, 'food/onion', cx, cy + s * .25, s * .45)) return;
   g.save(); g.translate(cx, cy);
   const w = s;
   switch (id){
@@ -1372,6 +1431,7 @@ function drawExtra(g, id, s, t){
 }
 function drawDrink(g, id, cx, by, h){
   // by = bottom; h = height
+  if (artFit(g, 'food/d_' + id, cx - h * .45, by - h, h * .9, h)) return;
   const w = h * .5, x = cx - w / 2, y = by - h;
   g.save();
   if (id === 'milk'){
@@ -1397,18 +1457,24 @@ function drawDrink(g, id, cx, by, h){
 
 /* ---------- kitchen equipment ---------- */
 function drawPlate(g, cx, cy, w){
+  const pim = art('kit/plate');
+  if (pim){ const pw = w * 1.12, ph = pw * pim.naturalHeight / pim.naturalWidth; g.drawImage(pim, cx - pw / 2, cy - ph * .5, pw, ph); return; }
   ell(g, cx, cy + w * .04, w * .52, w * .1); g.fillStyle = 'rgba(0,0,0,.15)'; g.fill();
   ell(g, cx, cy, w * .52, w * .12); g.fillStyle = '#FFFFFF'; g.fill(); outline(g, w * .012);
   ell(g, cx, cy - w * .01, w * .38, w * .075); g.strokeStyle = '#D6E4F0'; g.lineWidth = w * .012; g.stroke();
 }
 function drawGrill(g, x, y, w, h, slots, t){
   // body
+  const gim = art('kit/grill');
+  if (gim) g.drawImage(gim, x - w * .02, y - h * .02, w * 1.04, h * 1.04);
+  else {
   rr(g, x, y, w, h, h * .1); g.fillStyle = '#4A4E58'; g.fill(); outline(g, 2);
   rr(g, x + w * .04, y + h * .1, w * .92, h * .62, h * .06); g.fillStyle = '#23252B'; g.fill();
   g.strokeStyle = '#5A5E6A'; g.lineWidth = Math.max(1.5, h * .025);
   for (let i = 1; i < 9; i++){ const xx = x + w * .04 + w * .92 * i / 9; g.beginPath(); g.moveTo(xx, y + h * .12); g.lineTo(xx, y + h * .7); g.stroke(); }
   // knobs + label
   for (let i = 0; i < 3; i++){ ell(g, x + w * (.25 + i * .25), y + h * .86, h * .07, h * .07); g.fillStyle = '#C9CDD6'; g.fill(); outline(g, 1.5); }
+  }
   // heat glow
   const glow = .35 + .15 * Math.sin(t * 3);
   g.fillStyle = `rgba(255,110,40,${glow * .35})`; rr(g, x + w * .06, y + h * .55, w * .88, h * .15, h * .05); g.fill();
@@ -1439,6 +1505,18 @@ function drawGrill(g, x, y, w, h, slots, t){
 function drawToaster(g, x, y, w, h, T, t){
   // T = { n slices, t, dur, done }
   const popped = T.done;
+  const tim = art('kit/toaster');
+  if (tim){
+    const th = w * tim.naturalHeight / tim.naturalWidth * .92, ty = y + h - th;
+    for (let i = 0; i < Math.min(2, T.n); i++){
+      const sx = x + w * (.2 + i * .32), up = popped ? th * .3 : th * .06;
+      rr(g, sx, ty + th * .14 - up, w * .26, th * .3, w * .04); g.fillStyle = popped ? '#C98A3A' : '#F2D8A8'; g.fill(); outline(g, 1.5);
+    }
+    g.drawImage(tim, x, ty, w, th);
+    ell(g, x + w * .14, y + h * .78, h * .05, h * .05); g.fillStyle = T.n && !popped ? (Math.sin(t * 10) > 0 ? '#FF6A3A' : '#AA3A2A') : popped ? '#5DD36A' : 'rgba(0,0,0,0)'; g.fill();
+    if (T.n && !popped){ const k = Math.min(1, T.t / T.dur); g.fillStyle = 'rgba(0,0,0,.25)'; rr(g, x + w * .1, y + h + 4, w * .8, 7, 3); g.fill(); g.fillStyle = '#FFB547'; rr(g, x + w * .1, y + h + 4, w * .8 * k, 7, 3); g.fill(); }
+    return;
+  }
   // bread slices sticking out
   for (let i = 0; i < Math.min(2, T.n); i++){
     const sx = x + w * (.24 + i * .3), up = popped ? h * .32 : h * .08;
@@ -1454,6 +1532,14 @@ function drawToaster(g, x, y, w, h, T, t){
   if (T.n && !popped){ const k = Math.min(1, T.t / T.dur); g.fillStyle = 'rgba(0,0,0,.15)'; rr(g, x + w * .1, y + h * .84, w * .8, h * .07, h * .03); g.fill(); g.fillStyle = '#FFB547'; rr(g, x + w * .1, y + h * .84, w * .8 * k, h * .07, h * .03); g.fill(); }
 }
 function drawCooler(g, x, y, w, h, drinks, t){
+  const cim = art('kit/cooler');
+  if (cim){
+    const cw = Math.min(w, h * 1.05 * cim.naturalWidth / cim.naturalHeight * 1.3), cx0 = x + (w - cw) / 2, ch = h * 1.05;
+    g.drawImage(cim, cx0, y + h - ch, cw, ch);
+    const n = drinks.length, iw = cw * .64 / n;
+    drinks.forEach((id, i) => drawDrink(g, id, cx0 + cw * .15 + iw * (i + .5), y + h * .8, Math.min(h * .5, iw * 1.6)));
+    return;
+  }
   rr(g, x, y, w, h, h * .08); g.fillStyle = '#9FD8F0'; g.fill(); outline(g, 2);
   rr(g, x + w * .05, y + h * .08, w * .9, h * .84, h * .05); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill();
   const n = drinks.length, cw = w * .9 / n;
@@ -1495,7 +1581,34 @@ function drawFace(g, cx, cy, r, mood, t, seed = 0){
 }
 
 /* Hana inside the serving window. (cx, by) = bottom centre of the window opening, s = window height */
+// little mood marks over painted characters: (cx, y) = top of the head, u = size
+function moodFx(g, cx, y, u, mood, t){
+  g.save();
+  if (mood === 'cheer' || mood === 'happy'){
+    if (mood === 'cheer' || Math.sin(t * 2.2) > .3){ g.fillStyle = '#FFD23F'; for (let i = 0; i < 3; i++){ const a = t * 2 + i * 2.1; star(g, cx + Math.cos(a) * u * .9, y - u * .1 + Math.sin(a) * u * .25, u * .14, 5); } }
+  } else if (mood === 'upset'){
+    g.strokeStyle = '#E8302A'; g.lineWidth = u * .09; g.lineCap = 'round'; const x0 = cx + u * .55, y0 = y + u * .15, k = u * (.2 + Math.abs(Math.sin(t * 6)) * .05);
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]){ g.beginPath(); g.moveTo(x0 + sx * k * .35, y0 + sy * k); g.quadraticCurveTo(x0 + sx * k * .35, y0 + sy * k * .35, x0 + sx * k, y0 + sy * k * .35); g.stroke(); }
+  } else if (mood === 'oops' || mood === 'wait'){
+    if (mood === 'oops' || Math.sin(t * 1.5) > .5){ const x0 = cx + u * .5, y0 = y + u * .3 + (t * 12 % 6); g.beginPath(); g.moveTo(x0, y0 - u * .2); g.quadraticCurveTo(x0 + u * .14, y0, x0, y0 + u * .06); g.quadraticCurveTo(x0 - u * .14, y0, x0, y0 - u * .2); g.fillStyle = '#7CC8F8'; g.fill(); g.strokeStyle = '#3A7FD8'; g.lineWidth = u * .03; g.stroke(); }
+  } else if (mood === 'think'){
+    g.fillStyle = '#3A7FD8'; g.font = `${Math.round(u * .5)}px "Lilita One", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', cx + u * .55, y - u * .05 + Math.sin(t * 3) * u * .05);
+  }
+  g.restore();
+}
 function drawHanaWindow(g, cx, by, s, mood, t, action){
+  const key = { cook: 'w_cook', wave: 'w_wave', serve: 'w_serve' }[action] || 'w_idle';
+  const him = art('hana/' + key);
+  if (him){
+    const hh = s * 1.12, ww = hh * him.naturalWidth / him.naturalHeight, bob = Math.sin(t * 2.4) * s * .012;
+    const top = by + s * .3 - hh + bob;
+    g.save();
+    if (action === 'cook'){ g.translate(cx, by); g.rotate(Math.sin(t * 9) * .025); g.translate(-cx, -by); }
+    g.drawImage(him, cx - ww / 2, top, ww, hh);
+    g.restore();
+    moodFx(g, cx, top + hh * .1, s * .4, action === 'think' ? 'think' : mood === 'idle' ? '' : mood, t);
+    return;
+  }
   const r = s * .2, headY = by - s * .62 + Math.sin(t * 2.4) * s * .01;
   g.save();
   // torso
@@ -1538,6 +1651,17 @@ function drawHanaWindow(g, cx, by, s, mood, t, action){
 
 /* Hana full body. (cx, by) = feet, s = height */
 function drawHanaFull(g, cx, by, s, mood, t, pose){
+  const fk = pose === 'walk' ? 'walk' : pose === 'basket' ? 'basket' : 'wave';
+  if (art('hana/' + fk)){
+    ell(g, cx, by, s * .2, s * .04); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill();
+    const hop = pose === 'walk' ? Math.abs(Math.sin(t * 10)) * s * .025 : Math.sin(t * 2.2) * s * .006;
+    g.save();
+    if (pose === 'wave'){ g.translate(cx, by); g.rotate(Math.sin(t * 3) * .02); g.translate(-cx, -by); }
+    artAt(g, 'hana/' + fk, cx, by - hop, s * 1.05);
+    g.restore();
+    if (mood && mood !== 'happy') moodFx(g, cx, by - s * 1.02, s * .3, mood, t);
+    return;
+  }
   const u = s / 100; g.save(); g.translate(cx, by); g.scale(u, u);
   ell(g, 0, 0, 20, 4); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill();
   const step = pose === 'walk' ? Math.sin(t * 10) * 4 : 0;
@@ -1557,6 +1681,11 @@ function drawHanaFull(g, cx, by, s, mood, t, pose){
   drawHanaHead(g, cx, by - s * .8, s * .17, mood, t);
 }
 function drawHanaHead(g, cx, cy, r, mood, t){
+  const him = art('hana/wave');
+  if (him){ // face of the painted full-body Hana: face centre at (120,115) of 256 x 440, face radius ~45
+    const k = r / 45; g.save(); g.beginPath(); g.arc(cx, cy, r * 1.75, 0, 7); g.clip();
+    g.drawImage(him, cx - 120 * k, cy - 115 * k, him.naturalWidth * k, him.naturalHeight * k); g.restore(); return;
+  }
   g.fillStyle = HANA.hair;
   for (const sd of [-1, 1]){ g.save(); g.translate(cx + sd * r * 1.05, cy + r * .2); g.rotate(sd * (.25 + Math.sin(t * 3 + sd) * .06)); ell(g, 0, r * .45, r * .32, r * .62); g.fill(); outline(g, r * .06); g.restore(); }
   ell(g, cx, cy, r, r * .98); g.fillStyle = HANA.skin; g.fill(); outline(g, r * .06);
@@ -1567,6 +1696,19 @@ function drawHanaHead(g, cx, cy, r, mood, t){
 
 /* customers: (cx, by) feet, s = adult height */
 function drawCustomer(g, C, cx, by, s, mood, t, seed = 0){
+  const ci = CUST_ART[C.name], cim = ci !== undefined && art('cust/c' + ci);
+  if (cim){
+    const h = (C.adult ? s : s * .78) * 1.12;
+    ell(g, cx, by, h * .2, h * .04); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill();
+    const hop = mood === 'happy' || mood === 'cheer' ? Math.abs(Math.sin(t * 6 + seed)) * h * .045 : 0;
+    const shake = mood === 'upset' ? Math.sin(t * 28) * h * .01 : 0, breathe = 1 + Math.sin(t * 2 + seed) * .008;
+    g.save(); g.translate(cx + shake, by - hop); g.scale(1, breathe);
+    if (mood === 'upset') g.filter = 'saturate(.75)';
+    const w = h * cim.naturalWidth / cim.naturalHeight; g.drawImage(cim, -w / 2, -h, w, h);
+    g.restore();
+    if (mood && mood !== 'idle') moodFx(g, cx, by - hop - h * .98, h * .3, mood, t);
+    return;
+  }
   const h = C.adult ? s : s * .78, u = h / 100;
   g.save(); g.translate(cx, by); g.scale(u, u);
   const bob = Math.sin(t * 2 + seed) * .8;
@@ -1631,6 +1773,11 @@ function drawCustomer(g, C, cx, by, s, mood, t, seed = 0){
 
 /* Mocha the cat: (cx, by) bottom, s = height */
 function drawCat(g, cx, by, s, t, sleeping){
+  if (sleeping ? art('hana/cat_sleep') : art('hana/cat_sit')){
+    if (sleeping){ artAt(g, 'hana/cat_sleep', cx, by, s * .62, false, 1 + Math.sin(t * 1.6) * .015); g.fillStyle = 'rgba(80,90,130,.8)'; g.font = `${Math.round(s * .22)}px Jua, sans-serif`; g.textAlign = 'left'; g.fillText('z', cx + s * .5 + Math.sin(t * 2) * 2, by - s * .55 - (t * 6 % 8)); }
+    else { g.save(); g.translate(cx, by); g.scale(1, 1 + Math.sin(t * 2.5) * .012); artAt(g, 'hana/cat_sit', 0, 0, s * 1.05); g.restore(); }
+    return;
+  }
   const u = s / 40; g.save(); g.translate(cx, by); g.scale(u, u);
   const fur = '#C88A4E', light = '#F4D8B0', stripe = '#8A5428';
   if (sleeping){
@@ -1677,6 +1824,8 @@ function drawTruck(g, x, gy, w, o = {}){
   // shadow
   ell(g, 185, 2, 185, 9); g.fillStyle = 'rgba(0,0,0,.2)'; g.fill();
   g.save(); g.translate(0, bounce);
+  const tim = art('truck/' + (TRUCK_ART[paint] || 'mint'));
+  if (tim){ drawTruckArt(g, tim, o, t, bounce); g.restore(); g.restore(); return; }
   // exhaust puffs
   if (o.driving){ for (let i = 0; i < 4; i++){ const p = (t * 1.6 + i / 4) % 1; g.fillStyle = `rgba(200,205,215,${(1 - p) * .6})`; ell(g, 362 + p * 50, -44 - p * 18, 6 + p * 12, 5 + p * 10); g.fill(); } }
   g.fillStyle = '#6A6E78'; rr(g, 346, -50, 18, 7, 3); g.fill();
@@ -1823,6 +1972,96 @@ function drawTruck(g, x, gy, w, o = {}){
   g.restore(); // bounce
   g.restore();
 }
+/* painted truck: the image spans x 0..362, y -231..0 in the 360-wide local frame (k = 362 / image width) */
+const TK = { k: 362 / 2276, win: [154, -156, 174, 70], sign: [146, -195, 188, 28], wheels: [[65.8, -24.2], [287.9, -24.2]], wr: 24.4, cab: [66, -150, 40, 49] };
+function drawTruckArt(g, im, o, t, bounce){
+  const shut = o.closed || o.driving, [wx, wy, ww, wh] = TK.win;
+  // exhaust
+  g.fillStyle = '#6A6E78'; rr(g, 346, -26, 16, 6, 3); g.fill();
+  if (o.driving){ for (let i = 0; i < 4; i++){ const p = (t * 1.6 + i / 4) % 1; g.fillStyle = `rgba(200,205,215,${(1 - p) * .6})`; ell(g, 366 + p * 50, -22 - p * 18, 6 + p * 12, 5 + p * 10); g.fill(); } }
+  const iw = 362, ih = iw * im.naturalHeight / im.naturalWidth;
+  g.drawImage(im, 0, -ih, iw, ih);
+  // turning wheels: re-draw each wheel disc from the image, rotated about its hub
+  if (o.wheelRot){ for (const [cx, cy] of TK.wheels){ g.save(); g.beginPath(); g.arc(cx, cy, TK.wr, 0, 7); g.clip(); g.translate(cx, cy); g.rotate(o.wheelRot); g.translate(-cx, -cy); g.drawImage(im, 0, -ih, iw, ih); g.restore(); } }
+  // headlight glow
+  if (o.night || o.driving){ const lg = g.createRadialGradient(4, -62, 2, -30, -54, 70); lg.addColorStop(0, 'rgba(255,240,170,.55)'); lg.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = lg; g.beginPath(); g.moveTo(4, -68); g.lineTo(-90, -86); g.lineTo(-90, -30); g.lineTo(4, -56); g.closePath(); g.fill(); }
+  // Hana driving, seen through the cab window
+  if (o.driving){ const [cx0, cy0, cw, ch] = TK.cab; g.save(); rr(g, cx0, cy0, cw, ch, 6); g.clip(); drawHanaHead(g, cx0 + cw * .55, cy0 + ch * .5, 11, o.hanaMood || 'happy', t); g.restore(); }
+  // serving window
+  if (!shut){
+    g.save(); rr(g, wx, wy, ww, wh, 3); g.clip();
+    const ig = g.createLinearGradient(0, wy, 0, wy + wh); ig.addColorStop(0, '#FFF4E2'); ig.addColorStop(1, '#F3D9B4'); g.fillStyle = ig; g.fillRect(wx, wy, ww, wh);
+    g.strokeStyle = 'rgba(200,170,130,.35)'; g.lineWidth = 1;
+    for (let yy = wy + 10; yy < wy + wh; yy += 11){ g.beginPath(); g.moveTo(wx, yy); g.lineTo(wx + ww, yy); g.stroke(); }
+    g.fillStyle = '#C98A4A'; g.fillRect(wx, wy + 24, ww * .38, 4);
+    for (let i = 0; i < 4; i++){ const jx = wx + 8 + i * 15; rr(g, jx, wy + 12, 10, 12, 3); g.fillStyle = ['#F2C21A', '#D8261C', '#7FAE3A', '#FFB547'][i]; g.fill(); outline(g, .8); }
+    g.strokeStyle = '#8A8E98'; g.lineWidth = 2;
+    for (let i = 0; i < 3; i++){ const ux = wx + ww - 26 + i * 9, sw = Math.sin(t * 2 + i) * 1.5; g.beginPath(); g.moveTo(ux, wy); g.lineTo(ux + sw, wy + 18); g.stroke(); ell(g, ux + sw, wy + 20, 3, 4); g.fillStyle = '#AEB6C2'; g.fill(); }
+    if (o.steam){ for (let i = 0; i < 4; i++){ const p = (t * .7 + i / 4) % 1; g.fillStyle = `rgba(255,255,255,${(1 - p) * .7})`; ell(g, wx + 36 + i * 9 + Math.sin(p * 6) * 4, wy + wh - 12 - p * 50, 5 + p * 7, 5 + p * 7); g.fill(); } }
+    if (o.hana !== false) drawHanaWindow(g, wx + ww / 2, wy + wh, wh, o.hanaMood || 'idle', t, o.hanaAction);
+    g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(wx, wy, ww, 3);
+    g.restore();
+  } else {
+    rr(g, wx, wy, ww, wh, 3); g.fillStyle = '#B9C0CC'; g.fill();
+    g.strokeStyle = '#8A93A3'; g.lineWidth = 1.5; for (let yy = wy + 6; yy < wy + wh; yy += 7){ g.beginPath(); g.moveTo(wx + 2, yy); g.lineTo(wx + ww - 2, yy); g.stroke(); }
+    g.fillStyle = '#5A6070'; g.font = '14px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.driving ? 'ON THE WAY!' : 'CLOSED', wx + ww / 2, wy + wh / 2 + 2);
+  }
+  // things on the counter (top at y -85)
+  if (!shut){
+    rr(g, 300, -98, 14, 13, 2); g.fillStyle = '#C9CDD6'; g.fill(); outline(g, 1.2); g.fillStyle = '#fff'; g.fillRect(302, -103, 10, 6);
+    rr(g, 162, -102, 16, 17, 4); g.fillStyle = 'rgba(210,235,255,.75)'; g.fill(); outline(g, 1.2); g.fillStyle = '#FFD23F'; ell(g, 170, -90, 5, 3); g.fill(); g.fillStyle = '#7BC77E'; g.fillRect(166, -96, 8, 4);
+    g.fillStyle = INK; g.font = '5px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('TIPS', 170, -104);
+  }
+  if (o.plants){ for (const px of [188, 282]){ rr(g, px - 7, -97, 14, 12, 2); g.fillStyle = '#D8743A'; g.fill(); outline(g, 1.2); g.fillStyle = '#4CAF50'; for (let i = 0; i < 4; i++){ ell(g, px + (i - 1.5) * 4, -103 - (i % 2) * 4, 4, 6, (i - 1.5) * .4); g.fill(); } g.fillStyle = '#FF7AB0'; ell(g, px, -110, 3, 3); g.fill(); } }
+  if (o.cat !== false){
+    if (o.catbed){ ell(g, 62, -168, 24, 6); g.fillStyle = '#FF8AB0'; g.fill(); outline(g, 1.5); drawCat(g, 62, -168, 22, t, true); }
+    else if (!shut) drawCat(g, 330, -85, 24, t, false);
+  }
+  // awning over the window, under the sign
+  const awn = o.awning || AWNING_DEFAULT, stripes = 9, aT = -168, aB = -147, aL0 = 148, aR0 = 334, aL1 = 136, aR1 = 346, sw = (aR1 - aL1) / stripes;
+  g.save(); g.beginPath(); g.moveTo(aL0, aT); g.lineTo(aR0, aT); g.lineTo(aR1, aB); g.lineTo(aL1, aB); g.closePath(); g.clip();
+  for (let i = 0; i < stripes; i++){ g.fillStyle = awn === 'rainbow' ? RAINBOW[i % RAINBOW.length] : (i % 2 ? '#FFFFFF' : awn); g.fillRect(aL1 + i * sw, aT - 2, sw + 1, aB - aT + 4); }
+  const sh = g.createLinearGradient(0, aT, 0, aB); sh.addColorStop(0, 'rgba(0,0,0,.12)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(aL1, aT, aR1 - aL1, aB - aT);
+  g.restore();
+  g.beginPath(); g.moveTo(aL0, aT); g.lineTo(aR0, aT); g.lineTo(aR1, aB); g.lineTo(aL1, aB); g.closePath(); outline(g, 2);
+  for (let i = 0; i < stripes; i++){ g.beginPath(); g.arc(aL1 + (i + .5) * sw, aB, sw / 2, 0, Math.PI); g.fillStyle = awn === 'rainbow' ? RAINBOW[i % RAINBOW.length] : (i % 2 ? '#FFFFFF' : awn); g.fill(); outline(g, 1.6); }
+  if (o.snow){ g.fillStyle = '#FFFFFF'; rr(g, 118, -209, 244, 9, 4); g.fill(); rr(g, 42, -173, 64, 8, 4); g.fill(); rr(g, aL0, aT - 4, aR0 - aL0, 6, 3); g.fill(); }
+  if (o.lights){
+    g.strokeStyle = '#3A3E46'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(126, -200);
+    for (let i = 0; i <= 10; i++){ const lx = 126 + i * 22.6; g.quadraticCurveTo(lx - 11, -192, lx, -200); }
+    g.stroke();
+    for (let i = 0; i < 11; i++){ const lx = 126 + i * 22.6, on = Math.sin(t * 1.6 + i * 1.3) > -.6, col = RAINBOW[i % RAINBOW.length];
+      if (on){ g.fillStyle = col + '55'; ell(g, lx, -195, 7, 7); g.fill(); } ell(g, lx, -196, 3, 4); g.fillStyle = on ? col : shade(col, -.4); g.fill(); }
+  }
+  // sign text on the cream panel
+  const [sx, sy, sW, sH] = TK.sign, glow = o.neon ? .6 + .4 * Math.abs(Math.sin(t * 2.2)) : 0;
+  if (o.neon){ g.save(); g.shadowColor = `rgba(255,90,170,${glow})`; g.shadowBlur = 16; rr(g, sx, sy, sW, sH, 5); g.lineWidth = 3; g.strokeStyle = `rgba(255,90,170,${.5 + glow * .5})`; g.stroke(); g.restore(); }
+  g.save(); g.translate(sx + 20, sy + sH / 2 + 1); drawIcon(g, 'hamburger', 0, 0, 22, t); g.restore();
+  g.fillStyle = '#E5483A'; g.font = '16px "Lilita One", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText("Hana's", sx + 36, sy + 9); g.fillStyle = '#3A7FD8'; g.font = '11px "Lilita One", sans-serif'; g.fillText('SANDWICH TRUCK', sx + 36, sy + 21);
+  g.fillStyle = '#FFC23D'; star(g, sx + sW - 14, sy + sH / 2, 5, 5);
+  if (o.neon){ rr(g, 124, -146, 28, 13, 4); g.fillStyle = 'rgba(40,20,40,.9)'; g.fill(); g.fillStyle = `rgba(255,${90 + glow * 120},140,1)`; g.font = '9px "Lilita One", sans-serif'; g.textAlign = 'center'; g.fillText('OPEN', 138, -139); }
+  // fame decorations
+  const lv = o.fame || 0;
+  if (lv >= 1){
+    g.strokeStyle = '#6A4E3A'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(58, -167); g.quadraticCurveTo(100, -200, 146, -196); g.stroke();
+    for (let i = 1; i < 7; i++){ const k = i / 7, px = (1 - k) * (1 - k) * 58 + 2 * (1 - k) * k * 100 + k * k * 146, py = (1 - k) * (1 - k) * -167 + 2 * (1 - k) * k * -200 + k * k * -196;
+      g.fillStyle = RAINBOW[i % RAINBOW.length]; g.beginPath(); g.moveTo(px - 5, py); g.lineTo(px + 5, py); g.lineTo(px + Math.sin(t * 3 + i) * 1.5, py + 12); g.closePath(); g.fill(); }
+  }
+  if (lv >= 2){ g.save(); g.translate(241, -222 + Math.sin(t * 2) * 1.5); drawIcon(g, 'hamburger', 0, 0, 40, t); g.restore(); }
+  if (lv >= 3){
+    g.strokeStyle = '#3D7FE0'; g.lineWidth = 4; g.beginPath(); g.moveTo(132, -136); g.lineTo(138, -120); g.moveTo(144, -136); g.lineTo(138, -120); g.stroke();
+    ell(g, 138, -112, 11, 11); g.fillStyle = '#FFC23D'; g.fill(); outline(g, 2); g.fillStyle = '#E6A100'; star(g, 138, -112, 6, 5);
+    for (let i = 0; i < 3; i++){ const bx = 362 + i * 9, by = -236 - i * 14 + Math.sin(t * 1.4 + i) * 4;
+      g.strokeStyle = 'rgba(58,42,36,.6)'; g.lineWidth = 1; g.beginPath(); g.moveTo(356, -150); g.lineTo(bx, by + 14); g.stroke();
+      ell(g, bx, by, 10, 13); g.fillStyle = ['#FF7A6A', '#FFC23D', '#4AA8F0'][i]; g.fill(); outline(g, 1.5); ell(g, bx - 3, by - 4, 2.5, 4); g.fillStyle = 'rgba(255,255,255,.7)'; g.fill(); }
+  }
+  if (lv >= 4){
+    g.save(); g.translate(241, -248 + Math.sin(t * 2) * 1.5); g.beginPath(); g.moveTo(-14, 6); g.lineTo(-14, -6); g.lineTo(-7, 0); g.lineTo(0, -10); g.lineTo(7, 0); g.lineTo(14, -6); g.lineTo(14, 6); g.closePath();
+    g.fillStyle = '#FFD23F'; g.fill(); outline(g, 1.8); g.restore();
+    for (let i = 0; i < 4; i++){ const a = t * .8 + i * 1.57; g.fillStyle = `rgba(255,240,150,${.5 + .4 * Math.sin(t * 2 + i)})`; star(g, 241 + Math.cos(a) * 40, -228 + Math.sin(a) * 18, 3.5, 4); }
+  }
+}
 function drawWheel(g, cx, cy, r, rot){
   ell(g, cx, cy, r, r); g.fillStyle = '#2A2A30'; g.fill(); outline(g, 2);
   ell(g, cx, cy, r * .58, r * .58); g.fillStyle = '#C9CDD6'; g.fill(); outline(g, 1.5);
@@ -1881,6 +2120,7 @@ function drawCloud(g, cx, cy, w, col){
   rr(g, cx - w * .1, cy, w * .7, w * .2, w * .1); g.fill();
 }
 function drawTree(g, x, gy, h, col, t, seed = 0){
+  if (art('town/tree_' + TREE_ART)){ g.save(); g.translate(x, gy); g.rotate(Math.sin(t * 1.2 + seed) * .012); artAt(g, 'town/tree_' + TREE_ART, 0, 3, h * 1.12); g.restore(); return; }
   g.fillStyle = '#7A4E2E'; rr(g, x - h * .05, gy - h * .5, h * .1, h * .5, h * .03); g.fill(); outline(g, 1.2);
   const sw = Math.sin(t * 1.2 + seed) * h * .015;
   const blobs = [[0, -.72, .3], [-.2, -.6, .22], [.2, -.6, .22], [-.1, -.86, .2], [.12, -.84, .2]];
@@ -1889,6 +2129,8 @@ function drawTree(g, x, gy, h, col, t, seed = 0){
   g.fillStyle = shade(col, .25); ell(g, x - h * .1 + sw, gy - h * .8, h * .08, h * .05); g.fill();
 }
 function drawBuilding(g, kind, x, gy, w, h, t){
+  const bk = kind === 'house1' ? 'house_yellow' : kind === 'house2' ? 'house_blue' : kind;
+  if (artAt(g, 'town/' + bk, x + w / 2, gy + 2, kind.startsWith('house') ? h * 1.5 : h * 1.3)) return;
   const cols = { school: '#C8574A', library: '#E9DCC4', fire: '#D8463A', bakery: '#F2B8C8', post: '#9CC4E8', flower: '#B8E0B0', house1: '#F5D58A', house2: '#B9D7F2', pet: '#F2C79A', police: '#7FA0D8' };
   const c = cols[kind] || '#DDD';
   g.save(); g.translate(x, gy);
@@ -1937,11 +2179,13 @@ function drawStreet(g, W, top, ground, near, o){
   g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1; for (let x = -(sc % 30); x < W; x += 30){ g.beginPath(); g.moveTo(x, ground - 46); g.lineTo(x, ground - 30); g.stroke(); }
   // trees
   const SEA = DAY ? DAY.season : 'fall';
+  TREE_ART = o.sky === 'snowy' || SEA === 'winter' ? 'winter' : SEA;
   const BL = DAY && DAY.blend, snowy = o.sky === 'snowy', tc = snowy ? TREE_COL.winter : TREE_COL[SEA], tcB = BL && BL.k && !snowy ? TREE_COL[BL.b] : null;
   for (let i = 0; i < 7; i++){ const tx = ((i * 170 + 60 - sc * .8) % 1190 + 1190) % 1190 - 60; if (tx < W + 60) drawTree(g, tx, ground - 36, 70 + (i % 3) * 8, tcB ? mixHex(tc[i % tc.length], tcB[i % tcB.length], Math.max(0, Math.min(1, BL.k * 2.2 - hash2(i, 11)))) : tc[i % tc.length], t, i); }
   // lamp post + hydrant
   const lx = ((380 - sc) % 700 + 700) % 700 - 20;
-  g.fillStyle = '#3A3E46'; g.fillRect(lx, ground - 120, 4, 90); rr(g, lx - 8, ground - 128, 20, 10, 4); g.fill(); ell(g, lx + 2, ground - 116, 6, 4); g.fillStyle = o.sky === 'night' || o.sky === 'dusk' ? '#FFE88A' : '#FFF6D0'; g.fill();
+  if (art('town/lamp')){ artAt(g, 'town/lamp', lx + 2, ground - 28, 104); if (o.sky === 'night' || o.sky === 'dusk'){ const lg = g.createRadialGradient(lx + 2, ground - 116, 2, lx + 2, ground - 116, 40); lg.addColorStop(0, 'rgba(255,232,138,.6)'); lg.addColorStop(1, 'rgba(255,232,138,0)'); g.fillStyle = lg; ell(g, lx + 2, ground - 116, 40, 40); g.fill(); } }
+  else { g.fillStyle = '#3A3E46'; g.fillRect(lx, ground - 120, 4, 90); rr(g, lx - 8, ground - 128, 20, 10, 4); g.fill(); ell(g, lx + 2, ground - 116, 6, 4); g.fillStyle = o.sky === 'night' || o.sky === 'dusk' ? '#FFE88A' : '#FFF6D0'; g.fill(); }
   // road
   g.fillStyle = o.sky === 'night' ? '#3A3E4C' : '#5A5E6A'; g.fillRect(0, ground - 30, W, 30);
   g.fillStyle = '#FFE066'; for (let x = -(sc % 60); x < W; x += 60) g.fillRect(x, ground - 16, 30, 3);
@@ -1952,7 +2196,7 @@ function drawStreet(g, W, top, ground, near, o){
   if (o.sky === 'rainy'){ for (let i = 0; i < 3; i++){ const px = 60 + i * 170; ell(g, px, ground + 18, 34, 6); g.fillStyle = 'rgba(140,170,210,.55)'; g.fill(); const p = (t + i * .3) % 1; g.strokeStyle = `rgba(255,255,255,${1 - p})`; g.lineWidth = 1; ell(g, px, ground + 18, 6 + p * 20, 1 + p * 4); g.stroke(); } }
   if (o.sky === 'snowy'){ g.fillStyle = '#FFFFFF'; for (let i = 0; i < 6; i++){ ell(g, i * 100 + 30, ground + 4, 40, 7); g.fill(); } }
   const hx = ((140 - sc) % 700 + 700) % 700 - 20;
-  rr(g, hx, ground - 50, 12, 18, 3); g.fillStyle = '#E5483A'; g.fill(); outline(g, 1.2); rr(g, hx - 3, ground - 44, 18, 4, 2); g.fill(); outline(g, 1);
+  if (!artAt(g, 'town/hydrant', hx + 6, ground - 30, 24)){ rr(g, hx, ground - 50, 12, 18, 3); g.fillStyle = '#E5483A'; g.fill(); outline(g, 1.2); rr(g, hx - 3, ground - 44, 18, 4, 2); g.fill(); outline(g, 1); }
 }
 /* weather particles over the whole scene area */
 function drawWeatherFx(g, W, top, bottom, kind, t){
@@ -1997,6 +2241,7 @@ function drawMarket(g, W, top, bottom, t){
   const stalls = [['#F0605A', ['tomato', 'lettuce', 'onion']], ['#3D7FE0', ['bread', 'bun', 'cheese']], ['#3DAA6A', ['egg', 'ham', 'pickle']]];
   stalls.forEach(([c, goods], i) => {
     const sx = 20 + i * 172, sy = bottom - 70;
+    if (artAt(g, 'town/stall', sx + 78, sy + 4, 150)){ goods.forEach((id, k) => drawIcon(g, id, sx + 36 + k * 42, sy - 64, 32, t)); return; }
     g.fillStyle = '#B5793E'; g.fillRect(sx + 6, sy - 110, 6, 110); g.fillRect(sx + 144, sy - 110, 6, 110);
     for (let k = 0; k < 6; k++){ g.fillStyle = k % 2 ? '#FFF' : c; g.fillRect(sx + k * 26, sy - 128, 26, 24); }
     for (let k = 0; k < 6; k++){ g.beginPath(); g.arc(sx + 13 + k * 26, sy - 104, 13, 0, Math.PI); g.fillStyle = k % 2 ? '#FFF' : c; g.fill(); outline(g, 1.2); }
@@ -2006,7 +2251,8 @@ function drawMarket(g, W, top, bottom, t){
     goods.forEach((id, k) => drawIcon(g, id, sx + 28 + k * 50, sy - 56, 38, t));
   });
   // farmer
-  drawCustomer(g, { skin: '#E9B88E', hair: '#8A5A2E', style: 'short', top: '#6A9A3A', acc: 'strawhat', adult: true }, W - 60, bottom - 20, 130, 'happy', t, 3);
+  if (art('town/farmer')){ ell(g, W - 60, bottom - 20, 26, 5); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill(); g.save(); g.translate(W - 60, bottom - 20); g.rotate(Math.sin(t * 2) * .015); artAt(g, 'town/farmer', 0, 0, 140); g.restore(); }
+  else drawCustomer(g, { skin: '#E9B88E', hair: '#8A5A2E', style: 'short', top: '#6A9A3A', acc: 'strawhat', adult: true }, W - 60, bottom - 20, 130, 'happy', t, 3);
 }
 
 /* ---------- town map for delivery ---------- */
@@ -2056,6 +2302,12 @@ function drawTownMap(g, x, y, w, h, lots, o = {}){
 }
 function drawMapLot(g, L, R, t){
   const cx = R.x + R.w / 2;
+  if (L.kind === 'house' && artFit(g, 'town/house_' + L.color, R.x - R.w * .06, R.y - R.h * .08, R.w * 1.12, R.h * 1.08)){
+    g.fillStyle = INK; g.font = '10px Andika, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(L.color + ' house', cx, R.y + R.h + 3); return;
+  }
+  if (L.kind !== 'house' && artFit(g, 'town/' + L.kind, R.x - R.w * .06, R.y - R.h * .08, R.w * 1.12, R.h * 1.08)){
+    g.fillStyle = INK; g.font = 'bold 10px Andika, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(LANDMARKS[L.kind].en, cx, R.y + R.h + 3); return;
+  }
   if (L.kind === 'house'){
     const c = HOUSE_COLORS[L.color];
     rr(g, cx - R.w * .42, R.y + R.h * .42, R.w * .84, R.h * .58, 3); g.fillStyle = c; g.fill(); outline(g, 1.6);
@@ -2584,6 +2836,7 @@ function drawFacePortrait(cv, who, mood = 'happy'){
   const t = performance.now() / 1000;
   if (who === 'hana') drawHanaHead(g, S / 2, S * .58, S * .3, mood, t);
   else if (who === 'mocha') drawCat(g, S / 2, S * .95, S * .8, t, false);
+  else if (who && who.skin && CUST_ART[who.name] !== undefined && art('cust/c' + CUST_ART[who.name])){ const im = art('cust/c' + CUST_ART[who.name]), h = S * (who.adult ? 2.5 : 2.9), w = h * im.naturalWidth / im.naturalHeight; g.drawImage(im, S / 2 - w / 2, S * .5 - h * .2, w, h); }
   else if (who && who.skin){ g.save(); g.translate(S / 2, S * 1.55); drawCustomer(g, who, 0, 0, S * 1.5 / (who.adult ? 1 : .78), mood, t, 2); g.restore(); }
 }
 
@@ -3179,7 +3432,7 @@ function drawKitchen(){
   // order ticket
   drawTicket();
   // cutting board + plate + stack
-  rr(g, PLATE.x - 110, PLATE.y - 12, 220, 34, 10); g.fillStyle = '#F2D2A0'; g.fill(); outline(g, 2);
+  if (!artFit(g, 'kit/board', PLATE.x - 125, PLATE.y - 40, 250, 66)){ rr(g, PLATE.x - 110, PLATE.y - 12, 220, 34, 10); g.fillStyle = '#F2D2A0'; g.fill(); outline(g, 2); }
   drawPlate(g, PLATE.x, PLATE.y, PLATE.w);
   if (KIT.plate.layers.length) drawStack(g, KIT.plate, PLATE.x, PLATE.y - 6, 136, TT);
   else { g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '16px Jua'; g.textAlign = 'center'; g.fillText(LL('Tap food to stack it', '재료를 눌러 쌓아요'), PLATE.x, PLATE.y - 40); }
@@ -3536,11 +3789,14 @@ function drawArriveScene(dt){
   drawTruck(g, -50, 600, 210, truckOpts({ closed: true, cat: false }));
   // big house
   g.save(); g.translate(330, 600);
+  if (artAt(g, 'town/house_' + MAP.target.color, 0, 4, 330)){ g.fillStyle = '#FFF'; rr(g, -45, -356, 90, 22, 6); g.fill(); outline(g, 2); g.fillStyle = INK; g.font = 'bold 13px Andika'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`${MAP.target.color} house`, 0, -345); }
+  else {
   rr(g, -150, -200, 300, 200, 6); g.fillStyle = col; g.fill(); outline(g, 3);
   g.beginPath(); g.moveTo(-175, -200); g.lineTo(0, -320); g.lineTo(175, -200); g.closePath(); g.fillStyle = shade(col, -.35); g.fill(); outline(g, 3);
   for (const sx of [-95, 95]){ rr(g, sx - 32, -160, 64, 56, 4); g.fillStyle = '#CFEAF8'; g.fill(); outline(g, 2.5); g.strokeStyle = INK; g.beginPath(); g.moveTo(sx, -160); g.lineTo(sx, -104); g.moveTo(sx - 32, -132); g.lineTo(sx + 32, -132); g.stroke(); rr(g, sx - 38, -104, 76, 10, 3); g.fillStyle = '#FF8AB8'; g.fill(); }
   rr(g, -34, -110, 68, 110, 6); g.fillStyle = shade(col, -.5); g.fill(); outline(g, 2.5); ell(g, 22, -55, 4, 4); g.fillStyle = '#FFD23F'; g.fill();
   g.fillStyle = '#FFF'; rr(g, -40, -240, 80, 22, 6); g.fill(); outline(g, 2); g.fillStyle = INK; g.font = 'bold 13px Andika'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`${MAP.target.color} house`, 0, -229);
+  }
   g.restore();
   const k = Math.min(1, MAP.arriveT / .8);
   drawCustomer(g, cur.entry.C, 330 + 50 * k, 690, 170, 'happy', TT, 2);

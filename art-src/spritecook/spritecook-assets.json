@@ -1,0 +1,20 @@
+{
+  "note": "SpriteCook source sheets for Hana's Sandwich Truck (model gemini-nano-banana-2.1, detailed). Pieces in www/art/ were cut from these sheets and resized to webp; the truck colours are local hue shifts of truck-a.png.",
+  "style_refs": { "hana_identity": "bf338aec-ed7e-4f9c-a22e-12f89c430137", "snack_stack_truck": "4996961b-5329-4502-a79c-1fe8e2e3d66e", "snack_stack_snacks": "f10b1688-31d9-458d-947e-e15d3d474c93" },
+  "sheets": {
+    "hana-window.png": "39ee22c6-1054-42e4-a127-d6288e2bba50",
+    "hana-full.png": "b6b6c96f-c87d-49b4-af4f-a79c3fa80a7c",
+    "cust1.png": "d4791aea-9e5f-4385-8f36-30098daeede7",
+    "cust2.png": "4a975ab7-f7dd-4431-a8fb-720820dc17a0",
+    "cust3.png": "f301091e-46e9-4d58-81a1-df82db81a561",
+    "layers1.png": "c53b21b9-7966-486c-8785-ca9f8fe3fd32",
+    "layers2.png": "c48870b0-578f-485f-9100-6b4ba10f45e9",
+    "icons.png": "8af4c061-9a12-478f-b41a-e44b46bbfba1",
+    "kitchen.png": "46b19afe-9adb-4444-9099-33438164245b",
+    "truck-a.png": "f1b9a80f-addc-4726-9883-daba9f081ac0",
+    "truck-b.png": "d3ecfec3-0b8a-406b-8fa5-bfef6e8da221",
+    "town1.png": "8e53e170-ddcd-4ee0-a611-e909a75ee50e",
+    "town2.png": "f8d6a786-6a77-4dd3-b196-ecd7721a153b",
+    "street.png": "1e11137b-036d-4cd2-8192-e6c179f7ae77"
+  }
+}
