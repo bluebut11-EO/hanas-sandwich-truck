@@ -111,6 +111,9 @@ for (const k in SONGS){
   s._chords = s.chords.split(/\s+/).map(c => chordNotes(c.split('/')[0]));
   s.steps = Math.max(s._mel.steps, s._bass.steps, s._chords.length * 8);
 }
+/* Orchestral recordings of the songs above (js/bgm.js): song name -> loop length in seconds.
+   A song with a file plays the file; the code version above plays until it is loaded, and if it fails. */
+const BGM_FILES = {};
 const SEASON_LEAD = { fall: 'epiano', winter: 'bell', spring: 'flute', summer: 'marimba' };
 
 const M = {
@@ -136,6 +139,7 @@ const M = {
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     this.noise = buf;
     this.timer = setInterval(() => this.tick(), 25);
+    if (window.BGM){ BGM.init(c, this.out, BGM_FILES, 'media/music/'); BGM.prefetch(['title', 'story']); }
   },
   impulse(sec, decay){
     const c = this.ctx, n = Math.floor(c.sampleRate * sec), b = c.createBuffer(2, n, c.sampleRate);
@@ -155,13 +159,19 @@ const M = {
     if (this.cur && this.cur.name === name && !onEnd) return;
     const c = this.ctx, now = c.currentTime;
     if (this.cur){ const old = this.cur; old.g.gain.cancelScheduledValues(now); old.g.gain.setTargetAtTime(0, now, .25); old.dead = true; setTimeout(() => { try { old.g.disconnect(); } catch(e){} }, 2500); }
-    const def = SONGS[name]; if (!def){ this.cur = null; return; }
+    const def = SONGS[name]; if (!def){ this.cur = null; if (window.BGM) BGM.stop(); return; }
     const g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(1, now + .05, .3); g.connect(this.out);
     const rs = c.createGain(); rs.gain.value = def.rev; g.connect(rs); rs.connect(this.revSend);
     const es = c.createGain(); es.gain.value = def.echo || 0; es.connect(this.echoSend);
-    this.cur = { name, def, g, echo: es, step: 0, pass: 0, next: now + .1, onEnd, done: false };
+    const cur = this.cur = { name, def, g, echo: es, step: 0, pass: 0, next: now + .1, onEnd, done: false };
+    if (window.BGM && BGM.has(name)){
+      BGM.play(name, { loop: def.loop !== false,
+        // the recording is ready: the code version goes quiet and stops scheduling notes
+        onStart: () => { if (this.cur !== cur) return; cur.done = true; const t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .25); },
+        onEnd: () => { if (this.cur === cur){ this.cur = null; if (onEnd) onEnd(); } } });
+    } else if (window.BGM) BGM.stop();
   },
-  stop(){ if (!this.cur || !this.ctx) return; this.cur.g.gain.setTargetAtTime(0, this.ctx.currentTime, .3); this.cur.dead = true; this.cur = null; },
+  stop(){ if (window.BGM) BGM.stop(); if (!this.cur || !this.ctx) return; this.cur.g.gain.setTargetAtTime(0, this.ctx.currentTime, .3); this.cur.dead = true; this.cur = null; },
   setIntensity(x){ this.intensity = Math.max(0, Math.min(1, x)); },
   // s = this season; near a season change, some bars borrow the next (or last) season's lead instrument (k = 0..1)
   setSeason(s, other, k){ if (SEASON_LEAD[s]) this.season = s; this.blendTo = SEASON_LEAD[other] ? other : null; this.blendK = this.blendTo ? (k || 0) : 0; },
