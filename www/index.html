@@ -44,7 +44,8 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 #hudMoney b{font-family:'Lilita One'; font-weight:400; color:#2E8B57; font-size:21px}
 #hudStars b{font-family:'Lilita One'; font-weight:400; color:#E6A100; font-size:21px}
 #hudClock{font-family:'Lilita One'; font-size:19px}
-#hudSet{margin-left:auto; width:44px; justify-content:center; padding:0}
+#hudSet{margin-left:auto; justify-content:center; padding:0 12px 0 8px; gap:4px; font-size:17px; background:#FFE07A}
+.quick{display:flex; gap:8px}.quick .btn{flex:1}
 .coinDot{width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #FFF2A8, #F2B21E); border:2px solid var(--ink)}
 .starDot{width:20px; height:20px; background:#FFC23D; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
 
@@ -262,7 +263,7 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
     <div class="chip" id="hudMoney"><i class="coinDot"></i><b>$0</b></div>
     <div class="chip" id="hudStars"><i class="starDot"></i><b>0</b></div>
     <div class="chip" id="hudClock">11:00</div>
-    <button class="chip" id="hudSet" aria-label="Settings" data-i18n-aria="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="chip" id="hudSet" aria-label="Settings" data-i18n-aria="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="menuBtn">Menu</span></button>
   </div>
 
   <div id="bubble" class="panel" hidden>
@@ -449,7 +450,7 @@ const STR = {
     g2: 'Grade 2', g3: 'Grade 3', gmix: 'Mix', cancel: 'Cancel', goals: "Today's goals", plateEmpty: 'The plate is empty.',
     hana: 'Hana', mocha: 'Mocha', sureNew: 'Start over? Tap again', freeDay: 'Free day', town: 'Maple Town',
     lang: 'Language', music: 'Music', sfx: 'Sound effects', voice: 'Read English aloud (speaker)', autoRead: 'Read problems aloud automatically',
-    hints: 'Show "what next" hints', grade: 'Problem grade', saveTitle: 'Save & go to title', paused: 'Paused',
+    hints: 'Show "what next" hints', grade: 'Problem grade', saveTitle: 'Save & go to title', menuBtn: 'Menu', resumeBtn: 'Keep playing', saveExit: 'Save & exit', saveExitNote: 'Money, stars and your truck are always saved. Next time, press Continue: today starts again from the morning.', paused: 'Paused',
   },
   ko: {
     appName: '하나의 샌드위치 트럭', subtitle: '하나의 샌드위치 트럭', day: '하루', settings: '설정', customer: '손님', readAloud: '읽어 주기',
@@ -462,7 +463,7 @@ const STR = {
     g2: '2학년', g3: '3학년', gmix: '섞어서', cancel: '취소', goals: '오늘의 목표', plateEmpty: '접시가 비어 있어요.',
     hana: '하나', mocha: '모카', sureNew: '정말 처음부터? 한 번 더 눌러요', freeDay: '자유 영업', town: '메이플 타운',
     lang: '언어 Language', music: '배경 음악', sfx: '효과음', voice: '영어 읽어 주기 (스피커 버튼)', autoRead: '문제가 나오면 자동으로 읽기',
-    hints: '"다음 할 일" 힌트 보기', grade: '문제 학년', saveTitle: '저장하고 타이틀로', paused: '잠깐 멈춤',
+    hints: '"다음 할 일" 힌트 보기', grade: '문제 학년', saveTitle: '저장하고 타이틀로', menuBtn: '메뉴', resumeBtn: '계속하기', saveExit: '저장하고 나가기', saveExitNote: '번 돈, 별, 트럭은 늘 저장돼요. 다음에 \'이어하기\'를 누르면 오늘 장사를 아침부터 다시 시작해요.', paused: '잠깐 멈춤',
   },
 };
 const tr = (k, ...a) => { const v = (STR[LANG.cur] || STR.en)[k] ?? STR.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
@@ -3258,7 +3259,8 @@ function openSettings(inGame){
   const vol = (id, v, on, label) => `<div class="vol"><span>${label}</span><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" id="${id}V" aria-label="${label}"><button class="tgl ${on ? 'on' : ''}" id="${id}" aria-label="${label}"></button></div>`;
   const render = () => {
     const grade = P ? P.grade : null;
-    body.innerHTML = `<h2>${inGame ? tr('paused') + ' · ' : ''}${tr('settings')}</h2>
+    body.innerHTML = `${inGame && P ? `<div class="quick"><button class="btn teal" id="sResume">▶ ${tr('resumeBtn')}</button><button class="btn white" id="sSaveExit">${tr('saveExit')}</button></div>
+      <p style="margin:8px 2px 14px; font-size:15px; opacity:.8">${tr('saveExitNote')}</p>` : ''}<h2>${inGame ? tr('paused') + ' · ' : ''}${tr('settings')}</h2>
       <div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('lang')}</div><div class="seg" id="sLang"><button data-l="en" class="${!isKo() ? 'on' : ''}">English</button><button data-l="ko" class="${isKo() ? 'on' : ''}">한국어</button></div></div>
       ${vol('sMusic', AudioSys.musicVol, AudioSys.musicOn, tr('music'))}
       ${vol('sSfx', AudioSys.sfxVol, AudioSys.sfxOn, tr('sfx'))}
@@ -3266,7 +3268,7 @@ function openSettings(inGame){
       ${P ? tg('sAuto', P.autoSpeak, tr('autoRead')) : ''}
       ${P ? tg('sHints', P.hints !== false, tr('hints')) : ''}
       ${P ? `<div class="setRow" style="display:block"><div style="margin-bottom:8px">${tr('grade')}</div><div class="seg" id="sGrade"><button data-g="2" class="${grade === 2 ? 'on' : ''}">${tr('g2')}</button><button data-g="3" class="${grade === 3 ? 'on' : ''}">${tr('g3')}</button><button data-g="mix" class="${grade === 'mix' ? 'on' : ''}">${tr('gmix')}</button></div></div>` : ''}
-      <div class="probBar">${inGame ? `<button class="btn white small" id="sTitle">${tr('saveTitle')}</button>` : ''}<button class="btn teal" id="sClose">${inGame ? tr('cont') : tr('close')}</button></div>`;
+      <div class="probBar"><button class="btn teal" id="sClose">${inGame ? tr('cont') : tr('close')}</button></div>`;
     const flip = (id, fn) => { const b = $(id); if (!b) return; b.onclick = () => { const on = !b.classList.contains('on'); b.classList.toggle('on', on); fn(on); AudioSys.sfx('tap'); }; };
     flip('sMusic', on => AudioSys.setMusic(on)); flip('sSfx', on => AudioSys.setSfx(on));
     $('sMusicV').oninput = e => { AudioSys.setMusicVol(e.target.value / 100); $('sMusic').classList.toggle('on', AudioSys.musicOn); };
@@ -3278,7 +3280,8 @@ function openSettings(inGame){
     body.querySelectorAll('#sGrade button').forEach(b => b.onclick = () => { P.grade = b.dataset.g === 'mix' ? 'mix' : +b.dataset.g; body.querySelectorAll('#sGrade button').forEach(x => x.classList.toggle('on', x === b)); saveGame(); AudioSys.sfx('select'); });
     body.querySelectorAll('#sLang button').forEach(b => b.onclick = () => { setLang(b.dataset.l); AudioSys.sfx('select'); refreshLangUI(); render(); });
     $('sClose').onclick = closeSettings;
-    if ($('sTitle')) $('sTitle').onclick = () => { show('settings', false); MODAL = 0; saveGame(); location.reload(); };
+    if ($('sResume')) $('sResume').onclick = closeSettings;
+    if ($('sSaveExit')) $('sSaveExit').onclick = () => { show('settings', false); MODAL = 0; saveGame(); location.reload(); }; // reload opens the title
   };
   if (!SETTINGS_OPEN){ MODAL++; SETTINGS_OPEN = true; }
   render(); show('settings', true);
