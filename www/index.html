@@ -32,7 +32,7 @@ button{font-family:inherit; color:inherit; cursor:pointer; border:none; backgrou
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 20px; border-radius:18px; font-size:22px; background:var(--coral); color:#fff; border:3px solid var(--ink); box-shadow:0 5px 0 var(--ink); transition:transform .08s, box-shadow .08s}
 .btn:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ink)}
 .btn.teal{background:var(--teal)} .btn.sun{background:var(--sun); color:var(--ink)} .btn.sky{background:var(--sky)} .btn.white{background:#fff; color:var(--ink)} .btn.grape{background:var(--grape)}
-.btn.small{min-height:40px; font-size:18px; padding:0 14px; border-radius:14px; box-shadow:0 4px 0 var(--ink)}
+.btn.small{min-height:46px; font-size:18px; padding:0 14px; border-radius:14px; box-shadow:0 4px 0 var(--ink)}
 .btn[disabled]{filter:grayscale(.8) brightness(1.1); opacity:.6; pointer-events:none}
 .panel{background:var(--paper); border:3px solid var(--ink); border-radius:24px; box-shadow:0 8px 0 rgba(58,42,36,.85)}
 svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
@@ -44,7 +44,8 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 #hudMoney b{font-family:'Lilita One'; font-weight:400; color:#2E8B57; font-size:21px}
 #hudStars b{font-family:'Lilita One'; font-weight:400; color:#E6A100; font-size:21px}
 #hudClock{font-family:'Lilita One'; font-size:19px}
-#hudSet{margin-left:auto; justify-content:center; padding:0 12px 0 8px; gap:4px; font-size:17px; background:#FFE07A}
+#hudSet{margin-left:auto; justify-content:center; padding:0 14px 0 10px; gap:4px; font-size:19px; height:44px; background:#FFE07A; position:relative}
+#hudSet::after{content:''; position:absolute; left:-14px; right:-10px; top:-8px; bottom:-16px} /* bigger finger target */
 .quick{display:flex; gap:8px}.quick .btn{flex:1}
 .coinDot{width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #FFF2A8, #F2B21E); border:2px solid var(--ink)}
 .starDot{width:20px; height:20px; background:#FFC23D; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
@@ -64,9 +65,9 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 #bubble.phone{background:#FFF6D8}
 
 /* kitchen action bar */
-#actions{position:absolute; left:8px; right:8px; bottom:8px; height:58px; display:flex; gap:8px; z-index:4}
-#actions .btn{flex:1; padding:0 6px; font-size:19px; min-height:52px}
-#actions .btn svg{width:22px; height:22px}
+#actions{position:absolute; left:8px; right:8px; bottom:8px; height:66px; display:flex; gap:8px; z-index:4}
+#actions .btn{flex:1; padding:0 6px; font-size:21px; min-height:62px}
+#actions .btn svg{width:24px; height:24px}
 #btnServe{flex:1.4!important}
 
 #toast{position:absolute; left:50%; top:452px; transform:translateX(-50%); padding:8px 16px; border-radius:16px; background:rgba(58,42,36,.9); color:#fff; font-size:19px; z-index:8; pointer-events:none; white-space:nowrap; transition:opacity .25s}
@@ -182,7 +183,7 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 .tLogo .b{font-family:'Lilita One'; font-size:40px; color:#FFC23D; -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; text-shadow:0 5px 0 var(--ink); line-height:1.05}
 .tLogo .c{font-size:24px; color:#fff; margin-top:8px; text-shadow:0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink)}
 .tBtns{position:absolute; left:40px; right:40px; bottom:40px; display:flex; flex-direction:column; gap:12px}
-.tBtns .row .btn{flex:1}
+.tBtns .row .btn{flex:1; min-height:56px; font-size:20px}
 #intro{position:absolute; inset:0; z-index:60}
 #introTxt{position:absolute; left:20px; right:20px; bottom:36px; padding:14px 18px; font-size:23px; line-height:1.4; text-align:center; border-radius:22px; opacity:0}
 #introTxt.in{animation:introIn .7s ease-out forwards}
@@ -441,7 +442,7 @@ const nm = o => !o ? '' : LANG.cur === 'ko' ? o.ko : (o.label || o.name || o.en)
 const STR = {
   en: {
     appName: "Hana's Sandwich Truck", subtitle: 'Read orders · Cook · Learn!', day: 'Day', settings: 'Settings', customer: 'Customer', readAloud: 'Read aloud',
-    trash: 'Trash', cut: 'Cut', book: 'Menu', serve: 'Serve', cont: 'Continue', newGame: 'New game', album: 'Regulars', report: 'Parents', intro: 'Intro', skip: 'Skip',
+    trash: 'Trash', cut: 'Cut', book: 'Recipes', serve: 'Serve', cont: 'Continue', newGame: 'New game', album: 'Regulars', report: 'Parents', intro: 'Intro', skip: 'Skip',
     tapNext: 'Tap to continue ▸', math: 'Math', readProblem: 'Read the problem', given: 'Given', recount: 'Start over', giveChange: 'Give change',
     hintBtn: 'Hint', next: 'Next', market: 'Market shopping', total: 'Total', autoCart: 'Fill my cart', pay: 'Pay',
     bookTitle: "Hana's Menu", bookSub: 'Stack food from the bottom up.',
@@ -2591,7 +2592,7 @@ function priceTag(g, x, y, txt){
 /* =========================================================
    Game state: profile, day setup, orders, judging, map
    ========================================================= */
-const W = 540, H = 960;
+const W = 540; let H = 960; // H grows on tall phones so the kitchen gets more room
 const SAVE_KEY = 'hana-truck-save-v1';
 let P = null, DAY = null;
 let SPEED = 1; // test hook multiplier
@@ -3322,6 +3323,9 @@ document.body.appendChild(SAFE);
 function fit(){
   const cs = getComputedStyle(SAFE), st = parseFloat(cs.paddingTop) || 0, sr = parseFloat(cs.paddingRight) || 0, sb = parseFloat(cs.paddingBottom) || 0, sl = parseFloat(cs.paddingLeft) || 0;
   const vw = window.innerWidth - sl - sr, vh = window.innerHeight - st - sb;
+  // tall phones: use the extra height instead of leaving empty bands above and below
+  H = Math.round(Math.max(960, Math.min(1140, vh * W / vw)));
+  stage.style.height = H + 'px'; cv.style.height = H + 'px';
   KS = Math.min(vw / W, vh / H);
   stage.style.transform = `scale(${KS})`;
   stage.style.left = Math.round(sl + (vw - W * KS) / 2) + 'px'; stage.style.top = Math.round(st + (vh - H * KS) / 2) + 'px';
@@ -3342,12 +3346,25 @@ const TOASTER = { x: 252, y: 512, w: 104, h: 70 };
 const COOLER = { x: 370, y: 456, w: 158, h: 136 };
 const PLATE = { x: 268, y: 770, w: 168 };
 const TRAYR = { x: 420, y: 690, w: 110, h: 86 };
-function kitchenBins(){
-  if (!DAY) return [];
-  const ids = DAY.bins.concat(FREE_ING.filter(f => DAY.menu.some(m => MENU[m].base.includes(f))));
-  const perRow = 7, bw = 74, bh = 54, x0 = (W - perRow * (bw + 2)) / 2 + 1;
-  return ids.map((id, i) => ({ id, x: x0 + (i % perRow) * (bw + 2), y: 790 + Math.floor(i / perRow) * (bh + 4), w: bw, h: bh }));
+// bottom of the kitchen: ingredient bins sit just above the action buttons (never under them),
+// and the plate, tray and order ticket move up to make room. Taller phones get bigger bins.
+const ACT_TOP = 82; // action bar (66) + bottom margin (8) + gap (8)
+const KL = { key: '', bins: [], top: 786 };
+function kitchenIds(){ return DAY ? DAY.bins.concat(FREE_ING.filter(f => DAY.menu.some(m => MENU[m].base.includes(f)))) : []; }
+function kitchenLayout(){
+  const ids = kitchenIds(), key = H + '|' + ids.join(',');
+  if (KL.key === key) return KL;
+  const n = Math.max(1, ids.length), rows = n > 7 ? 2 : 1, per = Math.ceil(n / rows), gap = 5;
+  const extra = H - 960, bh = Math.round(62 + Math.min(rows === 2 ? 14 : 22, extra / 6));
+  const bw = Math.min(118, Math.floor((W - 12 - (per - 1) * gap) / per));
+  const bottom = H - ACT_TOP, top = bottom - rows * bh - (rows - 1) * gap - 12;
+  KL.bins = ids.map((id, i) => { const r = Math.floor(i / per), inRow = r === rows - 1 ? n - r * per : per, x0 = (W - inRow * bw - (inRow - 1) * gap) / 2;
+    return { id, x: Math.round(x0 + (i - r * per) * (bw + gap)), y: top + 12 + r * (bh + gap), w: bw, h: bh }; });
+  KL.top = top; KL.key = key;
+  PLATE.y = Math.min(top - 24, 800); TRAYR.y = PLATE.y - 82;
+  return KL;
 }
+function kitchenBins(){ return DAY ? kitchenLayout().bins : []; }
 function hasToaster(){ return DAY && DAY.menu.some(m => MENU[m].base.includes('toast')); }
 function resetKitchen(){
   KIT.plate = { layers: [], cut: 1 }; KIT.tray = [];
@@ -3430,9 +3447,10 @@ function drawKitchen(){
     rr(g, 486, 560, 26, 20, 3); g.fillStyle = '#D8743A'; g.fill(); outline(g, 1.5); g.fillStyle = '#4CAF50'; for (let i = 0; i < 5; i++){ ell(g, 499 + (i - 2) * 6, 548 - (i % 2) * 8, 6, 10, (i - 2) * .35); g.fill(); }
   }
   // front counter
-  const cg = g.createLinearGradient(0, 606, 0, 786); cg.addColorStop(0, '#E9B884'); cg.addColorStop(1, '#D59A62'); g.fillStyle = cg; g.fillRect(0, 606, W, 180);
-  g.strokeStyle = 'rgba(140,80,30,.25)'; g.lineWidth = 2; for (let y = 626; y < 786; y += 30){ g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(140, y + 6, 360, y - 6, W, y + 3); g.stroke(); }
-  g.fillStyle = '#B9C0CC'; g.fillRect(0, 782, W, 6);
+  const BT = kitchenLayout().top;
+  const cg = g.createLinearGradient(0, 606, 0, BT); cg.addColorStop(0, '#E9B884'); cg.addColorStop(1, '#D59A62'); g.fillStyle = cg; g.fillRect(0, 606, W, BT - 606);
+  g.strokeStyle = 'rgba(140,80,30,.25)'; g.lineWidth = 2; for (let y = 626; y < BT; y += 30){ g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(140, y + 6, 360, y - 6, W, y + 3); g.stroke(); }
+  g.fillStyle = '#B9C0CC'; g.fillRect(0, BT - 4, W, 6);
   // order ticket
   drawTicket();
   // cutting board + plate + stack
@@ -3447,27 +3465,29 @@ function drawKitchen(){
     if (!KIT.tray.length){ g.fillStyle = 'rgba(58,42,36,.45)'; g.font = '13px Jua'; g.textAlign = 'center'; g.fillText(LL('Drink tray', '음료 쟁반'), TRAYR.x + TRAYR.w / 2, TRAYR.y + TRAYR.h - 26); }
   }
   // bins
-  g.fillStyle = '#6A6E78'; g.fillRect(0, 786, W, 120);
+  g.fillStyle = '#6A6E78'; g.fillRect(0, BT, W, H - BT);
   for (const b of kitchenBins()){
-    rr(g, b.x, b.y, b.w, b.h, 8); g.fillStyle = '#E9EDF2'; g.fill(); outline(g, 2);
-    rr(g, b.x + 4, b.y + 4, b.w - 8, b.h - 8, 6); g.fillStyle = '#C9D0DA'; g.fill();
-    drawIcon(g, b.id, b.x + b.w / 2, b.y + b.h / 2 - 3, 40, TT);
-    g.fillStyle = INK; g.font = '12px Jua'; g.textAlign = 'center'; g.fillText(isKo() ? ING[b.id].ko.replace('햄버거 ', '') : ING[b.id].en, b.x + b.w / 2, b.y + b.h - 5);
+    rr(g, b.x, b.y, b.w, b.h, 9); g.fillStyle = '#E9EDF2'; g.fill(); outline(g, 2);
+    rr(g, b.x + 4, b.y + 4, b.w - 8, b.h - 22, 6); g.fillStyle = '#C9D0DA'; g.fill();
+    drawIcon(g, b.id, b.x + b.w / 2, b.y + (b.h - 18) / 2 + 2, Math.min(b.w - 14, b.h - 16, 56), TT);
+    const nm = isKo() ? ING[b.id].ko.replace('햄버거 ', '') : ING[b.id].en;
+    let fs = 15; g.font = fs + 'px Jua'; while (fs > 11 && g.measureText(nm).width > b.w - 6){ fs--; g.font = fs + 'px Jua'; }
+    g.fillStyle = INK; g.textAlign = 'center'; g.fillText(nm, b.x + b.w / 2, b.y + b.h - 5);
     if (!FREE_ING.includes(b.id)){
       const n = P.stock[b.id] || 0;
-      rr(g, b.x + b.w - 24, b.y - 4, 26, 18, 9); g.fillStyle = n === 0 ? '#E5483A' : n < 3 ? '#FFB547' : '#3A2A24'; g.fill();
-      g.fillStyle = '#fff'; g.font = '12px "Lilita One"'; g.fillText(String(n), b.x + b.w - 11, b.y + 9);
+      rr(g, b.x + b.w - 26, b.y - 6, 28, 20, 10); g.fillStyle = n === 0 ? '#E5483A' : n < 3 ? '#FFB547' : '#3A2A24'; g.fill();
+      g.fillStyle = '#fff'; g.font = '13px "Lilita One"'; g.fillText(String(n), b.x + b.w - 12, b.y + 9);
     }
   }
 }
 function drawTicket(){
   if (!cur || !cur.order || (cur.state !== 'wait' && cur.state !== 'order')) return;
-  const x = 10, y = 616, w = 150, h = 158;
+  const x = 10, y = 616, w = 150, h = Math.max(110, Math.min(170, kitchenLayout().top - y - 10));
   g.save(); g.translate(x + w / 2, y); g.rotate(-.03);
   rr(g, -w / 2, 0, w, h, 6); g.fillStyle = '#FFFEF6'; g.fill(); outline(g, 2);
   g.fillStyle = '#E5483A'; g.fillRect(-w / 2 + 2, 2, w - 4, 6);
-  g.fillStyle = INK; g.font = '13px Jua'; g.textAlign = 'left'; g.fillText(LL(`Order #${DAY.idx + 1}  ${cur.entry.phone ? 'delivery' : ''}`, `주문 #${DAY.idx + 1}  ${cur.entry.phone ? '배달' : ''}`), -w / 2 + 8, 24);
-  g.font = 'bold 12.5px Andika'; wrapText(g, cur.order.text, -w / 2 + 8, 42, w - 16, 15, 7);
+  g.fillStyle = INK; g.font = '15px Jua'; g.textAlign = 'left'; g.fillText(LL(`Order #${DAY.idx + 1}  ${cur.entry.phone ? 'delivery' : ''}`, `주문 #${DAY.idx + 1}  ${cur.entry.phone ? '배달' : ''}`), -w / 2 + 8, 24);
+  g.font = 'bold 14px Andika'; wrapText(g, cur.order.text, -w / 2 + 8, 44, w - 14, 17, Math.max(4, Math.floor((h - 32) / 17)));
   g.restore();
 }
 function wrapText(g, text, x, y, mw, lh, maxL){
@@ -3543,7 +3563,7 @@ function kitchenTap(x, y){
   if (hasToaster() && inRect(x, y, { x: TOASTER.x, y: TOASTER.y - 30, w: TOASTER.w + 16, h: TOASTER.h + 30 })){ tapToaster(); return true; }
   if (DAY.drinksOn && inRect(x, y, COOLER)){ tapCooler(x); return true; }
   if (DAY.drinksOn && inRect(x, y, TRAYR) && KIT.tray.length){ KIT.tray.pop(); AudioSys.sfx('cancel'); return true; }
-  if (inRect(x, y, { x: PLATE.x - 90, y: 600, w: 180, h: 190 }) && KIT.plate.layers.length){ const L = KIT.plate.layers.pop(); if (!FREE_ING.includes(L.id) && L.id !== 'toast' && !ING[L.id].grill) P.stock[L.id] = (P.stock[L.id] || 0) + 1; AudioSys.sfx('cancel'); if (!KIT.plate.layers.length){ KIT.plate.cut = 1; updateCutLabel(); } return true; }
+  if (inRect(x, y, { x: PLATE.x - 90, y: 600, w: 180, h: kitchenLayout().top - 600 }) && KIT.plate.layers.length){ const L = KIT.plate.layers.pop(); if (!FREE_ING.includes(L.id) && L.id !== 'toast' && !ING[L.id].grill) P.stock[L.id] = (P.stock[L.id] || 0) + 1; AudioSys.sfx('cancel'); if (!KIT.plate.layers.length){ KIT.plate.cut = 1; updateCutLabel(); } return true; }
   // tap on Hana / Mocha
   if (inRect(x, y, { x: TRUCK.x + 200, y: 200, w: 80, h: 100 })){ hana('happy', 'wave', 1200); AudioSys.sfx('blip', 880); return true; }
   return false;
@@ -3782,7 +3802,7 @@ function drawMapScene(dt){
   }
   drawTownMap(g, 10, 150, 520, 600, MAP.lots, { t: TT, highlight: MAP.highlight, wrong: MAP.wrong, truck: MAP.truck, paint: P.paint, awning: P.awning });
   // Hana with the food box
-  drawHanaFull(g, 70, 900, 140, 'happy', TT, 'basket');
+  drawHanaFull(g, 70, H - 60, 140, 'happy', TT, 'basket');
   g.fillStyle = '#FFF'; g.font = '20px Jua'; g.textAlign = 'left'; g.fillText(LL('Maple Town', '메이플 타운 지도'), 130, 800);
   g.font = 'bold 15px Andika'; g.fillStyle = '#FFE8C8'; g.fillText('MAPLE TOWN MAP', 130, 824);
 }
@@ -3806,7 +3826,7 @@ function drawArriveScene(dt){
   drawCustomer(g, cur.entry.C, 330 + 50 * k, 690, 170, 'happy', TT, 2);
   drawHanaFull(g, 230, 700, 150, 'happy', TT, 'basket');
   drawWeatherFx(g, W, 0, 700, DAY.weather, TT);
-  g.fillStyle = '#7FB86A'; g.fillRect(0, 700, W, 260);
+  g.fillStyle = '#7FB86A'; g.fillRect(0, 700, W, H - 700);
 }
 
 /* ---------- field trip big order ---------- */
@@ -3936,8 +3956,8 @@ function heart(g, x, y, r, col){
 function drawIntro(i, u, t){
   const ease = k => 1 - Math.pow(1 - Math.max(0, Math.min(1, k)), 3);
   drawStreet(g, W, 0, 600, 660, { sky: 'sunny', t, scroll: i === 1 ? (1 - ease(u / 2.6)) * 300 : 0 });
-  g.fillStyle = '#7FB86A'; g.fillRect(0, 660, W, 300);
-  g.fillStyle = 'rgba(255,255,255,.18)'; for (let k = 0; k < 40; k++){ ell(g, hash2(k, 1) * W, 680 + hash2(k, 2) * 270, 6, 2); g.fill(); }
+  g.fillStyle = '#7FB86A'; g.fillRect(0, 660, W, H - 660);
+  g.fillStyle = 'rgba(255,255,255,.18)'; for (let k = 0; k < 40; k++){ ell(g, hash2(k, 1) * W, 680 + hash2(k, 2) * (H - 690), 6, 2); g.fill(); }
   if (i === 0){ // Hana and Mocha, hearts floating up
     for (let k = 0; k < 6; k++){ const y = 560 - ((u * 40 + k * 90) % 420), x = 120 + k * 60 + Math.sin(t + k) * 10; g.globalAlpha = Math.max(0, Math.min(1, (y - 140) / 120)); heart(g, x, y, 12 + (k % 3) * 4, ['#FF7A8A', '#FFC23D', '#FF9FC0'][k % 3]); }
     g.globalAlpha = 1;
@@ -3950,7 +3970,7 @@ function drawIntro(i, u, t){
       drawCustomer(g, C, x, 740, C.adult ? 150 : 115, 'happy', t, k); }
   } else if (i === 3){ // stack a sandwich and count coins
     drawTruck(g, 150, 600, 380, { t, hanaMood: 'happy', hanaAction: null, steam: true, lights: true, cat: true });
-    g.fillStyle = '#E8B878'; g.fillRect(0, 620, W, 340); g.fillStyle = '#C9965A'; g.fillRect(0, 620, W, 10);
+    g.fillStyle = '#E8B878'; g.fillRect(0, 620, W, H - 620); g.fillStyle = '#C9965A'; g.fillRect(0, 620, W, 10);
     const L = MENU.cheeseburger.base, n = Math.min(L.length, Math.floor(u / .55));
     drawPlate(g, 160, 748, 200); drawStack(g, { layers: L.slice(0, n).map(id => ({ id, cook: 1 })) }, 160, 742, 120, t);
     rr(g, 40, 120, 300, 92, 20); g.fillStyle = '#FFFDF6'; g.fill(); outline(g, 3);
@@ -3988,8 +4008,8 @@ function drawTitle(){
   drawHanaFull(g, 90, 660, 170, 'happy', TT, 'wave');
   drawMenuBoard(g, 10, 600, 90, [['hamburger', '$4'], ['BLT', '$6'], ['lemonade', '$1.50']]);
   drawWeatherFx(g, W, 0, 660, 'sunny', TT);
-  g.fillStyle = '#7FB86A'; g.fillRect(0, 660, W, 300);
-  g.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 40; i++){ ell(g, hash2(i, 1) * W, 680 + hash2(i, 2) * 270, 6, 2); g.fill(); }
+  g.fillStyle = '#7FB86A'; g.fillRect(0, 660, W, H - 660);
+  g.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 40; i++){ ell(g, hash2(i, 1) * W, 680 + hash2(i, 2) * (H - 690), 6, 2); g.fill(); }
 }
 
 /* ---------- main loop ---------- */
