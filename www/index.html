@@ -364,6 +364,7 @@ svg.ic{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:2.4
 
 <script src="js/bgm.js"></script>
 <script src="js/music.js"></script>
+<script src="js/endcard.js"></script>
 <script>
 (() => {
 "use strict";
@@ -3083,7 +3084,18 @@ function fameHTML(){
     <div class="bar"><i style="width:${pc}%"></i></div>
     <div class="nx">${nx ? LL(`Next: ${nm(nx)}`, `다음 단계: ${nm(nx)}`) : LL('The most famous truck in town!', '메이플 타운 최고의 트럭!')}</div></div>`;
 }
-function openDayEnd(){
+/* full-screen picture card with its own song at the end of each day: a great day (2-3 stars) or a tough one.
+   It stays up as long as the song plays; a tap skips it. */
+function showEndCard(win){
+  return EndCard.show({ img: 'art/end/' + (win ? 'win' : 'lose') + '.webp', win, cue: win ? 'end_win' : 'end_lose',
+    title: win ? LL('What a great day!', '최고의 하루!') : LL('A tough day...', '힘든 하루였어...'),
+    sub: win ? LL('The customers loved every bite. Hana is so proud!', '손님들이 한 입 한 입 다 좋아했어요. 하나는 정말 뿌듯해요!')
+             : LL("Some customers left hungry. Tomorrow will be better!", '배고픈 채로 돌아간 손님도 있었어요. 내일은 더 잘할 수 있어!'),
+    hint: LL('Tap to continue', '탭하면 계속') });
+}
+async function openDayEnd(){
+  let carded = false;
+  if (!TIME.fast && window.EndCard){ AudioSys.stop(); await showEndCard(dayRating() >= 2); carded = true; }
   return new Promise(res => {
     const r = dayRating();
     const profit = DAY.revenue + DAY.tips - DAY.spent;
@@ -3112,7 +3124,7 @@ function openDayEnd(){
       ${nextMenu.length ? `<div class="note">${LL(`New tomorrow: <b style="color:#E0584A">${nextMenu.join(', ')}</b>!`, `내일은 <b style="color:#E0584A">${nextMenu.join(', ')}</b> 새로 나와요!`)}</div>` : ''}
       <div class="probBar"><button class="btn teal" id="deNext">${LL('To the shop', '상점으로')}</button></div>`;
     show('dayend', true);
-    AudioSys.play('fanfare', () => AudioSys.play('dayend'));
+    if (carded) AudioSys.play('dayend'); else AudioSys.play('fanfare', () => AudioSys.play('dayend'));
     if (r === 3) setTimeout(() => AudioSys.sfx('cheer'), 600);
     $('deNext').onclick = async () => {
       AudioSys.sfx('confirm'); show('dayend', false);

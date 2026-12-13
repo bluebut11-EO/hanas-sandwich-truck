@@ -113,7 +113,7 @@ for (const k in SONGS){
 }
 /* Orchestral recordings of the songs above (js/bgm.js): song name -> loop length in seconds.
    A song with a file plays the file; the code version above plays until it is loaded, and if it fails. */
-const BGM_FILES = {"title": 132.4138, "morning": 153.6, "market": 120.0, "service": 104.7273, "rush": 93.1343, "rainy": 144.0, "delivery": 100.6452, "think": 137.1429, "dayend": 155.6757, "shop": 108.6792, "story": 174.5455, "fanfare": 10.2857};
+const BGM_FILES = {"end_win": 11.337, "end_lose": 12.669, "title": 132.4138, "morning": 153.6, "market": 120.0, "service": 104.7273, "rush": 93.1343, "rainy": 144.0, "delivery": 100.6452, "think": 137.1429, "dayend": 155.6757, "shop": 108.6792, "story": 174.5455, "fanfare": 10.2857};
 const SEASON_LEAD = { fall: 'epiano', winter: 'bell', spring: 'flute', summer: 'marimba' };
 
 const M = {
